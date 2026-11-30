@@ -3920,6 +3920,7 @@ const app = {
       const isCoop = weight === 'coop';
       const isCoopWin = isCoop && session.coopOutcome !== 'loss';
       const hasResults = Boolean(session.winnerId || (isCoop && session.coopOutcome));
+      const isConcluded = Boolean(hasResults || isStartedOrPast);
 
       return `
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col ${isPastDate ? 'opacity-90' : ''}">
@@ -4042,9 +4043,11 @@ const app = {
                       <i class="fa-brands fa-whatsapp text-xs"></i>
                       <span>Celebrar</span>
                     </button>
+                    ${canManage ? `
                     <button onclick="app.openSessionResultsModal('${session.id}')" title="Modificar resultados" class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-amber-800 flex items-center justify-center text-xs transition-colors">
                       <i class="fa-solid fa-pen-to-square text-[10px]"></i>
                     </button>
+                    ` : ''}
                   </div>
                 </div>
 
@@ -4108,13 +4111,15 @@ const app = {
                       <i class="fa-solid fa-feather-pointed text-amber-600 text-xs"></i>
                       <span>Reseña de la Partida</span>
                     </span>
+                    ${canManage ? `
                     <button onclick="app.openSessionResultsModal('${session.id}')" class="text-[10px] font-bold text-amber-800 hover:text-amber-950 flex items-center gap-1 bg-amber-100 hover:bg-amber-200 px-2 py-0.5 rounded-lg transition-colors">
                       <i class="fa-solid fa-pen text-[9px]"></i>
                       <span>${session.resultNotes ? 'Editar reseña' : 'Agregar reseña'}</span>
                     </button>
+                    ` : ''}
                   </div>
                   <p class="text-[11px] text-slate-700 italic leading-relaxed pt-0.5">
-                    ${session.resultNotes ? `"${session.resultNotes}"` : '<span class="text-slate-400 not-italic">Aún no se ha registrado una reseña para esta partida. Toca "Agregar reseña" para contar cómo estuvo.</span>'}
+                    ${session.resultNotes ? `"${session.resultNotes}"` : `<span class="text-slate-400 not-italic">${canManage ? 'Aún no se ha registrado una reseña para esta partida. Toca "Agregar reseña" para contar cómo estuvo.' : 'El organizador aún no ha redactado la reseña.'}</span>`}
                   </p>
                 </div>
               </div>
@@ -4130,10 +4135,17 @@ const app = {
                     <p class="text-[10px] text-slate-500">Registra el 1º, 2º y 3º lugar para otorgar los puntos del club.</p>
                   </div>
                 </div>
+                ${canManage ? `
                 <button onclick="app.openSessionResultsModal('${session.id}')" class="w-full sm:w-auto px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 active:from-amber-600 active:to-amber-700 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 shrink-0 transition-transform active:scale-95">
                   <i class="fa-solid fa-crown text-amber-200 text-xs"></i>
                   <span>Registrar Podio y Puntos</span>
                 </button>
+                ` : `
+                <div class="text-[11px] font-bold text-slate-600 bg-white/80 border border-slate-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shrink-0">
+                  <i class="fa-solid fa-hourglass-half text-amber-500 text-xs"></i>
+                  <span>Esperando podio por ${creatorFriend ? creatorFriend.name.split(' ')[0] : 'organizador'}</span>
+                </div>
+                `}
               </div>
             ` : ''}
 
@@ -4180,8 +4192,8 @@ const app = {
           <!-- Mobile Action Footer: RSVP + WhatsApp Share + Delete -->
           <div class="bg-slate-50/90 border-t border-slate-200/70 p-3 flex flex-col gap-2">
             
-            ${!isStartedOrPast ? `
-              <!-- Quick RSVP (Thumb-Friendly Buttons) -->
+            ${!isConcluded ? `
+              <!-- Quick RSVP (Thumb-Friendly Buttons) para partidas próximas -->
               <div class="grid grid-cols-3 gap-1.5">
                 <button onclick="app.setRsvp('${session.id}', 'yes')" class="py-2 px-1 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all active:scale-95 ${myRsvp === 'yes' ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300' : 'bg-white text-slate-700 border border-slate-200 active:bg-emerald-50'}">
                   <i class="fa-solid fa-check text-[11px]"></i> Voy
@@ -4195,35 +4207,67 @@ const app = {
                   <i class="fa-solid fa-xmark text-[11px]"></i> No voy
                 </button>
               </div>
-            ` : ''}
 
-            <!-- Share & Creator Actions Row -->
-            <div class="flex items-center gap-1.5 pt-0.5">
-              <button onclick="app.shareToWhatsapp('${session.id}')" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 active:bg-emerald-300 flex items-center justify-center gap-1 transition-colors" title="Publicar convocatoria en el grupo de avisos de WhatsApp">
-                <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i>
-                <span>Avisar Grupo</span>
-              </button>
-
-              <button onclick="app.openPrivateInviteModal('${session.id}')" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold text-indigo-900 bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 border border-indigo-200/80 flex items-center justify-center gap-1 transition-colors" title="Enviar WhatsApp privado a amigos específicos">
-                <i class="fa-solid fa-paper-plane text-[11px] text-indigo-600"></i>
-                <span>Por Privado</span>
-              </button>
-
-              ${canManage ? `
-                <button onclick="app.editSession('${session.id}')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 active:bg-brand-200 border border-brand-200 flex items-center justify-center gap-1 transition-colors" title="Modificar fecha, hora, lugar o juego">
-                  <i class="fa-solid fa-pen-to-square text-[10px]"></i>
+              <!-- Share & Creator Actions Row para partidas activas/futuras -->
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button onclick="app.shareToWhatsapp('${session.id}')" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 active:bg-emerald-300 flex items-center justify-center gap-1 transition-colors" title="Publicar convocatoria en el grupo de avisos de WhatsApp">
+                  <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i>
+                  <span>Avisar Grupo</span>
                 </button>
 
-                <button onclick="app.deleteSession('${session.id}')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border border-rose-200/80 flex items-center justify-center gap-1 transition-colors" title="Eliminar o cancelar esta partida">
-                  <i class="fa-solid fa-trash-can text-[10px]"></i>
+                <button onclick="app.openPrivateInviteModal('${session.id}')" class="flex-1 py-2 px-2 rounded-xl text-[11px] font-bold text-indigo-900 bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 border border-indigo-200/80 flex items-center justify-center gap-1 transition-colors" title="Enviar WhatsApp privado a amigos específicos">
+                  <i class="fa-solid fa-paper-plane text-[11px] text-indigo-600"></i>
+                  <span>Por Privado</span>
                 </button>
-              ` : ''}
-            </div>
+
+                ${canManage ? `
+                  <button onclick="app.editSession('${session.id}')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 active:bg-brand-200 border border-brand-200 flex items-center justify-center gap-1 transition-colors" title="Modificar fecha, hora, lugar o juego">
+                    <i class="fa-solid fa-pen-to-square text-[10px]"></i>
+                  </button>
+
+                  <button onclick="app.deleteSession('${session.id}')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border border-rose-200/80 flex items-center justify-center gap-1 transition-colors" title="Eliminar o cancelar esta partida">
+                    <i class="fa-solid fa-trash-can text-[10px]"></i>
+                  </button>
+                ` : ''}
+              </div>
+            ` : `
+              <!-- Partida Concluida: NO se muestran opciones para invitar a nadie -->
+              <div class="flex items-center gap-1.5">
+                <button onclick="app.shareWinnerToWhatsapp('${session.id}')" class="flex-1 py-2 px-2.5 rounded-xl text-[11.5px] font-extrabold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 active:bg-emerald-300 flex items-center justify-center gap-1.5 transition-colors shadow-2xs" title="Compartir podio oficial y resultados en WhatsApp">
+                  <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i>
+                  <span>${hasResults ? 'Celebrar Podio en WhatsApp' : 'Compartir Resumen'}</span>
+                </button>
+
+                ${canManage ? `
+                  <button onclick="app.editSession('${session.id}')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 active:bg-brand-200 border border-brand-200 flex items-center justify-center gap-1 transition-colors" title="Modificar datos de la partida">
+                    <i class="fa-solid fa-pen-to-square text-[10px]"></i>
+                  </button>
+
+                  <button onclick="app.deleteSession('${session.id}')" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border border-rose-200/80 flex items-center justify-center gap-1 transition-colors" title="Eliminar partida">
+                    <i class="fa-solid fa-trash-can text-[10px]"></i>
+                  </button>
+                ` : ''}
+              </div>
+            `}
 
           </div>
         </div>
       `;
     }).join('');
+  },
+
+  isSessionConcluded(session) {
+    if (!session) return false;
+    const hasResults = Boolean(session.winnerId || (session.gameWeight === 'coop' && session.coopOutcome));
+    if (hasResults) return true;
+    const todayStr = new Date().toISOString().split('T')[0];
+    const sessionDateStr = (session.date || '').split('T')[0];
+    if (sessionDateStr < todayStr) return true;
+    let cleanTime = session.time || '19:30';
+    if (cleanTime.includes('T')) cleanTime = (cleanTime.split('T')[1] || '').substring(0, 5) || '19:30';
+    const sessionDateTime = new Date(`${sessionDateStr}T${cleanTime}:00`);
+    if (!isNaN(sessionDateTime.getTime()) && new Date() >= sessionDateTime) return true;
+    return false;
   },
 
   canManageSession(session) {
@@ -4350,6 +4394,11 @@ const app = {
     const session = sessions.find(s => s.id === sessionId);
     if (!session) return;
 
+    if (this.isSessionConcluded(session)) {
+      alert('Esta partida ya ha concluido. No se puede modificar la asistencia a una fecha finalizada.');
+      return;
+    }
+
     const stats = this.getSessionAttendeeStats(session);
     const game = stats.game;
     const confirmedCount = stats.confirmed.filter(a => a.friendId !== this.currentUserId).length;
@@ -4416,6 +4465,12 @@ const app = {
   shareToWhatsapp(sessionId) {
     const session = db.getSessions().find(s => s.id === sessionId);
     if (!session) return;
+
+    if (this.isSessionConcluded(session)) {
+      this.shareWinnerToWhatsapp(sessionId);
+      return;
+    }
+
     const stats = this.getSessionAttendeeStats(session);
     const game = stats.game;
     const confirmed = stats.confirmed;
@@ -4597,6 +4652,12 @@ const app = {
     this.currentInviteSessionId = sessionId;
     const session = db.getSessions().find(s => s.id === sessionId);
     if (!session) return;
+
+    if (this.isSessionConcluded(session)) {
+      alert('Esta partida ya ha concluido. No se pueden enviar invitaciones a partidas finalizadas.');
+      return;
+    }
+
     const stats = this.getSessionAttendeeStats(session);
     const game = stats.game;
     const spotsLeft = stats.spotsLeft;
@@ -4714,6 +4775,12 @@ const app = {
   sendPrivateWhatsappInvite(sessionId, friendId) {
     const session = db.getSessions().find(s => s.id === sessionId);
     if (!session) return;
+
+    if (this.isSessionConcluded(session)) {
+      alert('Esta partida ya ha concluido. No se pueden enviar invitaciones.');
+      return;
+    }
+
     const friend = db.getFriends().find(f => f.id === friendId);
     if (!friend) return;
 
@@ -5074,6 +5141,14 @@ const app = {
     const session = sessions.find(s => s.id === sessionId);
     if (!session) return;
 
+    if (!this.canManageSession(session)) {
+      const friends = db.getFriends();
+      const creator = friends.find(f => f.id === session.creatorId);
+      const creatorName = creator ? creator.name : 'el organizador';
+      alert(`Permiso restringido:\n\nSolo ${creatorName} (organizador de la partida) o el administrador del club pueden registrar o modificar el podio, los puntajes y la reseña.`);
+      return;
+    }
+
     const games = db.getGames();
     const game = games.find(g => g.id === session.gameId);
     const friends = db.getFriends();
@@ -5182,6 +5257,11 @@ const app = {
     const sessions = db.getSessions();
     const session = sessions.find(s => s.id === sessionId);
     if (!session) return;
+
+    if (!this.canManageSession(session)) {
+      alert('Permiso restringido: Solo el organizador de la partida o el administrador del club pueden guardar o modificar los resultados.');
+      return;
+    }
 
     const weight = document.getElementById('results-game-weight')?.value || 'medium';
     const notes = (document.getElementById('results-notes')?.value || '').trim();
