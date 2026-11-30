@@ -911,14 +911,13 @@ const db = {
   getGames() {
     try {
       const raw = localStorage.getItem('bg_games');
-      let games = raw ? JSON.parse(raw) : DEFAULT_GAMES;
-      if (!Array.isArray(games) || games.length === 0) games = DEFAULT_GAMES;
+      let games = raw !== null ? JSON.parse(raw) : DEFAULT_GAMES;
+      if (!Array.isArray(games)) games = DEFAULT_GAMES;
       let deleted = [];
       try { deleted = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch (e) {}
-      // Filtrar únicamente por IDs explícitamente eliminados, NUNCA por título
-      const deletedIds = deleted.filter(d => typeof d === 'string' && (d.startsWith('g_') || d.startsWith('g')));
-      const filtered = games.filter(g => g && !deletedIds.includes(g.id));
-      const res = filtered.length > 0 ? filtered : DEFAULT_GAMES;
+      const deletedIds = deleted.filter(d => typeof d === 'string' && d.length > 0);
+      const filtered = games.filter(g => g && g.id && !deletedIds.includes(g.id));
+      const res = (raw !== null) ? filtered : (filtered.length > 0 ? filtered : DEFAULT_GAMES);
       return res.map(g => {
         let maxP = parseInt(g.maxPlayers) || 4;
         if (g.title && /brass/i.test(g.title) && maxP < 4) {
@@ -1227,14 +1226,14 @@ const db = {
         }
       }
 
-      // 2. Sincronizar Juegos con protección contra borrado accidental
+      // 2. Sincronizar Juegos con respeto estricto a eliminaciones
       if (data && Array.isArray(data.games)) {
         let deletedGames = [];
         try { deletedGames = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch(e) {}
-        const validDeletedIds = deletedGames.filter(d => typeof d === 'string' && (d.startsWith('g_') || d.startsWith('g')));
+        const deletedSet = new Set(deletedGames.filter(d => typeof d === 'string' && d.length > 0));
 
         const cloudSanitized = data.games
-          .filter(g => g && g.id && !validDeletedIds.includes(g.id))
+          .filter(g => g && g.id && !deletedSet.has(g.id))
           .map(g => ({
             ...g,
             minPlayers: parseInt(g.minPlayers) || 2,
@@ -1244,19 +1243,22 @@ const db = {
           }));
 
         let localGames = [];
-        try { localGames = JSON.parse(localStorage.getItem('bg_games') || '[]'); } catch(e) {}
-        if (!Array.isArray(localGames) || localGames.length === 0) localGames = DEFAULT_GAMES;
+        const rawLocal = localStorage.getItem('bg_games');
+        try { localGames = rawLocal ? JSON.parse(rawLocal) : []; } catch(e) {}
+        if (!Array.isArray(localGames)) localGames = [];
+        localGames = localGames.filter(g => g && g.id && !deletedSet.has(g.id));
 
         const mergedMap = new Map();
-        localGames.forEach(g => { if (g && g.id) mergedMap.set(g.id, g); });
-        DEFAULT_GAMES.forEach(dg => {
-          if (dg && dg.id && !mergedMap.has(dg.id)) {
-            const cleanT = (dg.title || '').trim().toLowerCase();
-            const exists = Array.from(mergedMap.values()).some(eg => (eg.title || '').trim().toLowerCase() === cleanT);
-            if (!exists) mergedMap.set(dg.id, dg);
-          }
-        });
-        cloudSanitized.forEach(cg => { if (cg && cg.id) mergedMap.set(cg.id, cg); });
+        localGames.forEach(g => { if (g && g.id && !deletedSet.has(g.id)) mergedMap.set(g.id, g); });
+
+        // Solo agregar DEFAULT_GAMES si el usuario nunca ha tenido juegos guardados y la nube está vacía
+        if (rawLocal === null && localGames.length === 0 && cloudSanitized.length === 0) {
+          DEFAULT_GAMES.forEach(dg => {
+            if (dg && dg.id && !deletedSet.has(dg.id)) mergedMap.set(dg.id, dg);
+          });
+        }
+
+        cloudSanitized.forEach(cg => { if (cg && cg.id && !deletedSet.has(cg.id)) mergedMap.set(cg.id, cg); });
 
         const mergedGames = Array.from(mergedMap.values());
         const currentGames = localStorage.getItem('bg_games') || '';
@@ -1534,11 +1536,6 @@ const app = {
       }
     } catch (e) {}
 
-    // Limpiar lista negra errónea de eliminados para restaurar inmediatamente la ludoteca completa
-    try {
-      localStorage.removeItem('bg_deleted_games');
-    } catch (e) {}
-
     // Limpieza única de sesión demo antigua (Casa de Carlos) sin tocar juegos
     try {
       const rawSessions = localStorage.getItem('bg_sessions');
@@ -1552,12 +1549,15 @@ const app = {
     if (!localStorage.getItem('bg_friends')) {
       localStorage.setItem('bg_friends', JSON.stringify(DEFAULT_FRIENDS));
     }
-    const currentLocalGames = localStorage.getItem('bg_games');
-    if (!currentLocalGames || currentLocalGames === '[]' || currentLocalGames === 'null') {
-      localStorage.setItem('bg_games', JSON.stringify(DEFAULT_GAMES));
-    }
-    if (!localStorage.getItem('bg_sessions')) {
-      localStorage.setItem('bg_sessions', JSON.stringify(DEFAULT_SESSIONS));
+    if (localStorage.getItem('bg_games') === null) {
+      let initialGames = DEFAULT_GAMES;
+      try {
+        const deleted = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]');
+        if (Array.isArray(deleted) && deleted.length > 0) {
+          initialGames = DEFAULT_GAMES.filter(dg => !deleted.includes(dg.id));
+        }
+      } catch(e) {}
+      localStorage.setItem('bg_games', JSON.stringify(initialGames));
     }
     if (!localStorage.getItem('bg_sessions')) {
       localStorage.setItem('bg_sessions', JSON.stringify(DEFAULT_SESSIONS));
@@ -1901,17 +1901,19 @@ const app = {
     let games = db.getGames();
     let updated = false;
 
-    // Restauración y protección automática: asegurar que todos los juegos del club existan
-    const existingTitles = new Set(games.map(g => (g.title || '').trim().toLowerCase()));
+    let deletedGames = [];
+    try { deletedGames = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch(e) {}
+    const deletedSet = new Set(deletedGames.filter(d => typeof d === 'string' && d.length > 0));
 
-    DEFAULT_GAMES.forEach(dg => {
-      const cleanT = (dg.title || '').trim().toLowerCase();
-      if (!existingTitles.has(cleanT)) {
-        games.push({ ...dg });
-        existingTitles.add(cleanT);
-        updated = true;
-      }
-    });
+    // Solo si el usuario nunca ha tenido juegos guardados (primera carga histórica), inicializar con DEFAULT_GAMES no eliminados
+    if (localStorage.getItem('bg_games') === null && games.length === 0) {
+      DEFAULT_GAMES.forEach(dg => {
+        if (!deletedSet.has(dg.id)) {
+          games.push({ ...dg });
+          updated = true;
+        }
+      });
+    }
 
     // Auto-recuperar y vincular juegos para partidas de SETI y Brass
     const sessions = db.getSessions();
@@ -1929,25 +1931,25 @@ const app = {
 
       if (isBrass) {
         let g = games.find(gm => /brass/i.test(gm.title));
-        if (!g) {
+        if (!g && !deletedSet.has('g_brass')) {
           g = { ...DEFAULT_GAMES[1] };
           games.push(g);
           updated = true;
         }
-        s.gameId = g.id;
+        if (g) s.gameId = g.id;
       } else if (isSeti) {
         let g = games.find(gm => /seti/i.test(gm.title));
-        if (!g) {
+        if (!g && !deletedSet.has('g_seti')) {
           g = { ...DEFAULT_GAMES[0] };
           games.push(g);
           updated = true;
         }
-        s.gameId = g.id;
+        if (g) s.gameId = g.id;
       }
     });
 
-    // Eliminar cualquier entrada dummy con título 'Juego de mesa'
-    const cleanGames = games.filter(g => g && g.title && g.title.trim() !== 'Juego de mesa');
+    // Eliminar cualquier entrada dummy con título 'Juego de mesa' o que esté en la lista de eliminados
+    const cleanGames = games.filter(g => g && g.id && g.title && g.title.trim() !== 'Juego de mesa' && !deletedSet.has(g.id));
     if (cleanGames.length !== games.length) {
       games = cleanGames;
       updated = true;
@@ -3524,22 +3526,23 @@ const app = {
       return;
     }
 
-    // Registrar en lista negra de eliminados solo por ID único
+    // 1. Registrar en lista negra permanente de eliminados
     try {
       const deleted = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]');
       if (!deleted.includes(gameId)) deleted.push(gameId);
       localStorage.setItem('bg_deleted_games', JSON.stringify(deleted));
     } catch(e) {}
 
-    const updated = games.filter(g => g.id !== gameId);
-    localStorage.setItem('bg_games', JSON.stringify(updated));
+    // 2. Guardar lista actualizada en local y sincronizar con la nube
+    const updated = games.filter(g => g && g.id !== gameId);
+    db.saveGames(updated);
 
     this.closeModal('modal-game-detail');
     this.populateModalSelects();
     this.renderGames();
     this.renderSessions();
 
-    // Eliminar inmediatamente en Google Sheets por ID y guardar
+    // 3. Notificar inmediatamente a Google Sheets la eliminación explícita
     const url = db.getGSheetUrl();
     if (url) {
       db.fetchJsonp(url, { action: 'delete_game', id: gameId }).catch(() => {});
