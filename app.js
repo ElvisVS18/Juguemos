@@ -1005,11 +1005,30 @@ const db = {
           const sNotes = String(s.notes || '');
           const sId = String(s.id || '');
 
-          const isSetiSession = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
-                                (araghon && s.winnerId === araghon.id && (!s.date || sDate.includes('26')));
-          const isBrassSession = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+          const cleanDateWithoutYear = sDate.replace(/2026/g, '').replace(/26\d\d/g, '');
+          const isDay26 = /(?:^|[^\d])26(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-26') || sDate.endsWith('-26');
+          const isDay27 = /(?:^|[^\d])27(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-27') || sDate.endsWith('-27');
 
-          if (isSetiSession) {
+          const isBrassSession = isDay27 || /brass/i.test(sNotes) || /brass/i.test(sId);
+          const isSetiSession = !isBrassSession && (isDay26 || /seti/i.test(sNotes) || /seti/i.test(sId));
+
+          if (isBrassSession) {
+            const brassGame = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
+            if (brassGame) targetGameId = brassGame.id;
+            if (!gameWeight) gameWeight = 'heavy';
+            if (s.notes && /seti/i.test(s.notes)) {
+              s.notes = 'Partida de Brass: Birmingham';
+            }
+            if (resultNotes && resultNotes.includes('despliegue científico')) {
+              resultNotes = '';
+              s.winnerId = '';
+              secondPlaceId = '';
+              thirdPlaceId = '';
+              firstPlaceScore = '';
+              secondPlaceScore = '';
+              thirdPlaceScore = '';
+            }
+          } else if (isSetiSession) {
             const setiGame = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
             if (setiGame) targetGameId = setiGame.id;
             if (!s.winnerId && araghon) s.winnerId = araghon.id;
@@ -1019,10 +1038,6 @@ const db = {
             if (!resultNotes) {
               resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico. Se resolvió ganador con VAR 😜';
             }
-          } else if (isBrassSession) {
-            const brassGame = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
-            if (brassGame) targetGameId = brassGame.id;
-            if (!gameWeight) gameWeight = 'heavy';
           }
 
           // Asegurar que attendees[0]._results contenga siempre los datos para que Google Sheets nunca los pierda
@@ -1302,11 +1317,30 @@ const db = {
             const sNotes = String(s.notes || '');
             const sId = String(s.id || '');
 
-            const isSetiSession = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
-                                  (araghon && s.winnerId === araghon.id && (!s.date || sDate.includes('26')));
-            const isBrassSession = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+            const cleanDateWithoutYear = sDate.replace(/2026/g, '').replace(/26\d\d/g, '');
+            const isDay26 = /(?:^|[^\d])26(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-26') || sDate.endsWith('-26');
+            const isDay27 = /(?:^|[^\d])27(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-27') || sDate.endsWith('-27');
 
-            if (isSetiSession) {
+            const isBrassSession = isDay27 || /brass/i.test(sNotes) || /brass/i.test(sId);
+            const isSetiSession = !isBrassSession && (isDay26 || /seti/i.test(sNotes) || /seti/i.test(sId));
+
+            if (isBrassSession) {
+              const brassGame = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
+              if (brassGame) targetGameId = brassGame.id;
+              if (!gameWeight) gameWeight = 'heavy';
+              if (s.notes && /seti/i.test(s.notes)) {
+                s.notes = 'Partida de Brass: Birmingham';
+              }
+              if (resultNotes && resultNotes.includes('despliegue científico')) {
+                resultNotes = '';
+                s.winnerId = '';
+                secondPlaceId = '';
+                thirdPlaceId = '';
+                firstPlaceScore = '';
+                secondPlaceScore = '';
+                thirdPlaceScore = '';
+              }
+            } else if (isSetiSession) {
               const setiGame = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
               if (setiGame) targetGameId = setiGame.id;
               if (!s.winnerId && araghon) s.winnerId = araghon.id;
@@ -1316,10 +1350,6 @@ const db = {
               if (!resultNotes) {
                 resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico. Se resolvió ganador con VAR 😜';
               }
-            } else if (isBrassSession) {
-              const brassGame = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
-              if (brassGame) targetGameId = brassGame.id;
-              if (!gameWeight) gameWeight = 'heavy';
             }
 
             // Asegurar que attendees[0]._results contenga siempre los datos para que Google Sheets nunca los pierda
@@ -1889,21 +1919,26 @@ const app = {
       const sDate = String(s.date || '');
       const sNotes = String(s.notes || '');
       const sId = String(s.id || '');
-      const isSeti = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26');
-      const isBrass = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
 
-      if (isSeti) {
-        let g = games.find(gm => /seti/i.test(gm.title));
+      const cleanDateWithoutYear = sDate.replace(/2026/g, '').replace(/26\d\d/g, '');
+      const isDay26 = /(?:^|[^\d])26(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-26') || sDate.endsWith('-26');
+      const isDay27 = /(?:^|[^\d])27(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-27') || sDate.endsWith('-27');
+
+      const isBrass = isDay27 || /brass/i.test(sNotes) || /brass/i.test(sId);
+      const isSeti = !isBrass && (isDay26 || /seti/i.test(sNotes) || /seti/i.test(sId));
+
+      if (isBrass) {
+        let g = games.find(gm => /brass/i.test(gm.title));
         if (!g) {
-          g = { ...DEFAULT_GAMES[0] };
+          g = { ...DEFAULT_GAMES[1] };
           games.push(g);
           updated = true;
         }
         s.gameId = g.id;
-      } else if (isBrass) {
-        let g = games.find(gm => /brass/i.test(gm.title));
+      } else if (isSeti) {
+        let g = games.find(gm => /seti/i.test(gm.title));
         if (!g) {
-          g = { ...DEFAULT_GAMES[1] };
+          g = { ...DEFAULT_GAMES[0] };
           games.push(g);
           updated = true;
         }
@@ -1994,11 +2029,34 @@ const app = {
       const sNotes = String(s.notes || '');
       const sId = String(s.id || '');
 
-      const isSeti = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
-                     (s.winnerId && araghon && s.winnerId === araghon.id && (!s.date || sDate.includes('26')));
-      const isBrass = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+      const cleanDateWithoutYear = sDate.replace(/2026/g, '').replace(/26\d\d/g, '');
+      const isDay26 = /(?:^|[^\d])26(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-26') || sDate.endsWith('-26');
+      const isDay27 = /(?:^|[^\d])27(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-27') || sDate.endsWith('-27');
 
-      if (isSeti) {
+      const isBrass = isDay27 || /brass/i.test(sNotes) || /brass/i.test(sId);
+      const isSeti = !isBrass && (isDay26 || /seti/i.test(sNotes) || /seti/i.test(sId));
+
+      if (isBrass) {
+        if (brassGame && s.gameId !== brassGame.id) {
+          s.gameId = brassGame.id;
+          updated = true;
+        }
+        if (s.notes && /seti/i.test(s.notes)) {
+          s.notes = 'Partida de Brass: Birmingham';
+          updated = true;
+        }
+        if (s.resultNotes && s.resultNotes.includes('despliegue científico')) {
+          s.resultNotes = '';
+          s.winnerId = '';
+          s.secondPlaceId = '';
+          s.thirdPlaceId = '';
+          s.firstPlaceScore = '';
+          s.secondPlaceScore = '';
+          s.thirdPlaceScore = '';
+          updated = true;
+        }
+        if (s.gameWeight !== 'heavy') { s.gameWeight = 'heavy'; updated = true; }
+      } else if (isSeti) {
         if (setiGame && s.gameId !== setiGame.id) {
           s.gameId = setiGame.id;
           updated = true;
@@ -2011,12 +2069,6 @@ const app = {
           s.resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico. Se resolvió ganador con VAR 😜';
           updated = true;
         }
-      } else if (isBrass) {
-        if (brassGame && s.gameId !== brassGame.id) {
-          s.gameId = brassGame.id;
-          updated = true;
-        }
-        if (s.gameWeight !== 'heavy') { s.gameWeight = 'heavy'; updated = true; }
       }
 
       const g = games.find(gm => gm.id === s.gameId);
@@ -4186,23 +4238,26 @@ const app = {
     const sNotes = String(session?.notes || '');
     const sId = String(session?.id || '');
 
-    const isSeti = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
-                   (session?.winnerId && friends.some(f => /araghon/i.test(f.name) && f.id === session.winnerId) && (!session.date || sDate.includes('26')));
-    const isBrass = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+    const cleanDateWithoutYear = sDate.replace(/2026/g, '').replace(/26\d\d/g, '');
+    const isDay26 = /(?:^|[^\d])26(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-26') || sDate.endsWith('-26');
+    const isDay27 = /(?:^|[^\d])27(?:[^\d]|$)/.test(cleanDateWithoutYear) || sDate.includes('-11-27') || sDate.endsWith('-27');
+
+    const isBrass = isDay27 || /brass/i.test(sNotes) || /brass/i.test(sId);
+    const isSeti = !isBrass && (isDay26 || /seti/i.test(sNotes) || /seti/i.test(sId));
 
     let game = null;
-    if (isSeti) {
-      game = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
-    } else if (isBrass) {
+    if (isBrass) {
       game = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
+    } else if (isSeti) {
+      game = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
     } else {
       game = games.find(g => g.id === session?.gameId) ||
              games.find(g => (g.title || '').trim().toLowerCase() === (session?.gameId || '').trim().toLowerCase());
     }
 
     if (!game || game.title === 'Juego de mesa') {
-      if (isSeti) game = DEFAULT_GAMES[0];
-      else if (isBrass) game = DEFAULT_GAMES[1];
+      if (isBrass) game = DEFAULT_GAMES[1];
+      else if (isSeti) game = DEFAULT_GAMES[0];
       else game = DEFAULT_GAMES[0];
     }
 
@@ -4659,7 +4714,9 @@ const app = {
       const sessionDateTime = new Date(`${sessionDateStr}T${cleanTime}:00`);
       if (!isNaN(sessionDateTime.getTime()) && new Date() >= sessionDateTime) return true;
     }
-    if (rawDate.includes('26') || rawDate.includes('27')) return true;
+    const cleanDateWithoutYear = rawDate.replace(/2026/g, '').replace(/26\d\d/g, '');
+    const isPastNov26or27 = /(?:^|[^\d])(26|27)(?:[^\d]|$)/.test(cleanDateWithoutYear) || rawDate.includes('-11-26') || rawDate.includes('-11-27');
+    if (isPastNov26or27 && rawDate.includes('11')) return true;
     return false;
   },
 
