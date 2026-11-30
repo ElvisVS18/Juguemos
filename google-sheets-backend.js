@@ -91,24 +91,11 @@ function crearTablasIniciales() {
   }
 }
 
-// Limpia juegos y sesiones de prueba antiguas sin tocar los datos reales creados por el usuario
+// Limpia sesiones de prueba antiguas sin tocar los juegos reales de la ludoteca
 function limpiarDatosDePrueba() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   
-  // Limpiar Juegos de prueba manteniendo los juegos reales (Wingspan, Brass, etc.)
-  const sheetJuegos = ss.getSheetByName('Juegos');
-  if (sheetJuegos && sheetJuegos.getLastRow() > 1) {
-    const data = sheetJuegos.getRange(2, 1, sheetJuegos.getLastRow() - 1, sheetJuegos.getLastColumn()).getValues();
-    for (let r = sheetJuegos.getLastRow(); r >= 2; r--) {
-      const id = String(data[r - 2][0] || '').trim();
-      const title = String(data[r - 2][1] || '').trim().toLowerCase();
-      if (['g1', 'g2', 'g3', 'g4'].includes(id) || ['catan', 'carcassonne', 'dixit', 'terraforming mars'].includes(title)) {
-        sheetJuegos.deleteRow(r);
-      }
-    }
-  }
-
-  // Limpiar Sesión de prueba antigua (s1 de Carlos)
+  // Limpiar únicamente sesión de prueba demo (s1 de Carlos), NUNCA tocar la hoja de Juegos
   const sheetSesiones = ss.getSheetByName('Sesiones');
   if (sheetSesiones && sheetSesiones.getLastRow() > 1) {
     for (let r = sheetSesiones.getLastRow(); r >= 2; r--) {
@@ -170,12 +157,6 @@ function doGet(e) {
         success: true,
         message: 'Amigo eliminado correctamente',
         friends: getSheetData(ss, 'Amigos')
-      };
-    } else if (action === 'search_bgg') {
-      const query = (e && e.parameter && (e.parameter.query || e.parameter.q)) || '';
-      result = {
-        success: true,
-        games: searchBggGames(query)
       };
     } else if (action === 'clean_test_data') {
       limpiarDatosDePrueba();
@@ -400,129 +381,4 @@ function setSheetData(ss, sheetName, items) {
 function jsonResponse(data) {
   return ContentService.createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
-}
-
-// Búsqueda oficial en BoardGameGeek (BGG XMLAPI2) mediante UrlFetchApp de Google Cloud
-function searchBggGames(query) {
-  const cleanQuery = (query || '').toString().trim();
-  if (!cleanQuery) return [];
-
-  try {
-    const searchUrl = 'https://boardgamegeek.com/xmlapi2/search?type=boardgame&query=' + encodeURIComponent(cleanQuery);
-    const searchRes = UrlFetchApp.fetch(searchUrl, { muteHttpExceptions: true, followRedirects: true });
-    if (searchRes.getResponseCode() !== 200) return [];
-
-    const searchXml = searchRes.getContentText();
-    const idRegex = /<item\s+type="boardgame"\s+id="(\d+)"/g;
-    const ids = [];
-    let match;
-    while ((match = idRegex.exec(searchXml)) !== null && ids.length < 8) {
-      if (!ids.includes(match[1])) ids.push(match[1]);
-    }
-
-    if (ids.length === 0) return [];
-
-    const thingUrl = 'https://boardgamegeek.com/xmlapi2/thing?id=' + ids.join(',') + '&stats=1';
-    const thingRes = UrlFetchApp.fetch(thingUrl, { muteHttpExceptions: true, followRedirects: true });
-    if (thingRes.getResponseCode() !== 200) return [];
-
-    const thingXml = thingRes.getContentText();
-    const itemRegex = /<item\s+type="boardgame"\s+id="(\d+)"[^>]*>([\s\S]*?)<\/item>/g;
-    const games = [];
-    let itemMatch;
-
-    while ((itemMatch = itemRegex.exec(thingXml)) !== null) {
-      const id = itemMatch[1];
-      const body = itemMatch[2];
-
-      let name = '';
-      const primaryMatch = body.match(/<name\s+type="primary"[^>]*value="([^"]*)"/i);
-      if (primaryMatch) {
-        name = decodeBggEntities(primaryMatch[1]);
-      } else {
-        const anyName = body.match(/<name[^>]*value="([^"]*)"/i);
-        if (anyName) name = decodeBggEntities(anyName[1]);
-      }
-      if (!name) continue;
-
-      const yearMatch = body.match(/<yearpublished[^>]*value="([^"]*)"/i);
-      const year = yearMatch ? yearMatch[1] : '';
-
-      const imgMatch = body.match(/<image>([^<]*)<\/image>/i);
-      const thumbMatch = body.match(/<thumbnail>([^<]*)<\/thumbnail>/i);
-      let image = imgMatch ? imgMatch[1].trim() : (thumbMatch ? thumbMatch[1].trim() : '');
-      let thumbnail = thumbMatch ? thumbMatch[1].trim() : image;
-
-      if (image.startsWith('//')) image = 'https:' + image;
-      if (thumbnail.startsWith('//')) thumbnail = 'https:' + thumbnail;
-
-      const minpMatch = body.match(/<minplayers[^>]*value="([^"]*)"/i);
-      const maxpMatch = body.match(/<maxplayers[^>]*value="([^"]*)"/i);
-      const minPlayers = minpMatch ? parseInt(minpMatch[1], 10) || 1 : 1;
-      const maxPlayers = maxpMatch ? parseInt(maxpMatch[1], 10) || minPlayers : minPlayers;
-
-      const playMatch = body.match(/<playingtime[^>]*value="([^"]*)"/i);
-      const maxPlayMatch = body.match(/<maxplaytime[^>]*value="([^"]*)"/i);
-      const durationMin = playMatch ? parseInt(playMatch[1], 10) || (maxPlayMatch ? parseInt(maxPlayMatch[1], 10) || 60 : 60) : 60;
-
-      const descMatch = body.match(/<description>([\s\S]*?)<\/description>/i);
-      let description = descMatch ? decodeBggEntities(descMatch[1]) : '';
-      if (description.length > 500) {
-        description = description.substring(0, 497) + '...';
-      }
-
-      const ratingMatch = body.match(/<average[^>]*value="([^"]*)"/i);
-      const rating = ratingMatch ? parseFloat(ratingMatch[1]).toFixed(1) : null;
-
-      games.push({
-        id: 'bgg_' + id,
-        bggId: id,
-        title: name,
-        year: year,
-        minPlayers: minPlayers,
-        maxPlayers: maxPlayers,
-        durationMin: durationMin,
-        image: image,
-        thumbnail: thumbnail,
-        description: description,
-        rating: rating,
-        source: 'bgg'
-      });
-    }
-
-    const qLower = cleanQuery.toLowerCase();
-    games.sort(function(a, b) {
-      const aTitle = a.title.toLowerCase();
-      const bTitle = b.title.toLowerCase();
-      const aExact = aTitle === qLower ? -1 : 0;
-      const bExact = bTitle === qLower ? -1 : 0;
-      if (aExact !== bExact) return aExact - bExact;
-      const aStarts = aTitle.indexOf(qLower) === 0 ? -1 : 0;
-      const bStarts = bTitle.indexOf(qLower) === 0 ? -1 : 0;
-      return aStarts - bStarts;
-    });
-
-    return games;
-  } catch (err) {
-    return [];
-  }
-}
-
-function decodeBggEntities(str) {
-  if (!str) return '';
-  return str
-    .replace(/&#10;/g, '\n')
-    .replace(/&#(\d+);/g, function(m, dec) { return String.fromCharCode(dec); })
-    .replace(/&#x([0-9a-fA-F]+);/g, function(m, hex) { return String.fromCharCode(parseInt(hex, 16)); })
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&mdash;/g, '—')
-    .replace(/&ndash;/g, '–')
-    .replace(/&hellip;/g, '...')
-    .replace(/<[^>]*>/g, '')
-    .trim();
 }

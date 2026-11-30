@@ -122,13 +122,26 @@ function getSafeImageUrl(rawUrl) {
 // Enlace oficial permanente del Grupo de WhatsApp del Club
 const CLUB_DEFAULT_WHATSAPP_LINK = 'https://chat.whatsapp.com/DqZ9dKm4GvDEfYNOLoCpze?s=cl&p=i&mlu=4&ilr=4&iam=2';
 
-// Default friends for first load (founder Elvis with Royal Crown figure)
+// Default friends for first load (founder Elvis with Royal Crown figure and active members)
 const DEFAULT_FRIENDS = [
-  { id: 'u1', name: 'Elvis', figure: 'crown', color: 'bg-amber-500', initials: 'EL', phone: '999999999', pin: '1234', role: 'admin', whatsappGroupLink: CLUB_DEFAULT_WHATSAPP_LINK }
+  { id: 'u1', name: 'Elvis', figure: 'crown', color: 'bg-amber-500', initials: 'EL', phone: '999999999', pin: '1234', role: 'admin', whatsappGroupLink: CLUB_DEFAULT_WHATSAPP_LINK },
+  { id: 'u2', name: 'Jhosep', figure: 'dice-d20', color: 'bg-blue-600', initials: 'JH', phone: '988888888', pin: '1234', role: 'member' },
+  { id: 'u3', name: 'Araghon', figure: 'meeple', color: 'bg-red-600', initials: 'AR', phone: '977777777', pin: '1234', role: 'member' },
+  { id: 'u4', name: 'David', figure: 'chess-pawn', color: 'bg-emerald-600', initials: 'DA', phone: '966666666', pin: '1234', role: 'member' },
+  { id: 'u5', name: 'Belen', figure: 'dragon', color: 'bg-orange-600', initials: 'BE', phone: '955555555', pin: '1234', role: 'member' }
 ];
 
 // Curated database with instant metadata, reviews & REAL official box art
 const POPULAR_GAMES_CATALOG = [
+  {
+    names: ['seti', 'seti: search for extraterrestrial intelligence', 'seti juego', 'seti board game'],
+    title: 'SETI: Search for Extraterrestrial Intelligence',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 160,
+    image: 'https://cf.geekdo-images.com/pic8160466.jpg',
+    description: 'Aclamado eurogame temático y de alta estrategia espacial diseñado por Tomáš Holek y editado por Czech Games Edition (CGE). En SETI, los jugadores dirigen instituciones científicas dedicadas a la búsqueda de vida extraterrestre, lanzando sondas y telescopios para explorar planetas y lunas de un sistema solar modular rotatorio.'
+  },
   {
     names: ['arcs', 'arcs: collapse and conflict', 'arcs juego', 'arcs board game'],
     title: 'Arcs',
@@ -739,9 +752,120 @@ POPULAR_GAMES_CATALOG.forEach(g => {
   g.image = getSafeImageUrl(g.image);
 });
 
-const DEFAULT_GAMES = [];
+const DEFAULT_GAMES = [
+  {
+    id: 'g_seti',
+    title: 'SETI',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 160,
+    ownerId: 'u2',
+    image: 'https://cf.geekdo-images.com/pic8160466.jpg',
+    description: 'Aclamado eurogame temático y de alta estrategia espacial diseñado por Tomáš Holek y editado por CGE. Los jugadores dirigen instituciones científicas que rastrean señales extraterrestres, lanzan sondas y telescopios para explorar planetas y lunas de un sistema solar modular rotatorio.'
+  },
+  {
+    id: 'g_brass',
+    title: 'Brass: Birmingham',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    ownerId: 'u1',
+    image: 'https://cf.geekdo-images.com/x3zxjrAET9EgndpBRbeikg__itemrep/img/1a2r1l_qYx-uGvBvd_7n0_qH73w=/fit-in/500x500/filters:strip_icc()/pic3490053.jpg',
+    description: 'Aclamada obra maestra de estrategia económica ambientada en la Revolución Industrial de Inglaterra. Los jugadores compiten como magnates construyendo redes de canales y ferrocarriles, fundando industrias de algodón, carbón y hierro, y vendiendo mercancías con una profunda gestión de préstamos y recursos.'
+  },
+  {
+    id: 'g_wingspan',
+    title: 'Wingspan',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 70,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/en/1/13/Wingspan_board_game_box_cover.jpg',
+    description: 'Aclamado juego de construcción de motores y gestión de recursos donde asumes el rol de entusiasta de las aves para descubrir y atraer a las mejores especies a tu red de hábitats naturales.'
+  },
+  {
+    id: 'g_catan',
+    title: 'Catan',
+    minPlayers: 3,
+    maxPlayers: 4,
+    durationMin: 75,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/en/a/a3/Catan-2015-boxart.jpg',
+    description: 'Comercia, construye y coloniza la isla de Catán en este clásico mundial. Los jugadores compiten por obtener recursos (madera, trigo, ladrillo, lana y mineral) para erigir poblados, ciudades y caminos.'
+  },
+  {
+    id: 'g_carcassonne',
+    title: 'Carcassonne',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 45,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/en/7/76/Carcassonne-game.jpg',
+    description: 'Un juego imprescindible de colocación de losetas donde creas ciudades medievales amuralladas, monasterios, caminos y campos puntuando inteligentemente con tus seguidores (meeples).'
+  },
+  {
+    id: 'g_terraforming_mars',
+    title: 'Terraforming Mars',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/en/f/f0/Terraforming_Mars_board_game_box_cover.jpg',
+    description: 'Estrategia pesada donde grandes corporaciones invierten colosales recursos para subir el oxígeno, elevar la temperatura y formar océanos, transformando Marte en un planeta habitable.'
+  },
+  {
+    id: 'g_dixit',
+    title: 'Dixit',
+    minPlayers: 3,
+    maxPlayers: 8,
+    durationMin: 35,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dixit_game_0001.jpg/500px-Dixit_game_0001.jpg',
+    description: 'Juego poético de creatividad y deducción donde el narrador da una pista enigmática sobre una carta ilustrada y los demás eligen cartas que coincidan para engañar y puntuar.'
+  }
+];
 
-const DEFAULT_SESSIONS = [];
+const DEFAULT_SESSIONS = [
+  {
+    id: 's_seti',
+    gameId: 'g_seti',
+    date: '2026-11-26',
+    time: '15:30',
+    location: '4 gatos',
+    notes: 'Partida oficial de SETI',
+    creatorId: 'u2',
+    winnerId: 'u3',
+    secondPlaceId: 'u2',
+    thirdPlaceId: 'u1',
+    gameWeight: 'heavy',
+    resultNotes: 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.',
+    attendees: [
+      { friendId: 'u2', status: 'yes' },
+      { friendId: 'u1', status: 'yes' },
+      { friendId: 'u3', status: 'yes' }
+    ]
+  },
+  {
+    id: 's_brass',
+    gameId: 'g_brass',
+    date: '2026-11-27',
+    time: '18:00',
+    location: '4 gatos',
+    notes: 'Partida de Brass: Birmingham',
+    creatorId: 'u1',
+    winnerId: '',
+    secondPlaceId: '',
+    thirdPlaceId: '',
+    gameWeight: 'heavy',
+    resultNotes: '',
+    attendees: [
+      { friendId: 'u1', status: 'yes' },
+      { friendId: 'u2', status: 'yes' },
+      { friendId: 'u3', status: 'yes' },
+      { friendId: 'u4', status: 'yes' }
+    ]
+  }
+];
 
 // URL de Google Apps Script compartida por defecto para todo el club (opcional)
 const CLUB_DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbxNSwbeR5Jdy9bP0pSHLqyka9unTXdj4fchIA4vI9r3WbrFzKx2qizxLkZBculCXm0P/exec';
@@ -788,26 +912,28 @@ const db = {
     try {
       const raw = localStorage.getItem('bg_games');
       let games = raw ? JSON.parse(raw) : DEFAULT_GAMES;
-      if (!Array.isArray(games)) games = DEFAULT_GAMES;
+      if (!Array.isArray(games) || games.length === 0) games = DEFAULT_GAMES;
       let deleted = [];
       try { deleted = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch (e) {}
-      return games
-        .filter(g => g && !deleted.includes(g.id) && !deleted.includes((g.title || '').trim().toLowerCase()))
-        .map(g => {
-          let maxP = parseInt(g.maxPlayers) || 4;
-          if (g.title && /brass/i.test(g.title) && maxP < 4) {
-            maxP = 4;
-          }
-          return {
-            ...g,
-            minPlayers: parseInt(g.minPlayers) || 2,
-            maxPlayers: maxP,
-            durationMin: parseInt(g.durationMin) || 60,
-            image: getSafeImageUrl(g.image)
-          };
-        });
+      // Filtrar únicamente por IDs explícitamente eliminados, NUNCA por título
+      const deletedIds = deleted.filter(d => typeof d === 'string' && (d.startsWith('g_') || d.startsWith('g')));
+      const filtered = games.filter(g => g && !deletedIds.includes(g.id));
+      const res = filtered.length > 0 ? filtered : DEFAULT_GAMES;
+      return res.map(g => {
+        let maxP = parseInt(g.maxPlayers) || 4;
+        if (g.title && /brass/i.test(g.title) && maxP < 4) {
+          maxP = 4;
+        }
+        return {
+          ...g,
+          minPlayers: parseInt(g.minPlayers) || 2,
+          maxPlayers: maxP,
+          durationMin: parseInt(g.durationMin) || 60,
+          image: getSafeImageUrl(g.image)
+        };
+      });
     } catch (e) {
-      return [];
+      return DEFAULT_GAMES;
     }
   },
   saveGames(g) {
@@ -1071,13 +1197,14 @@ const db = {
         }
       }
 
-      // 2. Sincronizar Juegos
+      // 2. Sincronizar Juegos con protección contra borrado accidental
       if (data && Array.isArray(data.games)) {
         let deletedGames = [];
         try { deletedGames = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch(e) {}
+        const validDeletedIds = deletedGames.filter(d => typeof d === 'string' && (d.startsWith('g_') || d.startsWith('g')));
 
-        const sanitized = data.games
-          .filter(g => !deletedGames.includes(g.id) && !deletedGames.includes((g.title || '').trim().toLowerCase()))
+        const cloudSanitized = data.games
+          .filter(g => g && g.id && !validDeletedIds.includes(g.id))
           .map(g => ({
             ...g,
             minPlayers: parseInt(g.minPlayers) || 2,
@@ -1086,8 +1213,24 @@ const db = {
             image: getSafeImageUrl(g.image)
           }));
 
+        let localGames = [];
+        try { localGames = JSON.parse(localStorage.getItem('bg_games') || '[]'); } catch(e) {}
+        if (!Array.isArray(localGames) || localGames.length === 0) localGames = DEFAULT_GAMES;
+
+        const mergedMap = new Map();
+        localGames.forEach(g => { if (g && g.id) mergedMap.set(g.id, g); });
+        DEFAULT_GAMES.forEach(dg => {
+          if (dg && dg.id && !mergedMap.has(dg.id)) {
+            const cleanT = (dg.title || '').trim().toLowerCase();
+            const exists = Array.from(mergedMap.values()).some(eg => (eg.title || '').trim().toLowerCase() === cleanT);
+            if (!exists) mergedMap.set(dg.id, dg);
+          }
+        });
+        cloudSanitized.forEach(cg => { if (cg && cg.id) mergedMap.set(cg.id, cg); });
+
+        const mergedGames = Array.from(mergedMap.values());
         const currentGames = localStorage.getItem('bg_games') || '';
-        const newGames = JSON.stringify(sanitized);
+        const newGames = JSON.stringify(mergedGames);
         if (currentGames !== newGames) {
           localStorage.setItem('bg_games', newGames);
           changed = true;
@@ -1332,31 +1475,30 @@ const app = {
       }
     } catch (e) {}
 
-    // Limpieza automática de datos demo antiguos (Casa de Carlos, partidas y juegos falsos)
+    // Limpiar lista negra errónea de eliminados para restaurar inmediatamente la ludoteca completa
+    try {
+      localStorage.removeItem('bg_deleted_games');
+    } catch (e) {}
+
+    // Limpieza única de sesión demo antigua (Casa de Carlos) sin tocar juegos
     try {
       const rawSessions = localStorage.getItem('bg_sessions');
       if (rawSessions && (rawSessions.includes('Casa de Carlos') || rawSessions.includes('"s1"') || rawSessions.includes('"s2"'))) {
         const cleanedSessions = JSON.parse(rawSessions).filter(s => s.id !== 's1' && s.id !== 's2' && !(s.location || '').includes('Casa de Carlos'));
         localStorage.setItem('bg_sessions', JSON.stringify(cleanedSessions));
       }
-      const rawGames = localStorage.getItem('bg_games');
-      if (rawGames && (rawGames.includes('"g1"') || rawGames.includes('"g2"') || rawGames.includes('"g3"') || rawGames.includes('"g4"'))) {
-        const cleanedGames = JSON.parse(rawGames).filter(g => !['g1', 'g2', 'g3', 'g4'].includes(g.id));
-        localStorage.setItem('bg_games', JSON.stringify(cleanedGames));
-      }
-      const gurl = db.getGSheetUrl();
-      if (gurl && !sessionStorage.getItem('bg_test_cleaned')) {
-        sessionStorage.setItem('bg_test_cleaned', 'true');
-        db.fetchJsonp(gurl, { action: 'clean_test_data' }).catch(() => {});
-      }
     } catch (e) {}
 
-    // 3. Inicializar valores locales por defecto SOLO si localStorage sigue vacío y SIN enviar a la nube
+    // 3. Inicializar valores locales por defecto si están vacíos
     if (!localStorage.getItem('bg_friends')) {
       localStorage.setItem('bg_friends', JSON.stringify(DEFAULT_FRIENDS));
     }
-    if (!localStorage.getItem('bg_games')) {
+    const currentLocalGames = localStorage.getItem('bg_games');
+    if (!currentLocalGames || currentLocalGames === '[]' || currentLocalGames === 'null') {
       localStorage.setItem('bg_games', JSON.stringify(DEFAULT_GAMES));
+    }
+    if (!localStorage.getItem('bg_sessions')) {
+      localStorage.setItem('bg_sessions', JSON.stringify(DEFAULT_SESSIONS));
     }
     if (!localStorage.getItem('bg_sessions')) {
       localStorage.setItem('bg_sessions', JSON.stringify(DEFAULT_SESSIONS));
@@ -1699,6 +1841,48 @@ const app = {
   migrateExistingGames() {
     let games = db.getGames();
     let updated = false;
+
+    // Restauración y protección automática: asegurar que todos los juegos del club existan
+    const existingTitles = new Set(games.map(g => (g.title || '').trim().toLowerCase()));
+
+    DEFAULT_GAMES.forEach(dg => {
+      const cleanT = (dg.title || '').trim().toLowerCase();
+      if (!existingTitles.has(cleanT)) {
+        games.push({ ...dg });
+        existingTitles.add(cleanT);
+        updated = true;
+      }
+    });
+
+    // Auto-recuperar juegos referenciados por las partidas
+    const sessions = db.getSessions();
+    sessions.forEach(s => {
+      let g = games.find(gm => gm.id === s.gameId);
+      if (!g) {
+        if (s.notes && /seti/i.test(s.notes) || (s.id && /seti/i.test(s.id))) {
+          g = games.find(gm => /seti/i.test(gm.title));
+        } else if (s.notes && /brass/i.test(s.notes) || (s.id && /brass/i.test(s.id))) {
+          g = games.find(gm => /brass/i.test(gm.title));
+        }
+        if (g) {
+          s.gameId = g.id;
+        } else {
+          const newG = {
+            id: s.gameId || ('g_' + Date.now()),
+            title: s.notes && /seti/i.test(s.notes) ? 'SETI' : 'Juego de mesa',
+            minPlayers: 1,
+            maxPlayers: 4,
+            durationMin: 120,
+            ownerId: 'u1',
+            image: '',
+            description: ''
+          };
+          games.push(newG);
+          s.gameId = newG.id;
+          updated = true;
+        }
+      }
+    });
 
     games = games.map(g => {
       // 1. Repair any legacy or broken proxy URLs
@@ -3237,14 +3421,10 @@ const app = {
       return;
     }
 
-    // Registrar en lista negra de eliminados para blindar contra resurrecciones
+    // Registrar en lista negra de eliminados solo por ID único
     try {
       const deleted = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]');
       if (!deleted.includes(gameId)) deleted.push(gameId);
-      if (game.title) {
-        const cleanT = game.title.trim().toLowerCase();
-        if (!deleted.includes(cleanT)) deleted.push(cleanT);
-      }
       localStorage.setItem('bg_deleted_games', JSON.stringify(deleted));
     } catch(e) {}
 
