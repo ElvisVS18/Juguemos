@@ -1384,7 +1384,92 @@ POPULAR_GAMES_CATALOG.forEach(g => {
   g.image = getSafeImageUrl(g.image);
 });
 
-const DEFAULT_GAMES = [];
+const DEFAULT_GAMES = [
+  {
+    id: 'game_catan',
+    title: 'Catan',
+    minPlayers: 3,
+    maxPlayers: 4,
+    durationMin: 75,
+    ownerId: 'u1',
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Catan_Box_Art.jpg&w=600&output=jpg',
+    summary: 'Comercia, construye y coloniza la isla de Catan con materias primas y poblados.',
+    description: 'El clásico moderno de negociación y gestión de recursos: coloniza la isla de Catan recolectando madera, arcilla, trigo, ovejas y mineral. Comercia con tus compañeros de mesa y construye carreteras, poblados y ciudades para alcanzar los 10 puntos de victoria.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  },
+  {
+    id: 'game_carcassonne',
+    title: 'Carcassonne',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 45,
+    ownerId: 'u1',
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/76/Carcassonne_box.jpg&w=600&output=jpg',
+    summary: 'Coloca losetas de caminos, ciudades fortificadas y monasterios con tus meeples.',
+    description: 'Obra maestra de colocación de losetas en el sur de Francia medieval: forma el mapa turno a turno creando caminos, abadías y castillos amurallados desplegando a tus seguidores estratégicamente.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  },
+  {
+    id: 'game_dixit',
+    title: 'Dixit',
+    minPlayers: 3,
+    maxPlayers: 8,
+    durationMin: 35,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Dixit_game_0001.jpg/500px-Dixit_game_0001.jpg',
+    summary: 'Juego poético de creatividad, pistas enigmáticas y deducción con bellas cartas ilustradas.',
+    description: 'Premio Spiel des Jahres. Juego poético de creatividad y deducción donde el narrador da una pista enigmática sobre una carta ilustrada y los demás eligen cartas que coincidan para engañar y puntuar.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  },
+  {
+    id: 'game_terraforming_mars',
+    title: 'Terraforming Mars',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    ownerId: 'u1',
+    image: 'https://upload.wikimedia.org/wikipedia/en/f/f0/Terraforming_Mars_board_game_box_cover.jpg',
+    summary: 'Megacorporaciones transformando Marte: eleva temperatura, oxígeno y océanos con motores de cartas.',
+    description: 'Megacorporaciones compitiendo por hacer habitable el planeta rojo: eleva la temperatura, el nivel de oxígeno y los océanos mientras gestionas proyectos científicos colosales mediante construcción de motores de cartas.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  },
+  {
+    id: 'game_seti',
+    title: 'SETI: Search for Extraterrestrial Intelligence',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 150,
+    ownerId: 'u1',
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/3q1jO_L3m9uY1f8K4RzM_g__itemrep/img/3m37P9vE5c9Z74F5ePq_WvKj_4s=/fit-in/500x500/filters:strip_icc()/pic7983637.png&w=600&output=jpg',
+    summary: 'Lidera una agencia espacial explorando el sistema solar y buscando señales alienígenas.',
+    description: 'Juego de estrategia científica espacial de Tomáš Holek. Lidera una agencia espacial explorando el sistema solar, enviando sondas a planetas y lunas, analizando señales de radio y buscando rastros de vida extraterrestre.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  },
+  {
+    id: 'game_brass_birmingham',
+    title: 'Brass: Birmingham',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 120,
+    ownerId: 'u1',
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/x3zxjr-Vw5woU6ZBoQ2A_g__itemrep/img/pic3490053.jpg&w=600&output=jpg',
+    summary: 'Estrategia económica profunda durante la Revolución Industrial británica: canales, trenes e industrias.',
+    description: '#1 Histórico en el ranking mundial de BGG. Estrategia económica e industrial profunda en la Inglaterra de la Revolución Industrial: construye canales, ferrocarriles, fábricas de algodón, cervecerías y minas de carbón.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  },
+  {
+    id: 'game_nemesis',
+    title: 'Nemesis',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    ownerId: 'u1',
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic417405.jpg&w=600&output=jpg',
+    summary: 'Supervivencia y ciencia ficción cinematográfica a bordo de una nave infestada de intrusos alienígenas.',
+    description: 'Tensa experiencia de supervivencia espacial semi-cooperativa: despiertas de la hibernación en una nave dañada infestada de criaturas hostiles, mientras cada tripulante persigue sus propios objetivos ocultos.',
+    createdAt: '2024-01-01T00:00:00.000Z'
+  }
+];
 
 const DEFAULT_SESSIONS = [];
 
@@ -1432,12 +1517,24 @@ const db = {
   getGames() {
     try {
       const raw = localStorage.getItem('bg_games');
-      let games = raw ? JSON.parse(raw) : DEFAULT_GAMES;
-      if (!Array.isArray(games)) games = DEFAULT_GAMES;
+      let games = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(games) || games.length === 0) {
+        // 1. Intentar recuperar desde el respaldo local persistente
+        try {
+          const bkp = localStorage.getItem('bg_games_backup');
+          if (bkp) games = JSON.parse(bkp);
+        } catch (e) {}
+      }
+      // 2. Si todavía está vacío, restaurar automáticamente con los juegos oficiales del club
+      if (!Array.isArray(games) || games.length === 0) {
+        games = DEFAULT_GAMES.map(g => ({ ...g }));
+        localStorage.setItem('bg_games', JSON.stringify(games));
+        localStorage.setItem('bg_games_backup', JSON.stringify(games));
+      }
       let deleted = [];
       try { deleted = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch (e) {}
       return games
-        .filter(g => g && !deleted.includes(g.id) && !deleted.includes((g.title || '').trim().toLowerCase()))
+        .filter(g => g && g.id && !deleted.includes(g.id))
         .map(g => {
           let maxP = parseInt(g.maxPlayers) || 4;
           if (g.title && /brass/i.test(g.title) && maxP < 4) {
@@ -1445,6 +1542,7 @@ const db = {
           }
           return {
             ...g,
+            summary: g.summary || '',
             minPlayers: parseInt(g.minPlayers) || 2,
             maxPlayers: maxP,
             durationMin: parseInt(g.durationMin) || 60,
@@ -1452,11 +1550,16 @@ const db = {
           };
         });
     } catch (e) {
-      return [];
+      return DEFAULT_GAMES.map(g => ({ ...g }));
     }
   },
   saveGames(g) {
-    localStorage.setItem('bg_games', JSON.stringify(g));
+    if (Array.isArray(g)) {
+      localStorage.setItem('bg_games', JSON.stringify(g));
+      if (g.length > 0) {
+        localStorage.setItem('bg_games_backup', JSON.stringify(g));
+      }
+    }
     this.pushToGoogleSheets();
   },
   getSessions() {
@@ -1720,26 +1823,78 @@ const db = {
         }
       }
 
-      // 2. Sincronizar Juegos
+      // 2. Sincronizar Juegos de forma segura y NO destructiva (Smart Two-way Merge)
       if (data && Array.isArray(data.games)) {
         let deletedGames = [];
         try { deletedGames = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch(e) {}
 
         const sanitized = data.games
-          .filter(g => !deletedGames.includes(g.id) && !deletedGames.includes((g.title || '').trim().toLowerCase()))
+          .filter(g => g && g.id && !deletedGames.includes(g.id))
           .map(g => ({
             ...g,
+            summary: g.summary || '',
             minPlayers: parseInt(g.minPlayers) || 2,
             maxPlayers: parseInt(g.maxPlayers) || 4,
             durationMin: parseInt(g.durationMin) || 60,
             image: getSafeImageUrl(g.image)
           }));
 
-        const currentGames = localStorage.getItem('bg_games') || '';
-        const newGames = JSON.stringify(sanitized);
-        if (currentGames !== newGames) {
-          localStorage.setItem('bg_games', newGames);
-          changed = true;
+        // Obtener juegos locales actuales
+        let localGames = [];
+        try {
+          const rawLocal = localStorage.getItem('bg_games');
+          if (rawLocal) localGames = JSON.parse(rawLocal);
+        } catch(e) {}
+
+        if (!Array.isArray(localGames) || localGames.length === 0) {
+          try {
+            const bkp = localStorage.getItem('bg_games_backup');
+            if (bkp) localGames = JSON.parse(bkp);
+          } catch(e) {}
+        }
+        if (!Array.isArray(localGames) || localGames.length === 0) {
+          localGames = DEFAULT_GAMES.map(g => ({ ...g }));
+        }
+
+        // FUSIÓN INTELIGENTE (Non-destructive Two-way Merge):
+        // Si Google Sheets viene vacío o con 0 juegos, NUNCA borres los juegos locales.
+        // En su lugar, envía los juegos locales a Google Sheets para poblar la nube.
+        if (sanitized.length === 0 && localGames.length > 0) {
+          localStorage.setItem('bg_games', JSON.stringify(localGames));
+          localStorage.setItem('bg_games_backup', JSON.stringify(localGames));
+          // Subir a la nube en segundo plano para que la hoja no quede vacía
+          setTimeout(() => { db.pushToGoogleSheets(); }, 1500);
+        } else {
+          // Si la nube trajo juegos, fusionar conservando locales y agregando de la nube
+          const gameMap = new Map();
+          localGames.forEach(g => {
+            if (g && g.id) gameMap.set(g.id, g);
+          });
+          sanitized.forEach(cg => {
+            if (cg && cg.id) {
+              const existing = gameMap.get(cg.id);
+              if (existing) {
+                gameMap.set(cg.id, {
+                  ...existing,
+                  ...cg,
+                  summary: cg.summary || existing.summary || '',
+                  image: getSafeImageUrl(cg.image || existing.image),
+                  description: cg.description || existing.description || ''
+                });
+              } else {
+                gameMap.set(cg.id, cg);
+              }
+            }
+          });
+
+          const mergedGames = Array.from(gameMap.values());
+          const currentGamesStr = localStorage.getItem('bg_games') || '';
+          const newGamesStr = JSON.stringify(mergedGames);
+          if (currentGamesStr !== newGamesStr) {
+            localStorage.setItem('bg_games', newGamesStr);
+            localStorage.setItem('bg_games_backup', newGamesStr);
+            changed = true;
+          }
         }
       }
 
@@ -1985,31 +2140,14 @@ const app = {
       }
     } catch (e) {}
 
-    // Limpieza automática de datos demo antiguos (Casa de Carlos, partidas y juegos falsos)
-    try {
-      const rawSessions = localStorage.getItem('bg_sessions');
-      if (rawSessions && (rawSessions.includes('Casa de Carlos') || rawSessions.includes('"s1"') || rawSessions.includes('"s2"'))) {
-        const cleanedSessions = JSON.parse(rawSessions).filter(s => s.id !== 's1' && s.id !== 's2' && !(s.location || '').includes('Casa de Carlos'));
-        localStorage.setItem('bg_sessions', JSON.stringify(cleanedSessions));
-      }
-      const rawGames = localStorage.getItem('bg_games');
-      if (rawGames && (rawGames.includes('"g1"') || rawGames.includes('"g2"') || rawGames.includes('"g3"') || rawGames.includes('"g4"'))) {
-        const cleanedGames = JSON.parse(rawGames).filter(g => !['g1', 'g2', 'g3', 'g4'].includes(g.id));
-        localStorage.setItem('bg_games', JSON.stringify(cleanedGames));
-      }
-      const gurl = db.getGSheetUrl();
-      if (gurl && !sessionStorage.getItem('bg_test_cleaned')) {
-        sessionStorage.setItem('bg_test_cleaned', 'true');
-        db.fetchJsonp(gurl, { action: 'clean_test_data' }).catch(() => {});
-      }
-    } catch (e) {}
-
     // 3. Inicializar valores locales por defecto SOLO si localStorage sigue vacío y SIN enviar a la nube
     if (!localStorage.getItem('bg_friends')) {
       localStorage.setItem('bg_friends', JSON.stringify(DEFAULT_FRIENDS));
     }
-    if (!localStorage.getItem('bg_games')) {
+    const currentLocalGames = localStorage.getItem('bg_games');
+    if (!currentLocalGames || currentLocalGames === '[]' || currentLocalGames.trim() === '') {
       localStorage.setItem('bg_games', JSON.stringify(DEFAULT_GAMES));
+      localStorage.setItem('bg_games_backup', JSON.stringify(DEFAULT_GAMES));
     }
     if (!localStorage.getItem('bg_sessions')) {
       localStorage.setItem('bg_sessions', JSON.stringify(DEFAULT_SESSIONS));
@@ -2351,6 +2489,10 @@ const app = {
 
   migrateExistingGames() {
     let games = db.getGames();
+    if (!games || games.length === 0) {
+      games = DEFAULT_GAMES.map(g => ({ ...g }));
+      db.saveGames(games);
+    }
     let updated = false;
 
     games = games.map(g => {
@@ -6516,22 +6658,22 @@ const app = {
     this.openModal('modal-new-game-success');
   },
 
-  confirmShareNewGame() {
+  async confirmShareNewGame() {
     const gId = this.pendingNewGameId;
     this.closeModal('modal-new-game-success');
     if (gId) {
-      this.shareNewGameToWhatsapp(gId);
+      await this.shareNewGameToWhatsapp(gId);
     }
   },
 
-  shareNewGameToWhatsapp(gameId) {
+  async shareNewGameToWhatsapp(gameId) {
     const games = db.getGames();
     const game = games.find(g => g.id === gameId);
     if (!game) return;
 
     const friends = db.getFriends();
     const owner = friends.find(f => f.id === game.ownerId) || { name: 'Comunitario' };
-    const shareUrl = 'https://elvisvs18.github.io/Juguemos/';
+    const shareUrl = this.getShareUrl();
 
     // Extracto limpio y conciso de la reseña
     let reviewSnippet = (game.description || '').trim();
@@ -6539,7 +6681,10 @@ const app = {
       reviewSnippet = reviewSnippet.substring(0, 250).trim() + '...';
     }
 
-    const lines = [
+    const safeCoverUrl = getSafeImageUrl(game.image);
+
+    // Texto con formato limpio y emojis para WhatsApp
+    const baseLines = [
       '🎲✨ ¡NUEVO JUEGO EN LA LUDOTECA DEL CLUB! ✨🎲',
       '',
       `🔥 Juego: *${game.title}*`,
@@ -6554,11 +6699,163 @@ const app = {
       shareUrl
     ].filter(l => l !== null && l !== undefined && l !== '');
 
-    const fullMsg = lines.join('\n');
+    // 1. Intentar convertir la imagen a un archivo real para compartir nativo (WhatsApp con foto adjunta)
+    let imageFile = null;
+    if (safeCoverUrl) {
+      try {
+        let fetchTarget = safeCoverUrl;
+        if (!safeCoverUrl.startsWith('data:') && !safeCoverUrl.includes('wsrv.nl')) {
+          fetchTarget = `https://wsrv.nl/?url=${encodeURIComponent(safeCoverUrl)}&w=800&output=jpg`;
+        }
+        const imgRes = await fetch(fetchTarget);
+        if (imgRes.ok) {
+          const imgBlob = await imgRes.blob();
+          const cleanName = (game.title || 'juego').replace(/[^a-zA-Z0-9]/g, '_');
+          imageFile = new File([imgBlob], `${cleanName}.jpg`, { type: 'image/jpeg' });
+        }
+      } catch (err) {
+        console.warn('No se pudo convertir la imagen para compartir:', err);
+      }
+    }
+
+    // 2. Método Principal en Celulares: Web Share API con archivo de foto adjunto
+    // Al enviar el archivo, WhatsApp abre la pantalla de envío con la FOTO real y el texto como pie de foto
+    if (imageFile && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+      try {
+        await navigator.share({
+          files: [imageFile],
+          title: `Nuevo Juego: ${game.title}`,
+          text: baseLines.join('\n')
+        });
+        return;
+      } catch (shareErr) {
+        if (shareErr.name === 'AbortError') return;
+        console.warn('Fallo en navigator.share con imagen, usando fallback:', shareErr);
+      }
+    }
+
+    // 3. Fallback (PC o navegadores sin Web Share de archivos):
+    // Incluir enlace de la portada para que WhatsApp genere la tarjeta visual de previsualización
+    const fallbackLines = [...baseLines];
+    if (safeCoverUrl && !safeCoverUrl.startsWith('data:')) {
+      const idx = fallbackLines.findIndex(l => l.startsWith('🎯'));
+      if (idx !== -1) {
+        fallbackLines.splice(idx, 0, `🖼️ Portada oficial:\n${safeCoverUrl}`, '');
+      } else {
+        fallbackLines.push(`🖼️ Portada oficial:\n${safeCoverUrl}`);
+      }
+    }
+
+    // Opcional en PC: si es posible, copiar también la imagen al portapapeles para facilitar pegar con Ctrl+V
+    if (imageFile && navigator.clipboard && window.ClipboardItem) {
+      try {
+        const pngBlob = await this._convertBlobToPng(imageFile);
+        if (pngBlob) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+        }
+      } catch(e) {}
+    }
+
+    const fullMsg = fallbackLines.join('\n');
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fullMsg)}`, '_blank');
   },
 
+  _convertBlobToPng(blob) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          canvas.toBlob((b) => {
+            URL.revokeObjectURL(url);
+            resolve(b);
+          }, 'image/png');
+        } catch(e) {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(null);
+      };
+      img.src = url;
+    });
+  },
+
   /* GAMES (LUDOTECA) */
+  restoreDefaultGames() {
+    // 1. Limpiar lista negra de eliminados para que ningún juego quede oculto
+    localStorage.removeItem('bg_deleted_games');
+
+    // 2. Obtener respaldo o base
+    let recovered = [];
+    try {
+      const bkp = localStorage.getItem('bg_games_backup');
+      if (bkp) recovered = JSON.parse(bkp);
+    } catch(e) {}
+
+    let current = [];
+    try {
+      const curr = localStorage.getItem('bg_games');
+      if (curr) current = JSON.parse(curr);
+    } catch(e) {}
+
+    // 3. Unir juegos por ID conservando todos los datos
+    const map = new Map();
+    DEFAULT_GAMES.forEach(g => map.set(g.id, { ...g }));
+    if (Array.isArray(recovered)) {
+      recovered.forEach(g => { if (g && g.id) map.set(g.id, { ...(map.get(g.id) || {}), ...g }); });
+    }
+    if (Array.isArray(current)) {
+      current.forEach(g => { if (g && g.id) map.set(g.id, { ...(map.get(g.id) || {}), ...g }); });
+    }
+
+    // 4. Resucitar cualquier juego referenciado en partidas guardadas (Sessions)
+    const sessions = db.getSessions() || [];
+    sessions.forEach(s => {
+      if (s && s.gameId && !map.has(s.gameId)) {
+        const cleanNotes = (s.notes || '').toLowerCase();
+        const foundCat = POPULAR_GAMES_CATALOG.find(cat => 
+          cat.names.some(n => cleanNotes.includes(n)) || 
+          (s.location && s.location.toLowerCase().includes(cat.title.toLowerCase()))
+        );
+        if (foundCat) {
+          map.set(s.gameId, {
+            id: s.gameId,
+            title: foundCat.title,
+            summary: foundCat.description ? foundCat.description.split('.')[0] + '.' : '',
+            minPlayers: foundCat.minPlayers,
+            maxPlayers: foundCat.maxPlayers,
+            durationMin: foundCat.durationMin,
+            ownerId: s.creatorId || 'u1',
+            image: getSafeImageUrl(foundCat.image),
+            description: foundCat.description,
+            createdAt: new Date().toISOString()
+          });
+        }
+      }
+    });
+
+    const allGames = Array.from(map.values());
+    db.saveGames(allGames);
+    this.populateModalSelects();
+    this.renderGames();
+    this.renderSessions();
+
+    if (db.getGSheetUrl()) {
+      db.pushToGoogleSheets();
+    }
+
+    alert(`✅ ¡Ludoteca restaurada con éxito! Se recuperaron ${allGames.length} juegos.`);
+  },
+
   setPlayerFilter(val) {
     this.activePlayerFilter = val;
     document.querySelectorAll('.filter-chip').forEach(btn => {
@@ -6595,11 +6892,29 @@ const app = {
 
     const container = document.getElementById('games-container');
     if (filtered.length === 0) {
-      container.innerHTML = `
-        <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-300">
-          <p class="text-xs text-slate-500 font-medium">No se encontraron juegos con esos filtros.</p>
-        </div>
-      `;
+      if (games.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-white rounded-2xl border border-dashed border-slate-300 space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl shadow-2xs">
+              <i class="fa-solid fa-dice-d20"></i>
+            </div>
+            <div>
+              <h4 class="font-black text-sm text-slate-800">Ludoteca lista para restaurar</h4>
+              <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">No hay juegos cargados en este momento. Puedes recuperarlos con un solo toque desde el catálogo oficial y respaldos.</p>
+            </div>
+            <button onclick="app.restoreDefaultGames()" class="px-4 py-2.5 bg-brand-600 active:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-xs inline-flex items-center gap-2 transition-transform active:scale-95">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>Restaurar Juegos de la Ludoteca</span>
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-300">
+            <p class="text-xs text-slate-500 font-medium">No se encontraron juegos con esos filtros.</p>
+          </div>
+        `;
+      }
       return;
     }
 
