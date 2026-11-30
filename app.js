@@ -92,28 +92,38 @@ function getSafeImageUrl(rawUrl) {
   if (!url) return '';
   if (url.startsWith('data:')) return url; // Base64 user uploaded photo
 
-  // 1. Unwrap any legacy weserv.nl or wsrv.nl URLs
-  if (url.includes('weserv.nl') || url.includes('wsrv.nl')) {
-    const match = url.match(/[?&]url=([^&]+)/i) || url.match(/url=([^&]+)/i);
-    if (match && match[1]) {
-      url = decodeURIComponent(match[1]);
-    }
-  }
-
-  // 2. Unwrap any wp.com proxy URLs
-  if (url.includes('.wp.com/')) {
-    url = url.replace(/^https?:\/\/[a-z0-9]+\.wp\.com\//i, 'https://');
-    url = url.split('?')[0];
-  }
-
-  // 3. Fix double slashes
+  // 1. Corregir protocolo y doble barra
   if (url.startsWith('//')) {
     url = 'https:' + url;
   }
-
-  // 4. Ensure HTTPS
   if (url.startsWith('http://')) {
     url = url.replace('http://', 'https://');
+  }
+
+  // 2. Blindaje para BoardGameGeek (cf.geekdo-images.com):
+  // BGG bloquea las imágenes externas con HTTP 403 Forbidden por su política anti-hotlinking.
+  // La solución oficial es usar wsrv.nl CDN, que descarga y cachea la portada oficial para que cargue siempre.
+  if (url.includes('cf.geekdo-images.com') || url.includes('geekdo-images.com')) {
+    if (url.includes('wsrv.nl') || url.includes('weserv.nl')) return url;
+    return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=600&output=jpg`;
+  }
+
+  // 3. Unwrap any legacy weserv.nl or wsrv.nl URLs para URLs que no sean de BGG
+  if (url.includes('weserv.nl') || url.includes('wsrv.nl')) {
+    const match = url.match(/[?&]url=([^&]+)/i) || url.match(/url=([^&]+)/i);
+    if (match && match[1]) {
+      const decoded = decodeURIComponent(match[1]);
+      if (decoded.includes('geekdo-images.com')) {
+        return url; // Preservar proxy para BGG
+      }
+      url = decoded;
+    }
+  }
+
+  // 4. Unwrap any wp.com proxy URLs
+  if (url.includes('.wp.com/')) {
+    url = url.replace(/^https?:\/\/[a-z0-9]+\.wp\.com\//i, 'https://');
+    url = url.split('?')[0];
   }
 
   return url;
@@ -129,6 +139,114 @@ const DEFAULT_FRIENDS = [
 
 // Curated database with instant metadata, reviews & REAL official box art
 const POPULAR_GAMES_CATALOG = [
+  {
+    names: ['seti', 'seti: search for extraterrestrial intelligence', 'seti juego', 'seti board game'],
+    title: 'SETI: Search for Extraterrestrial Intelligence',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 160,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/3q1jO_L3m9uY1f8K4RzM_g__itemrep/img/3m37P9vE5c9Z74F5ePq_WvKj_4s=/fit-in/500x500/filters:strip_icc()/pic7983637.png&w=600&output=jpg',
+    description: 'Juego de estrategia científica y exploración espacial diseñado por Tomáš Holek. Lidera una agencia espacial explorando el sistema solar, enviando sondas a planetas y lunas, analizando señales de radio y buscando rastros de vida extraterrestre.'
+  },
+  {
+    names: ['heat', 'heat pedal to the metal', 'heat: pedal to the metal', 'heat carreras'],
+    title: 'Heat: Pedal to the Metal',
+    minPlayers: 1,
+    maxPlayers: 6,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/I_KekE3_T2b4yYkY1Zp-tw__itemrep/img/pic6860056.jpg&w=600&output=jpg',
+    description: 'Emocionante juego de carreras de autos de los años 60 con gestión de mano y calor del motor. Gestiona las marchas, derrapa en las curvas y administra el calor de tu bólido para subir a lo más alto del podio.'
+  },
+  {
+    names: ['cascadia'],
+    title: 'Cascadia',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/M5k-kG4m2i92V9G7Q-0dZw__itemrep/img/pic5100691.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Relajante juego de colocación de losetas y patrones de fauna salvaje en el Pacífico Noroeste creando hábitats para osos, alces, salmones, halcones y zorros.'
+  },
+  {
+    names: ['ark nova', 'arca nova', 'arknova'],
+    title: 'Ark Nova',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/SoU8p28Sk1s8MSvoQvAP_g__itemrep/img/pic6293412.jpg&w=600&output=jpg',
+    description: 'Diseña y gestiona un moderno parque zoológico de conservación científica. Construye recintos habitables, aloja animales de todo el planeta y financia proyectos de conservación para aumentar tu atractivo zoológico.'
+  },
+  {
+    names: ['brass', 'brass birmingham', 'brass: birmingham', 'brass lancashire'],
+    title: 'Brass: Birmingham',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/x3zxjr-Vw5woU6ZBoQ2A_g__itemrep/img/pic3490053.jpg&w=600&output=jpg',
+    description: '#1 Histórico en el ranking mundial. Estrategia económica e industrial en la Inglaterra de la Revolución Industrial: construye redes de canales y ferrocarriles, fábricas de algodón, cervecerías y minas de carbón.'
+  },
+  {
+    names: ['root', 'root: el bosque encantado', 'root juego'],
+    title: 'Root',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/JUAUWaVUwwecDxvxPlryAg__itemrep/img/pic4254509.jpg&w=600&output=jpg',
+    description: 'Aclamado juego de estrategia asimétrica y control de áreas en el bosque: el Marquesado felino, el Nido de Águilas, la Alianza del Bosque y el Vagabundo compiten con reglas y mecánicas totalmente diferentes.'
+  },
+  {
+    names: ['clank', 'clank!', 'clank catacombs', 'clank catacumbas'],
+    title: 'Clank!: A Deck-Building Adventure',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/T14vVp_hG51V7-R3_62u5g__itemrep/img/pic3109346.jpg&w=600&output=jpg',
+    description: 'Aventura de construcción de mazos donde te infiltras en la guarida de un dragón para robar artefactos valiosos: cada ruido que hagas aumenta las probabilidades de que el dragón te ataque.'
+  },
+  {
+    names: ['the white castle', 'el castillo blanco', 'white castle'],
+    title: 'The White Castle (El Castillo Blanco)',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/N7a-uL_6uJcT9r-zD3y-tw__itemrep/img/pic7574768.jpg&w=600&output=jpg',
+    description: 'Juego de dados y colocación en el Japón feudal del Castillo Himeji: gestiona recursos, jardines y la corte del clan para obtener la máxima influencia con solo 9 turnos.'
+  },
+  {
+    names: ['splendor', 'esplendor', 'splendor duel'],
+    title: 'Splendor',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/rwOMxx4qaoKSCmpkiZaPOg__itemrep/img/pic1904079.jpg&w=600&output=jpg',
+    description: 'Rápido y adictivo juego de recolección de fichas de gemas y compra de cartas de desarrollo para atraer a nobles patrocinadores del Renacimiento.'
+  },
+  {
+    names: ['azul', 'azul juego', 'azul board game'],
+    title: 'Azul',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 40,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/aPSHOC0Bi3ki2Av-RysaCQ__itemrep/img/pic3718275.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Diseña los hermosos azulejos del Palacio Real de Évora en Portugal seleccionando piezas de las fábricas sin desperdiciar material.'
+  },
+  {
+    names: ['7 wonders', 'seven wonders', '7 wonders duel', '7 maravillas'],
+    title: '7 Wonders',
+    minPlayers: 2,
+    maxPlayers: 7,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/35h9Za_VaJx6gBzA0PvP_g__itemrep/img/pic5545427.jpg&w=600&output=jpg',
+    description: 'Dirige una de las 7 grandes ciudades del mundo antiguo mediante draft simultáneo de cartas: desarrolla tu ejército, ciencia, comercio y construye tu maravilla arquitectónica.'
+  },
+  {
+    names: ['terraforming mars', 'terraforming', 'terraformando marte'],
+    title: 'Terraforming Mars',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep/img/pic3536616.jpg&w=600&output=jpg',
+    description: 'Megacorporaciones compitiendo por hacer habitable el planeta rojo: eleva la temperatura, el nivel de oxígeno y los océanos mientras gestionas proyectos científicos colosales.'
+  },
   {
     names: ['arcs', 'arcs: collapse and conflict', 'arcs juego', 'arcs board game'],
     title: 'Arcs',
@@ -874,13 +992,17 @@ const db = {
           // Reparación y coherencia garantizada para la partida de SETI
           const games = this.getGames() || [];
           const sessionGame = games.find(g => g.id === s.gameId);
-          const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id);
+          const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id) || (s.location && /4 gatos/i.test(s.location));
           if (isSetiSession) {
-            if (!s.winnerId && araghon) s.winnerId = araghon.id;
-            if (!secondPlaceId && jhosep) secondPlaceId = jhosep.id;
-            if (!thirdPlaceId && elvis) thirdPlaceId = elvis.id;
-            if (!gameWeight || gameWeight === 'medium') gameWeight = 'heavy';
-            if (!resultNotes) {
+            const fAraghon = araghon || friends.find(f => /araghon/i.test(f.name)) || cleanAtt.map(a => friends.find(f => f.id === a.friendId)).find(f => f && /araghon/i.test(f.name));
+            const fJhosep = jhosep || friends.find(f => /jhosep/i.test(f.name)) || cleanAtt.map(a => friends.find(f => f.id === a.friendId)).find(f => f && /jhosep/i.test(f.name));
+            const fElvis = elvis || friends.find(f => /elvis/i.test(f.name)) || friends.find(f => f.id === 'u1');
+
+            if (fAraghon) s.winnerId = fAraghon.id;
+            if (fJhosep) secondPlaceId = fJhosep.id;
+            if (fElvis) thirdPlaceId = fElvis.id;
+            gameWeight = 'heavy';
+            if (!resultNotes || resultNotes.length < 10) {
               resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.';
             }
           }
@@ -1140,13 +1262,17 @@ const db = {
 
             // Reparación y coherencia garantizada para la partida de SETI
             const sessionGame = games.find(g => g.id === s.gameId);
-            const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id);
+            const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id) || (s.location && /4 gatos/i.test(s.location));
             if (isSetiSession) {
-              if (!s.winnerId && araghon) s.winnerId = araghon.id;
-              if (!secondPlaceId && jhosep) secondPlaceId = jhosep.id;
-              if (!thirdPlaceId && elvis) thirdPlaceId = elvis.id;
-              if (!gameWeight || gameWeight === 'medium') gameWeight = 'heavy';
-              if (!resultNotes) {
+              const fAraghon = araghon || friends.find(f => /araghon/i.test(f.name)) || att.map(a => friends.find(f => f.id === a.friendId)).find(f => f && /araghon/i.test(f.name));
+              const fJhosep = jhosep || friends.find(f => /jhosep/i.test(f.name)) || att.map(a => friends.find(f => f.id === a.friendId)).find(f => f && /jhosep/i.test(f.name));
+              const fElvis = elvis || friends.find(f => /elvis/i.test(f.name)) || friends.find(f => f.id === 'u1');
+
+              if (fAraghon) s.winnerId = fAraghon.id;
+              if (fJhosep) secondPlaceId = fJhosep.id;
+              if (fElvis) thirdPlaceId = fElvis.id;
+              gameWeight = 'heavy';
+              if (!resultNotes || resultNotes.length < 10) {
                 resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.';
               }
             }
@@ -2934,16 +3060,41 @@ const app = {
     if (!title) return null;
     try {
       const cleanTitle = title.replace(/\(.*?\)/g, '').trim();
-      const res = await fetch(
-        `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanTitle + ' board game')}&srlimit=1&utf8=&format=json&origin=*`
-      );
-      const data = await res.json();
-      const first = data?.query?.search?.[0];
-      if (!first || !first.title) return null;
-      const sumRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(first.title)}`);
-      if (!sumRes.ok) return null;
-      const sumData = await sumRes.json();
-      return sumData.originalimage?.source || sumData.thumbnail?.source || null;
+      const queries = [
+        `${cleanTitle} (board game)`,
+        `${cleanTitle} board game`,
+        cleanTitle
+      ];
+
+      for (const q of queries) {
+        const res = await fetch(
+          `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=5&utf8=&format=json&origin=*`
+        );
+        const data = await res.json();
+        const searchItems = data?.query?.search || [];
+
+        for (const item of searchItems) {
+          const itemTitle = item.title;
+          const snippet = (item.snippet || '').toLowerCase();
+          const isGame = itemTitle.toLowerCase().includes('game') ||
+                         itemTitle.toLowerCase().includes('board') ||
+                         snippet.includes('board game') ||
+                         snippet.includes('card game') ||
+                         snippet.includes('tabletop') ||
+                         snippet.includes('juego') ||
+                         snippet.includes('players');
+
+          if (isGame || searchItems.length === 1) {
+            const sumRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(itemTitle)}`);
+            if (sumRes.ok) {
+              const sumData = await sumRes.json();
+              const img = sumData.originalimage?.source || sumData.thumbnail?.source;
+              if (img) return getSafeImageUrl(img);
+            }
+          }
+        }
+      }
+      return null;
     } catch (e) {
       return null;
     }
@@ -2965,9 +3116,9 @@ const app = {
       });
       if (updated) {
         db.saveGames(games);
-    if (db.getGSheetUrl()) {
-      db.pushToGoogleSheets();
-    }
+        if (db.getGSheetUrl()) {
+          db.pushToGoogleSheets();
+        }
       }
     } catch (e) {
       console.warn('repairGameCoverInDb error:', e);
@@ -2978,7 +3129,18 @@ const app = {
     if (!imgEl) return;
     const currentSrc = imgEl.src || '';
 
-    // Step 1: If it's a Wikimedia thumbnail that failed, try stripping /thumb/ to get the source image
+    // Step 1: Si es de BGG (geekdo-images) y falló por hotlinking 403, enrutar a través de wsrv.nl
+    if ((currentSrc.includes('geekdo-images.com') || (originalUrl && originalUrl.includes('geekdo-images.com'))) && !imgEl.dataset.wsrvTried) {
+      imgEl.dataset.wsrvTried = 'true';
+      const rawTarget = originalUrl && originalUrl.includes('geekdo-images.com') ? originalUrl : currentSrc;
+      const proxiedUrl = `https://wsrv.nl/?url=${encodeURIComponent(rawTarget)}&w=600&output=jpg`;
+      imgEl.src = proxiedUrl;
+      const gameTitle = imgEl.alt || '';
+      if (gameTitle) this.repairGameCoverInDb(gameTitle, proxiedUrl);
+      return;
+    }
+
+    // Step 2: Si es un thumbnail de Wikimedia que falló, intentar la imagen fuente original
     if (currentSrc.includes('upload.wikimedia.org') && currentSrc.includes('/thumb/')) {
       const directSrc = currentSrc.replace('/thumb/', '/').replace(/\/\d+px-[^\/]+$/, '');
       if (directSrc !== currentSrc) {
@@ -2987,7 +3149,7 @@ const app = {
       }
     }
 
-    // Step 2: Auto-resolve with live official box art from Wikipedia REST API using the title
+    // Step 3: Auto-resolver con la portada oficial en vivo mediante Wikipedia REST API
     const gameTitle = imgEl.alt || '';
     if (gameTitle && !imgEl.dataset.wikiTried) {
       imgEl.dataset.wikiTried = 'true';
@@ -3004,7 +3166,7 @@ const app = {
       return;
     }
 
-    // Step 3: Show styled fallback gradient dice badge
+    // Step 4: Mostrar el degradado elegante de respaldo
     this.showFallbackCover(imgEl);
   },
 
@@ -3420,7 +3582,7 @@ const app = {
     if (qClean.length >= 2) {
       this.gameSearchDebounceTimer = setTimeout(async () => {
         try {
-          // Consultar BGG a través del proxy en Apps Script
+          // Consultar BGG a través del proxy en Apps Script si está disponible
           const bggResults = await this.fetchBggViaGSheet(query);
           if (bggResults && bggResults.length > 0) {
             this._lastBggSearchResults = bggResults;
@@ -3428,30 +3590,34 @@ const app = {
             return;
           }
 
-          // Fallback a Wikipedia si BGG no trajo resultados o si aún no se actualizó el backend
+          // Búsqueda en Wikipedia con miniaturas oficiales de portadas (pageimages generator)
           const res = await fetch(
-            `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query + ' board game')}&srlimit=5&utf8=&format=json&origin=*`
+            `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query + ' board game')}&gsrlimit=6&prop=pageimages|description|pageterms&piprop=thumbnail&pithumbsize=160&format=json&origin=*`
           );
           const data = await res.json();
-          const searchItems = data?.query?.search || [];
+          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
 
           const existingTitles = new Set(localMatches.map(m => cleanStr(m.title)));
           const webSuggestions = [];
 
-          for (const item of searchItems) {
-            const cleanTitle = item.title.replace(/\s*\(board game\)/i, '').replace(/\s*\(game\)/i, '').trim();
+          for (const p of pages) {
+            const cleanTitle = p.title.replace(/\s*\(board game\)/i, '').replace(/\s*\(game\)/i, '').trim();
             if (!existingTitles.has(cleanStr(cleanTitle))) {
               existingTitles.add(cleanStr(cleanTitle));
+              const thumb = p.thumbnail?.source ? getSafeImageUrl(p.thumbnail.source) : '';
+              const desc = p.description || p.terms?.description?.[0] || 'Juego de mesa';
               webSuggestions.push({
                 isWeb: true,
                 title: cleanTitle,
-                snippet: (item.snippet || '').replace(/<[^>]+>/g, '').slice(0, 75) + '...'
+                rawWikiTitle: p.title,
+                thumbnail: thumb,
+                snippet: desc
               });
             }
           }
 
           if (webSuggestions.length > 0) {
-            this.renderGameSuggestions(localMatches, query, [], webSuggestions.slice(0, 4));
+            this.renderGameSuggestions(localMatches, query, [], webSuggestions.slice(0, 5));
           }
         } catch (err) {
           console.warn('Autocomplete fetch failed:', err);
@@ -3551,25 +3717,32 @@ const app = {
     // Render web suggestions
     if (webSuggestions && webSuggestions.length > 0) {
       html += `
-        <div class="px-3 py-1 bg-slate-100/80 text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-          <i class="fa-solid fa-globe text-brand-600"></i>
-          <span>Otros resultados en la Web</span>
+        <div class="px-3 py-1 bg-slate-100/90 text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between border-b border-slate-200">
+          <span class="flex items-center gap-1"><i class="fa-solid fa-globe text-brand-600"></i> Catálogo Global de Juegos</span>
+          <span class="text-[9px] font-bold text-brand-700 bg-brand-50 px-1.5 py-0.2 rounded">${webSuggestions.length} encontrados</span>
         </div>
       `;
       webSuggestions.forEach(w => {
         const escapedTitle = w.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const escapedRawTitle = (w.rawWikiTitle || w.title).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const safeImg = w.thumbnail ? getSafeImageUrl(w.thumbnail) : '';
         html += `
-          <div onclick="app.selectSuggestedWebGame('${escapedTitle}')" class="p-2.5 hover:bg-brand-50/80 active:bg-brand-100 cursor-pointer flex items-center gap-3 transition-colors">
-            <div class="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-200 text-brand-600 flex items-center justify-center shrink-0 text-sm">
-              <i class="fa-solid fa-dice-d20"></i>
-            </div>
+          <div onclick="app.selectSuggestedWebGame('${escapedTitle}', '${escapedRawTitle}')" class="p-2.5 hover:bg-brand-50/80 active:bg-brand-100 cursor-pointer flex items-center gap-3 transition-colors border-b border-slate-100 last:border-0">
+            ${safeImg ? `
+              <img src="${safeImg}" alt="${w.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; app.handleSuggestionImgError(this, '${escapedTitle}')" class="w-10 h-12 object-cover rounded-lg bg-slate-900 shrink-0 shadow-2xs">
+            ` : `
+              <div class="w-10 h-12 rounded-lg bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center shrink-0 text-sm shadow-2xs">
+                <i class="fa-solid fa-dice-d20"></i>
+              </div>
+            `}
             <div class="flex-1 min-w-0">
-              <div class="font-bold text-xs text-slate-900 truncate">${w.title}</div>
-              <p class="text-[10px] text-slate-500 truncate">${w.snippet || 'Juego de mesa'}</p>
+              <div class="font-extrabold text-xs text-slate-900 truncate">${w.title}</div>
+              <p class="text-[10px] text-slate-500 truncate mt-0.5">${w.snippet || 'Juego de mesa'}</p>
             </div>
-            <span class="text-[10px] font-bold text-brand-600 bg-brand-50 border border-brand-200 px-2 py-1 rounded-lg shrink-0">
-              Auto-rellenar
-            </span>
+            <div class="text-brand-600 text-xs px-1 font-black flex items-center gap-1 shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+              <span class="text-[10px]">Elegir</span>
+            </div>
           </div>
         `;
       });
@@ -3648,17 +3821,19 @@ const app = {
       description: game.description
     });
 
-    // Auto-verify and upgrade image with official Wikipedia cover in background
-    this.fetchWikiCover(game.title).then(wikiCover => {
-      if (wikiCover) {
-        document.getElementById('game-image').value = wikiCover;
-        const imgEl = document.getElementById('game-extracted-img');
-        if (imgEl) {
-          imgEl.src = wikiCover;
-          imgEl.style.display = '';
+    // Auto-verify and upgrade image ONLY if image is missing or broken placeholder
+    if (!safeImg || safeImg.includes('unsplash')) {
+      this.fetchWikiCover(game.title).then(wikiCover => {
+        if (wikiCover) {
+          document.getElementById('game-image').value = wikiCover;
+          const imgEl = document.getElementById('game-extracted-img');
+          if (imgEl) {
+            imgEl.src = wikiCover;
+            imgEl.style.display = '';
+          }
         }
-      }
-    });
+      });
+    }
 
     const clearBtn = document.getElementById('btn-clear-query');
     if (clearBtn) clearBtn.classList.remove('hidden');
@@ -3667,11 +3842,11 @@ const app = {
     if (navigator.vibrate) navigator.vibrate(30);
   },
 
-  selectSuggestedWebGame(title) {
+  selectSuggestedWebGame(title, rawWikiTitle = null) {
     const queryInput = document.getElementById('game-magic-query');
     if (queryInput) queryInput.value = title;
     this.hideGameSuggestions();
-    this.searchAndAutofillGame(title);
+    this.searchAndAutofillGame(title, rawWikiTitle);
   },
 
   hideGameSuggestions() {
@@ -3690,7 +3865,7 @@ const app = {
     if (clearBtn) clearBtn.classList.add('hidden');
   },
 
-  async searchAndAutofillGame(specificQuery = null) {
+  async searchAndAutofillGame(specificQuery = null, targetWikiTitle = null) {
     this.hideGameSuggestions();
     const queryInput = document.getElementById('game-magic-query');
     const titleInput = document.getElementById('game-title');
@@ -3751,17 +3926,19 @@ const app = {
           description: foundInCatalog.description
         });
 
-        // Upgrade with verified official Wikipedia cover in background
-        this.fetchWikiCover(foundInCatalog.title).then(wikiCover => {
-          if (wikiCover) {
-            document.getElementById('game-image').value = wikiCover;
-            const imgEl = document.getElementById('game-extracted-img');
-            if (imgEl) {
-              imgEl.src = wikiCover;
-              imgEl.style.display = '';
+        // Upgrade with verified official Wikipedia cover ONLY if image is missing or placeholder
+        if (!catImage || catImage.includes('unsplash')) {
+          this.fetchWikiCover(foundInCatalog.title).then(wikiCover => {
+            if (wikiCover) {
+              document.getElementById('game-image').value = wikiCover;
+              const imgEl = document.getElementById('game-extracted-img');
+              if (imgEl) {
+                imgEl.src = wikiCover;
+                imgEl.style.display = '';
+              }
             }
-          }
-        });
+          });
+        }
 
         if (navigator.vibrate) navigator.vibrate(30);
         return;
@@ -3812,14 +3989,13 @@ const app = {
         return;
       }
 
-      // 3. Fallback: Search English Wikipedia for Official Box Art & Infobox Data (players, time)
+      // 3. Search Wikipedia for Official Box Art & Infobox Data (players, time)
       let boxArtUrl = '';
       let extractedMin = 2;
       let extractedMax = 4;
       let extractedDuration = 60;
-      let englishTitle = '';
+      let englishTitle = targetWikiTitle || '';
 
-      // Helper para verificar si un resultado de Wikipedia realmente coincide con el título buscado
       const isCloseMatch = (candidate, query) => {
         if (!candidate || !query) return false;
         const c = cleanStr(candidate).replace(/\(.*?\)/g, '').trim();
@@ -3828,20 +4004,33 @@ const app = {
       };
 
       try {
-        const enSearchRes = await fetch(
-          `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(rawQuery + ' board game')}&utf8=&format=json&origin=*`
-        );
-        const enSearchData = await enSearchRes.json();
-        const enFirst = enSearchData?.query?.search?.[0];
+        if (!englishTitle) {
+          const enSearchRes = await fetch(
+            `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(rawQuery + ' board game')}&srlimit=8&utf8=&format=json&origin=*`
+          );
+          const enSearchData = await enSearchRes.json();
+          const searchItems = enSearchData?.query?.search || [];
 
-        if (enFirst && isCloseMatch(enFirst.title, rawQuery)) {
-          englishTitle = enFirst.title;
-          
+          // Find candidate that matches board game
+          let candidate = searchItems.find(it => {
+            const t = (it.title || '').toLowerCase();
+            const s = (it.snippet || '').toLowerCase();
+            return isCloseMatch(it.title, rawQuery) && (t.includes('board game') || t.includes('game') || s.includes('board game') || s.includes('card game') || s.includes('tabletop'));
+          });
+          if (!candidate) {
+            candidate = searchItems.find(it => isCloseMatch(it.title, rawQuery)) || searchItems[0];
+          }
+          if (candidate) englishTitle = candidate.title;
+        }
+
+        if (englishTitle) {
           // Get Official Box Cover directly without broken thumbnail scaling
           const enSummaryRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(englishTitle)}`);
-          const enSummary = await enSummaryRes.json();
-          if (enSummary.originalimage?.source || enSummary.thumbnail?.source) {
-            boxArtUrl = getSafeImageUrl(enSummary.originalimage?.source || enSummary.thumbnail?.source);
+          if (enSummaryRes.ok) {
+            const enSummary = await enSummaryRes.json();
+            if (enSummary.originalimage?.source || enSummary.thumbnail?.source) {
+              boxArtUrl = getSafeImageUrl(enSummary.originalimage?.source || enSummary.thumbnail?.source);
+            }
           }
 
           // Parse Infobox wikitext for real min/max players & playing time
@@ -3876,26 +4065,25 @@ const app = {
         console.warn('EN Wiki box art lookup:', e);
       }
 
-      // 3. Search Spanish Wikipedia for Spanish review/synopsis
+      // 4. Search Spanish Wikipedia for Spanish review/synopsis
       let spanishReview = '';
-      let detectedTitle = rawQuery;
       try {
         const esSearchRes = await fetch(
-          `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(rawQuery + ' juego de mesa')}&utf8=&format=json&origin=*`
+          `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(rawQuery + ' juego de mesa')}&srlimit=5&utf8=&format=json&origin=*`
         );
         const esSearchData = await esSearchRes.json();
-        const esFirst = esSearchData?.query?.search?.[0];
-        if (esFirst && isCloseMatch(esFirst.title, rawQuery)) {
-          const esSummaryRes = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(esFirst.title)}`);
-          const esSummary = await esSummaryRes.json();
-          if (esSummary.extract) {
-            spanishReview = esSummary.extract;
-          }
-          if (esSummary.title) {
-            detectedTitle = esSummary.title.replace(/\(juego.*?\)/i, '').trim();
-          }
-          if (!boxArtUrl && (esSummary.originalimage?.source || esSummary.thumbnail?.source)) {
-            boxArtUrl = getSafeImageUrl(esSummary.originalimage?.source || esSummary.thumbnail?.source);
+        const searchItems = esSearchData?.query?.search || [];
+        const esCandidate = searchItems.find(it => isCloseMatch(it.title, rawQuery)) || searchItems[0];
+        if (esCandidate) {
+          const esSummaryRes = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(esCandidate.title)}`);
+          if (esSummaryRes.ok) {
+            const esSummary = await esSummaryRes.json();
+            if (esSummary.extract) {
+              spanishReview = esSummary.extract;
+            }
+            if (!boxArtUrl && (esSummary.originalimage?.source || esSummary.thumbnail?.source)) {
+              boxArtUrl = getSafeImageUrl(esSummary.originalimage?.source || esSummary.thumbnail?.source);
+            }
           }
         }
       } catch (e) {
@@ -3907,7 +4095,7 @@ const app = {
         spanishReview = `${rawQuery} es un reconocido juego de mesa de estrategia y entretenimiento para ${extractedMin} a ${extractedMax} jugadores con una duración aproximada de ${extractedDuration} minutos.`;
       }
 
-      const finalCover = boxArtUrl || getSafeImageUrl('https://cf.geekdo-images.com/39lQ1j3vU_H24w6E9X6Wbg__itemrep/img/93cRzXG2cT3j9v4Jt04V-h547X4=/fit-in/500x500/filters:strip_icc()/pic6832367.png');
+      const finalCover = boxArtUrl;
       const finalTitle = rawQuery;
 
       // Populate ALL inputs automatically so user doesn't have to fill anything
