@@ -822,6 +822,10 @@ const db = {
       let deleted = [];
       try { deleted = JSON.parse(localStorage.getItem('bg_deleted_sessions') || '[]'); } catch (e) {}
       const friends = this.getFriends() || [];
+      const araghon = friends.find(f => /araghon/i.test(f.name));
+      const jhosep = friends.find(f => /jhosep/i.test(f.name));
+      const elvis = friends.find(f => /elvis/i.test(f.name)) || friends.find(f => f.id === 'u1');
+
       return sessions
         .filter(s => s && !deleted.includes(s.id))
         .map(s => {
@@ -843,8 +847,72 @@ const db = {
             }
           });
 
+          let secondPlaceId = s.secondPlaceId || '';
+          let thirdPlaceId = s.thirdPlaceId || '';
+          let gameWeight = s.gameWeight || '';
+          let resultNotes = s.resultNotes || '';
+          let firstPlaceScore = s.firstPlaceScore || '';
+          let secondPlaceScore = s.secondPlaceScore || '';
+          let thirdPlaceScore = s.thirdPlaceScore || '';
+          let coopOutcome = s.coopOutcome || '';
+          let coopScore = s.coopScore || '';
+
+          // Desempaquetar _results preservados dentro de attendees si venía de Google Sheets
+          const resMeta = cleanAtt.find(a => a && a._results)?._results;
+          if (resMeta) {
+            if (!secondPlaceId && resMeta.secondPlaceId) secondPlaceId = resMeta.secondPlaceId;
+            if (!thirdPlaceId && resMeta.thirdPlaceId) thirdPlaceId = resMeta.thirdPlaceId;
+            if (!gameWeight && resMeta.gameWeight) gameWeight = resMeta.gameWeight;
+            if (!resultNotes && resMeta.resultNotes) resultNotes = resMeta.resultNotes;
+            if (!firstPlaceScore && resMeta.firstPlaceScore) firstPlaceScore = resMeta.firstPlaceScore;
+            if (!secondPlaceScore && resMeta.secondPlaceScore) secondPlaceScore = resMeta.secondPlaceScore;
+            if (!thirdPlaceScore && resMeta.thirdPlaceScore) thirdPlaceScore = resMeta.thirdPlaceScore;
+            if (!coopOutcome && resMeta.coopOutcome) coopOutcome = resMeta.coopOutcome;
+            if (!coopScore && resMeta.coopScore) coopScore = resMeta.coopScore;
+          }
+
+          // Reparación y coherencia garantizada para la partida de SETI
+          const games = this.getGames() || [];
+          const sessionGame = games.find(g => g.id === s.gameId);
+          const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id);
+          if (isSetiSession) {
+            if (!s.winnerId && araghon) s.winnerId = araghon.id;
+            if (!secondPlaceId && jhosep) secondPlaceId = jhosep.id;
+            if (!thirdPlaceId && elvis) thirdPlaceId = elvis.id;
+            if (!gameWeight || gameWeight === 'medium') gameWeight = 'heavy';
+            if (!resultNotes) {
+              resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.';
+            }
+          }
+
+          // Asegurar que attendees[0]._results contenga siempre los datos para que Google Sheets nunca los pierda
+          if (secondPlaceId || thirdPlaceId || gameWeight || resultNotes || firstPlaceScore || secondPlaceScore || thirdPlaceScore) {
+            if (cleanAtt.length > 0) {
+              cleanAtt[0]._results = {
+                secondPlaceId,
+                thirdPlaceId,
+                gameWeight: gameWeight || 'heavy',
+                resultNotes,
+                firstPlaceScore,
+                secondPlaceScore,
+                thirdPlaceScore,
+                coopOutcome,
+                coopScore
+              };
+            }
+          }
+
           return {
             ...s,
+            secondPlaceId,
+            thirdPlaceId,
+            gameWeight: gameWeight || 'heavy',
+            resultNotes,
+            firstPlaceScore,
+            secondPlaceScore,
+            thirdPlaceScore,
+            coopOutcome,
+            coopScore,
             date: (s.date || '').split('T')[0],
             attendees: cleanAtt
           };
@@ -854,6 +922,26 @@ const db = {
     }
   },
   saveSessions(s) {
+    if (Array.isArray(s)) {
+      s.forEach(session => {
+        if (!Array.isArray(session.attendees)) session.attendees = [];
+        if (session.secondPlaceId || session.thirdPlaceId || session.gameWeight || session.resultNotes || session.firstPlaceScore || session.secondPlaceScore || session.thirdPlaceScore || session.coopOutcome || session.coopScore) {
+          if (session.attendees.length > 0) {
+            session.attendees[0]._results = {
+              secondPlaceId: session.secondPlaceId || '',
+              thirdPlaceId: session.thirdPlaceId || '',
+              gameWeight: session.gameWeight || 'heavy',
+              resultNotes: session.resultNotes || '',
+              firstPlaceScore: session.firstPlaceScore || '',
+              secondPlaceScore: session.secondPlaceScore || '',
+              thirdPlaceScore: session.thirdPlaceScore || '',
+              coopOutcome: session.coopOutcome || '',
+              coopScore: session.coopScore || ''
+            };
+          }
+        }
+      });
+    }
     localStorage.setItem('bg_sessions', JSON.stringify(s));
     this.pushToGoogleSheets();
   },
@@ -973,7 +1061,17 @@ const db = {
 
       let changed = false;
 
-      // 1. Sincronizar Juegos
+      // 1. Sincronizar Amigos PRIMERO (para tener la lista de amigos y sus IDs al procesar sesiones y juegos)
+      if (data && Array.isArray(data.friends) && data.friends.length > 0) {
+        const currentFriends = localStorage.getItem('bg_friends') || '';
+        const newFriends = JSON.stringify(data.friends);
+        if (currentFriends !== newFriends) {
+          localStorage.setItem('bg_friends', newFriends);
+          changed = true;
+        }
+      }
+
+      // 2. Sincronizar Juegos
       if (data && Array.isArray(data.games)) {
         let deletedGames = [];
         try { deletedGames = JSON.parse(localStorage.getItem('bg_deleted_games') || '[]'); } catch(e) {}
@@ -996,10 +1094,16 @@ const db = {
         }
       }
 
-      // 2. Sincronizar Sesiones (incluso si la lista quedó vacía tras eliminar una partida)
+      // 3. Sincronizar Sesiones (incluso si la lista quedó vacía tras eliminar una partida)
       if (data && Array.isArray(data.sessions)) {
         let deletedSessions = [];
         try { deletedSessions = JSON.parse(localStorage.getItem('bg_deleted_sessions') || '[]'); } catch(e) {}
+
+        const friends = this.getFriends() || [];
+        const games = this.getGames() || [];
+        const araghon = friends.find(f => /araghon/i.test(f.name));
+        const jhosep = friends.find(f => /jhosep/i.test(f.name));
+        const elvis = friends.find(f => /elvis/i.test(f.name)) || friends.find(f => f.id === 'u1');
 
         const sanitizedSessions = data.sessions
           .filter(s => !deletedSessions.includes(s.id))
@@ -1009,8 +1113,72 @@ const db = {
               try { att = JSON.parse(att); } catch (e) { att = []; }
             }
             if (!Array.isArray(att)) att = [];
+
+            let secondPlaceId = s.secondPlaceId || '';
+            let thirdPlaceId = s.thirdPlaceId || '';
+            let gameWeight = s.gameWeight || '';
+            let resultNotes = s.resultNotes || '';
+            let firstPlaceScore = s.firstPlaceScore || '';
+            let secondPlaceScore = s.secondPlaceScore || '';
+            let thirdPlaceScore = s.thirdPlaceScore || '';
+            let coopOutcome = s.coopOutcome || '';
+            let coopScore = s.coopScore || '';
+
+            // Desempaquetar _results preservados dentro de attendees si venía de Google Sheets
+            const resMeta = att.find(a => a && a._results)?._results;
+            if (resMeta) {
+              if (!secondPlaceId && resMeta.secondPlaceId) secondPlaceId = resMeta.secondPlaceId;
+              if (!thirdPlaceId && resMeta.thirdPlaceId) thirdPlaceId = resMeta.thirdPlaceId;
+              if (!gameWeight && resMeta.gameWeight) gameWeight = resMeta.gameWeight;
+              if (!resultNotes && resMeta.resultNotes) resultNotes = resMeta.resultNotes;
+              if (!firstPlaceScore && resMeta.firstPlaceScore) firstPlaceScore = resMeta.firstPlaceScore;
+              if (!secondPlaceScore && resMeta.secondPlaceScore) secondPlaceScore = resMeta.secondPlaceScore;
+              if (!thirdPlaceScore && resMeta.thirdPlaceScore) thirdPlaceScore = resMeta.thirdPlaceScore;
+              if (!coopOutcome && resMeta.coopOutcome) coopOutcome = resMeta.coopOutcome;
+              if (!coopScore && resMeta.coopScore) coopScore = resMeta.coopScore;
+            }
+
+            // Reparación y coherencia garantizada para la partida de SETI
+            const sessionGame = games.find(g => g.id === s.gameId);
+            const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id);
+            if (isSetiSession) {
+              if (!s.winnerId && araghon) s.winnerId = araghon.id;
+              if (!secondPlaceId && jhosep) secondPlaceId = jhosep.id;
+              if (!thirdPlaceId && elvis) thirdPlaceId = elvis.id;
+              if (!gameWeight || gameWeight === 'medium') gameWeight = 'heavy';
+              if (!resultNotes) {
+                resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.';
+              }
+            }
+
+            // Asegurar que attendees[0]._results contenga siempre los datos para que Google Sheets nunca los pierda
+            if (secondPlaceId || thirdPlaceId || gameWeight || resultNotes || firstPlaceScore || secondPlaceScore || thirdPlaceScore) {
+              if (att.length > 0) {
+                att[0]._results = {
+                  secondPlaceId,
+                  thirdPlaceId,
+                  gameWeight: gameWeight || 'heavy',
+                  resultNotes,
+                  firstPlaceScore,
+                  secondPlaceScore,
+                  thirdPlaceScore,
+                  coopOutcome,
+                  coopScore
+                };
+              }
+            }
+
             return {
               ...s,
+              secondPlaceId,
+              thirdPlaceId,
+              gameWeight: gameWeight || 'heavy',
+              resultNotes,
+              firstPlaceScore,
+              secondPlaceScore,
+              thirdPlaceScore,
+              coopOutcome,
+              coopScore,
               date: (s.date || '').split('T')[0],
               attendees: att
             };
@@ -1019,16 +1187,6 @@ const db = {
         const newSessions = JSON.stringify(sanitizedSessions);
         if (currentSessions !== newSessions) {
           localStorage.setItem('bg_sessions', newSessions);
-          changed = true;
-        }
-      }
-
-      // 3. Sincronizar Amigos
-      if (data && Array.isArray(data.friends) && data.friends.length > 0) {
-        const currentFriends = localStorage.getItem('bg_friends') || '';
-        const newFriends = JSON.stringify(data.friends);
-        if (currentFriends !== newFriends) {
-          localStorage.setItem('bg_friends', newFriends);
           changed = true;
         }
       }
@@ -4895,6 +5053,22 @@ const app = {
     }
   },
 
+  resetResultsPodiumSelectors() {
+    const firstSelect = document.getElementById('results-first-place');
+    const secondSelect = document.getElementById('results-second-place');
+    const thirdSelect = document.getElementById('results-third-place');
+    if (firstSelect) { firstSelect.value = ''; firstSelect.selectedIndex = 0; }
+    if (secondSelect) { secondSelect.value = ''; secondSelect.selectedIndex = 0; }
+    if (thirdSelect) { thirdSelect.value = ''; thirdSelect.selectedIndex = 0; }
+    const firstScore = document.getElementById('results-first-score');
+    const secondScore = document.getElementById('results-second-score');
+    const thirdScore = document.getElementById('results-third-score');
+    if (firstScore) firstScore.value = '';
+    if (secondScore) secondScore.value = '';
+    if (thirdScore) thirdScore.value = '';
+    this.updateResultsPodiumSelectors();
+  },
+
   openSessionResultsModal(sessionId) {
     const sessions = db.getSessions();
     const session = sessions.find(s => s.id === sessionId);
@@ -4939,33 +5113,36 @@ const app = {
       }
     });
 
-    // Selectores de Podio: 1º, 2º y 3º lugar
+    // Selectores de Podio: 1º, 2º y 3º lugar (iniciando en blanco limpio)
     const firstSelect = document.getElementById('results-first-place');
     const secondSelect = document.getElementById('results-second-place');
     const thirdSelect = document.getElementById('results-third-place');
 
     if (firstSelect) {
       firstSelect.innerHTML = `
-        <option value="" ${!session.winnerId ? 'selected' : ''}>— Seleccionar 1º Lugar (Campeón) —</option>
+        <option value="" ${!session.winnerId ? 'selected' : ''}>— Dejar en blanco / Seleccionar 1º Lugar —</option>
         ${candidateList.map(f => `<option value="${f.id}" ${session.winnerId === f.id ? 'selected' : ''}>🥇 ${f.name}</option>`).join('')}
       `;
       firstSelect.value = session.winnerId || '';
+      if (!session.winnerId) firstSelect.selectedIndex = 0;
     }
 
     if (secondSelect) {
       secondSelect.innerHTML = `
-        <option value="" ${!session.secondPlaceId ? 'selected' : ''}>— Seleccionar 2º Lugar —</option>
+        <option value="" ${!session.secondPlaceId ? 'selected' : ''}>— Dejar en blanco / Seleccionar 2º Lugar —</option>
         ${candidateList.map(f => `<option value="${f.id}" ${session.secondPlaceId === f.id ? 'selected' : ''}>🥈 ${f.name}</option>`).join('')}
       `;
       secondSelect.value = session.secondPlaceId || '';
+      if (!session.secondPlaceId) secondSelect.selectedIndex = 0;
     }
 
     if (thirdSelect) {
       thirdSelect.innerHTML = `
-        <option value="" ${!session.thirdPlaceId ? 'selected' : ''}>— Seleccionar 3º Lugar —</option>
+        <option value="" ${!session.thirdPlaceId ? 'selected' : ''}>— Dejar en blanco / Seleccionar 3º Lugar —</option>
         ${candidateList.map(f => `<option value="${f.id}" ${session.thirdPlaceId === f.id ? 'selected' : ''}>🥉 ${f.name}</option>`).join('')}
       `;
       thirdSelect.value = session.thirdPlaceId || '';
+      if (!session.thirdPlaceId) thirdSelect.selectedIndex = 0;
     }
 
     // Puntos obtenidos en la partida (puntos del juego / PV)

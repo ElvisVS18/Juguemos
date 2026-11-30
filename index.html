@@ -1119,6 +1119,14 @@
 
         <!-- 2A. PODIO COMPETITIVO (1º, 2º, 3º LUGAR Y PUNTOS DE PARTIDA) -->
         <div id="results-competitive-box" class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-black text-slate-700 uppercase tracking-wide">Asignar Ganadores del Podio</span>
+            <button type="button" onclick="app.resetResultsPodiumSelectors()" class="text-[10px] font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 active:bg-amber-300 px-2.5 py-1 rounded-xl flex items-center gap-1 transition-colors border border-amber-200 shadow-2xs">
+              <i class="fa-solid fa-eraser text-[9px] text-amber-600"></i>
+              <span>Dejar casillas en blanco</span>
+            </button>
+          </div>
+
           <div class="p-3 bg-amber-50/60 rounded-2xl border border-amber-200/80 space-y-1.5">
             <label class="block font-black text-amber-950 text-xs flex items-center justify-between">
               <span class="flex items-center gap-1.5">
@@ -1129,7 +1137,7 @@
             </label>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
               <div class="sm:col-span-2">
-                <select id="results-first-place" onchange="app.updateResultsPodiumSelectors()" required class="w-full border border-amber-300 rounded-xl p-2.5 text-xs bg-white font-bold text-slate-900 focus:ring-2 focus:ring-amber-400">
+                <select id="results-first-place" onchange="app.updateResultsPodiumSelectors()" class="w-full border border-amber-300 rounded-xl p-2.5 text-xs bg-white font-bold text-slate-900 focus:ring-2 focus:ring-amber-400">
                   <!-- Dynamically populated -->
                 </select>
               </div>
@@ -1568,6 +1576,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=68"></script>
+  <script src="app.js?v=69"></script>
 </body>
 </html>
