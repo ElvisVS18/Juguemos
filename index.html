@@ -843,9 +843,9 @@
         <div class="bg-gradient-to-r from-brand-50 to-indigo-50 p-3.5 rounded-2xl border border-brand-200 space-y-2 relative">
           <label class="block font-black text-brand-950 text-xs flex items-center justify-between">
             <span class="flex items-center gap-1.5">
-              <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i> Buscar Juego en la Web
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i> Buscar en BoardGameGeek (BGG)
             </span>
-            <span class="text-[10px] text-brand-600 font-bold bg-brand-100/70 px-2 py-0.5 rounded-full">Sugerencias en vivo</span>
+            <span class="text-[10px] text-amber-700 font-bold bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-200">Catálogo Mundial BGG</span>
           </label>
           <div class="flex gap-1.5">
             <div class="relative flex-1">
@@ -853,7 +853,7 @@
                      oninput="app.handleGameSearchInput(this.value)"
                      onfocus="app.handleGameSearchInput(this.value)"
                      onkeydown="if(event.key === 'Enter'){ event.preventDefault(); app.searchAndAutofillGame(); }" 
-                     placeholder="Escribe ej. C, Catan, Wingspan, Nemesis..." 
+                     placeholder="Escribe ej. Catan, Wingspan, Arcs, Nemesis..." 
                      autocomplete="off"
                      class="w-full pl-8 pr-8 py-2.5 text-xs rounded-xl border border-brand-200 bg-white font-semibold focus:ring-2 focus:ring-brand-500 shadow-2xs">
               <i class="fa-solid fa-search absolute left-2.5 top-3 text-slate-400 text-xs"></i>
@@ -873,7 +873,7 @@
           </div>
 
           <p class="text-[10px] text-slate-500">
-            Escribe una letra o nombre para ver opciones y jalar la <strong>portada oficial, jugadores, duración y reseña</strong>.
+            Escribe el nombre del juego para buscar en la base de datos oficial de <strong>BoardGameGeek</strong> (portada, jugadores, tiempo y reseña).
           </p>
         </div>
 
@@ -1576,6 +1576,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=70"></script>
+  <script src="app.js?v=71"></script>
 </body>
 </html>

@@ -2774,9 +2774,48 @@ const app = {
     }, 3000);
   },
 
+  async fetchBggViaGSheet(query) {
+    if (!query || !query.trim()) return [];
+    const url = db.getGSheetUrl();
+    if (!url) return [];
+
+    try {
+      const res = await db.fetchJsonp(url, {
+        action: 'search_bgg',
+        query: query.trim()
+      });
+      if (res && res.success && Array.isArray(res.games)) {
+        return res.games;
+      }
+      return [];
+    } catch (e) {
+      console.warn('fetchBggViaGSheet proxy warning:', e);
+      return [];
+    }
+  },
+
   async fetchBggData(query) {
     if (!query) return null;
     const cleanQ = query.trim();
+
+    // 1. Intentar primero a través de nuestro proxy seguro y veloz en Google Apps Script (libre de CORS)
+    try {
+      const cloudGames = await this.fetchBggViaGSheet(cleanQ);
+      if (cloudGames && cloudGames.length > 0) {
+        const topMatch = cloudGames[0];
+        return {
+          id: topMatch.bggId || topMatch.id,
+          title: topMatch.title,
+          minPlayers: topMatch.minPlayers,
+          maxPlayers: topMatch.maxPlayers,
+          durationMin: topMatch.durationMin,
+          image: getSafeImageUrl(topMatch.image || topMatch.thumbnail),
+          description: topMatch.description
+        };
+      }
+    } catch (e) {
+      console.warn('fetchBggData via GSheet proxy warning:', e);
+    }
 
     const fetchWithTimeout = async (url, timeoutMs = 4500) => {
       const controller = new AbortController();
@@ -3334,6 +3373,7 @@ const app = {
   /* REAL-TIME TYPEAHEAD AUTOCOMPLETE & WEB AUTO-FILL */
   /* ======================================================== */
   gameSearchDebounceTimer: null,
+  _lastBggSearchResults: [],
 
   handleGameSearchInput(val) {
     const query = (val || '').trim();
@@ -3369,17 +3409,26 @@ const app = {
       return a.title.localeCompare(b.title);
     });
 
-    localMatches = localMatches.slice(0, 6);
+    localMatches = localMatches.slice(0, 5);
 
     // Render local matches immediately
-    this.renderGameSuggestions(localMatches, query, false);
+    this.renderGameSuggestions(localMatches, query, []);
 
-    // 2. Debounced online Wikipedia search if query has at least 2 characters
+    // 2. Debounced search to BoardGameGeek (BGG) via Google Apps Script (libre de CORS)
     if (this.gameSearchDebounceTimer) clearTimeout(this.gameSearchDebounceTimer);
 
     if (qClean.length >= 2) {
       this.gameSearchDebounceTimer = setTimeout(async () => {
         try {
+          // Consultar BGG a través del proxy en Apps Script
+          const bggResults = await this.fetchBggViaGSheet(query);
+          if (bggResults && bggResults.length > 0) {
+            this._lastBggSearchResults = bggResults;
+            this.renderGameSuggestions(localMatches, query, bggResults.slice(0, 5));
+            return;
+          }
+
+          // Fallback a Wikipedia si BGG no trajo resultados o si aún no se actualizó el backend
           const res = await fetch(
             `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query + ' board game')}&srlimit=5&utf8=&format=json&origin=*`
           );
@@ -3402,24 +3451,24 @@ const app = {
           }
 
           if (webSuggestions.length > 0) {
-            this.renderGameSuggestions(localMatches, query, true, webSuggestions.slice(0, 4));
+            this.renderGameSuggestions(localMatches, query, [], webSuggestions.slice(0, 4));
           }
         } catch (err) {
-          console.warn('Autocomplete web fetch failed:', err);
+          console.warn('Autocomplete fetch failed:', err);
         }
-      }, 300);
+      }, 350);
     }
   },
 
-  renderGameSuggestions(localMatches, query, hasWebResults = false, webSuggestions = []) {
+  renderGameSuggestions(localMatches, query, bggSuggestions = [], webSuggestions = []) {
     const box = document.getElementById('game-suggestions-box');
     if (!box) return;
 
-    if (localMatches.length === 0 && webSuggestions.length === 0) {
+    if (localMatches.length === 0 && bggSuggestions.length === 0 && webSuggestions.length === 0) {
       box.innerHTML = `
         <div class="p-3 text-center text-slate-400 text-xs flex items-center justify-center gap-2">
           <i class="fa-solid fa-magnifying-glass text-slate-300"></i>
-          <span>Presiona <strong>Buscar</strong> para rastrear en la web...</span>
+          <span>Buscando en BoardGameGeek (BGG)...</span>
         </div>
       `;
       box.classList.remove('hidden');
@@ -3428,31 +3477,76 @@ const app = {
 
     let html = '';
 
-    // Render local catalog matches
-    localMatches.forEach(g => {
-      const escapedTitle = g.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-      const safeImg = getSafeImageUrl(g.image);
+    // Render BoardGameGeek results (Prioridad Principal: Catálogo Mundial Oficial)
+    if (bggSuggestions && bggSuggestions.length > 0) {
       html += `
-        <div onclick="app.selectSuggestedCatalogGame('${escapedTitle}')" class="p-2.5 hover:bg-brand-50/80 active:bg-brand-100 cursor-pointer flex items-center gap-3 transition-colors">
-          <img src="${safeImg}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; app.handleSuggestionImgError(this, '${escapedTitle}')" class="w-10 h-12 object-cover rounded-lg bg-slate-900 shrink-0 shadow-2xs">
-          <div class="flex-1 min-w-0">
-            <div class="font-extrabold text-xs text-slate-900 truncate flex items-center gap-1.5">
-              <span>${g.title}</span>
-              <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-200 shrink-0">Oficial</span>
-            </div>
-            <div class="flex items-center gap-2 mt-0.5 text-[10px] text-slate-500">
-              <span><i class="fa-solid fa-users text-[9px] text-brand-600"></i> ${g.minPlayers}-${g.maxPlayers} jug.</span>
-              <span>•</span>
-              <span><i class="fa-solid fa-stopwatch text-[9px] text-amber-600"></i> ~${g.durationMin}m</span>
-            </div>
-          </div>
-          <div class="text-brand-600 text-xs px-1 font-bold flex items-center gap-1 shrink-0">
-            <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
-            <span class="text-[10px]">Elegir</span>
-          </div>
+        <div class="px-3 py-1.5 bg-amber-50/90 text-[10px] font-black text-amber-900 uppercase tracking-wider flex items-center justify-between border-b border-amber-100">
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-dice-d20 text-amber-600"></i> Catálogo BoardGameGeek (BGG)</span>
+          <span class="text-[9px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">${bggSuggestions.length} encontrados</span>
         </div>
       `;
-    });
+      bggSuggestions.forEach(b => {
+        const escapedTitle = b.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const safeImg = getSafeImageUrl(b.thumbnail || b.image);
+        html += `
+          <div onclick="app.selectSuggestedBggGame('${escapedTitle}', '${b.id}')" class="p-2.5 hover:bg-amber-50/80 active:bg-amber-100 cursor-pointer flex items-center gap-3 transition-colors border-b border-slate-100">
+            <img src="${safeImg || 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=150&q=80'}" alt="${b.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; app.handleSuggestionImgError(this, '${escapedTitle}')" class="w-10 h-12 object-cover rounded-lg bg-slate-900 shrink-0 shadow-2xs">
+            <div class="flex-1 min-w-0">
+              <div class="font-extrabold text-xs text-slate-900 truncate flex items-center gap-1.5">
+                <span class="truncate">${b.title}</span>
+                <span class="text-[9px] font-black text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded-full shrink-0">${b.year || 'BGG'}</span>
+                ${b.rating ? `<span class="text-[9px] font-extrabold text-amber-600 shrink-0"><i class="fa-solid fa-star text-[8px] text-amber-500"></i> ${b.rating}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-0.5 text-[10px] text-slate-500">
+                <span><i class="fa-solid fa-users text-[9px] text-brand-600"></i> ${b.minPlayers}-${b.maxPlayers} jug.</span>
+                <span>•</span>
+                <span><i class="fa-solid fa-stopwatch text-[9px] text-amber-600"></i> ~${b.durationMin}m</span>
+              </div>
+            </div>
+            <div class="text-amber-600 text-xs px-1 font-black flex items-center gap-1 shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+              <span class="text-[10px]">Elegir</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Render local catalog matches
+    if (localMatches && localMatches.length > 0) {
+      if (bggSuggestions.length > 0) {
+        html += `
+          <div class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+            <i class="fa-solid fa-star text-amber-500"></i>
+            <span>Juegos Sugeridos del Club</span>
+          </div>
+        `;
+      }
+      localMatches.forEach(g => {
+        const escapedTitle = g.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const safeImg = getSafeImageUrl(g.image);
+        html += `
+          <div onclick="app.selectSuggestedCatalogGame('${escapedTitle}')" class="p-2.5 hover:bg-brand-50/80 active:bg-brand-100 cursor-pointer flex items-center gap-3 transition-colors">
+            <img src="${safeImg}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; app.handleSuggestionImgError(this, '${escapedTitle}')" class="w-10 h-12 object-cover rounded-lg bg-slate-900 shrink-0 shadow-2xs">
+            <div class="flex-1 min-w-0">
+              <div class="font-extrabold text-xs text-slate-900 truncate flex items-center gap-1.5">
+                <span>${g.title}</span>
+                <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-200 shrink-0">Oficial</span>
+              </div>
+              <div class="flex items-center gap-2 mt-0.5 text-[10px] text-slate-500">
+                <span><i class="fa-solid fa-users text-[9px] text-brand-600"></i> ${g.minPlayers}-${g.maxPlayers} jug.</span>
+                <span>•</span>
+                <span><i class="fa-solid fa-stopwatch text-[9px] text-amber-600"></i> ~${g.durationMin}m</span>
+              </div>
+            </div>
+            <div class="text-brand-600 text-xs px-1 font-bold flex items-center gap-1 shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+              <span class="text-[10px]">Elegir</span>
+            </div>
+          </div>
+        `;
+      });
+    }
 
     // Render web suggestions
     if (webSuggestions && webSuggestions.length > 0) {
@@ -3483,6 +3577,47 @@ const app = {
 
     box.innerHTML = html;
     box.classList.remove('hidden');
+  },
+
+  selectSuggestedBggGame(title, id) {
+    const bgg = (this._lastBggSearchResults || []).find(x => x.id === id || x.title === title);
+    if (!bgg) {
+      this.searchAndAutofillGame(title);
+      return;
+    }
+
+    const queryInput = document.getElementById('game-magic-query');
+    if (queryInput) queryInput.value = bgg.title;
+
+    const safeImg = getSafeImageUrl(bgg.image || bgg.thumbnail);
+
+    document.getElementById('game-title').value = bgg.title;
+    document.getElementById('game-min').value = bgg.minPlayers;
+    document.getElementById('game-max').value = bgg.maxPlayers;
+    document.getElementById('game-duration').value = bgg.durationMin;
+    document.getElementById('game-image').value = safeImg;
+    document.getElementById('game-desc').value = bgg.description;
+
+    this.showExtractedCard({
+      title: bgg.title,
+      minPlayers: bgg.minPlayers,
+      maxPlayers: bgg.maxPlayers,
+      durationMin: bgg.durationMin,
+      image: safeImg,
+      description: bgg.description
+    });
+
+    const clearBtn = document.getElementById('btn-clear-query');
+    if (clearBtn) clearBtn.classList.remove('hidden');
+
+    const fb = document.getElementById('magic-feedback');
+    if (fb) {
+      fb.innerHTML = `<i class="fa-solid fa-circle-check text-amber-600"></i><span>Obtenido de BoardGameGeek (BGG) ${bgg.year ? `(${bgg.year})` : ''}</span>`;
+      fb.classList.remove('hidden');
+    }
+
+    this.hideGameSuggestions();
+    if (navigator.vibrate) navigator.vibrate(30);
   },
 
   selectSuggestedCatalogGame(title) {
@@ -3632,7 +3767,7 @@ const app = {
         return;
       }
 
-      // 2. Query Official BoardGameGeek (BGG) Database via XMLAPI2
+      // 2. Query Official BoardGameGeek (BGG) Database via Apps Script Proxy or Fallback
       let bggData = null;
       try {
         bggData = await this.fetchBggData(rawQuery);
@@ -3667,6 +3802,11 @@ const app = {
           image: finalCover,
           description: finalDesc
         });
+
+        if (feedback) {
+          feedback.innerHTML = `<i class="fa-solid fa-circle-check text-amber-600"></i><span>¡Ficha oficial obtenida de BoardGameGeek (BGG)!</span>`;
+          feedback.classList.remove('hidden');
+        }
 
         if (navigator.vibrate) navigator.vibrate(30);
         return;
