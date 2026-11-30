@@ -602,10 +602,6 @@
             <span class="hidden sm:inline">Encuesta</span>
             <span>¿A qué jugar?</span>
           </button>
-          <button onclick="app.restoreDefaultGames()" title="Restaurar o recuperar juegos del club" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 flex items-center gap-1 shadow-2xs transition-colors">
-            <i class="fa-solid fa-clock-rotate-left text-brand-600"></i>
-            <span class="hidden sm:inline">Recuperar</span>
-          </button>
           <button onclick="app.openNewGameModal()" class="px-3.5 py-2 bg-brand-600 active:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-sm flex items-center gap-1.5">
             <i class="fa-solid fa-plus text-xs"></i>
             <span>Nuevo</span>
@@ -839,29 +835,17 @@
         </button>
       </div>
 
-      <!-- Modal Body Form: Búsqueda Web o Ingreso Manual Completo -->
+      <!-- Modal Body Form: Search-First & 100% Automated -->
       <form id="form-new-game" onsubmit="app.handleCreateOrUpdateGame(event)" class="space-y-3.5 text-xs">
         <input type="hidden" id="game-edit-id" value="">
-
-        <!-- Switcher de Modo: Búsqueda Web vs Llenar Manualmente -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200/80 shadow-2xs">
-          <button type="button" id="btn-mode-auto" onclick="app.setGameModalMode('auto')" class="py-2 px-2 rounded-xl text-xs font-black text-brand-700 bg-white shadow-xs border border-brand-200 flex items-center justify-center gap-1.5 transition-all">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
-            <span>Búsqueda Web</span>
-          </button>
-          <button type="button" id="btn-mode-manual" onclick="app.setGameModalMode('manual')" class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all">
-            <i class="fa-solid fa-pen-to-square text-brand-600"></i>
-            <span>Ingreso Manual</span>
-          </button>
-        </div>
         
-        <!-- CAJA DE BÚSQUEDA AUTOMÁTICA -->
-        <div id="game-search-mode-box" class="bg-gradient-to-r from-brand-50 to-indigo-50 p-3.5 rounded-2xl border border-brand-200 space-y-2 relative">
+        <!-- Search & Auto-Import Box -->
+        <div class="bg-gradient-to-r from-brand-50 to-indigo-50 p-3.5 rounded-2xl border border-brand-200 space-y-2 relative">
           <label class="block font-black text-brand-950 text-xs flex items-center justify-between">
             <span class="flex items-center gap-1.5">
-              <i class="fa-solid fa-magnifying-glass text-brand-600"></i> Buscar en BGG / Wikipedia
+              <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i> Buscar Juego en la Web
             </span>
-            <span class="text-[10px] text-brand-700 font-bold bg-brand-100 px-2 py-0.5 rounded-full border border-brand-200">Auto-relleno</span>
+            <span class="text-[10px] text-brand-600 font-bold bg-brand-100/70 px-2 py-0.5 rounded-full">Sugerencias en vivo</span>
           </label>
           <div class="flex gap-1.5">
             <div class="relative flex-1">
@@ -869,7 +853,7 @@
                      oninput="app.handleGameSearchInput(this.value)"
                      onfocus="app.handleGameSearchInput(this.value)"
                      onkeydown="if(event.key === 'Enter'){ event.preventDefault(); app.searchAndAutofillGame(); }" 
-                     placeholder="Escribe ej. Catan, Wingspan, Arcs, Nemesis..." 
+                     placeholder="Escribe ej. C, Catan, Wingspan, Nemesis..." 
                      autocomplete="off"
                      class="w-full pl-8 pr-8 py-2.5 text-xs rounded-xl border border-brand-200 bg-white font-semibold focus:ring-2 focus:ring-brand-500 shadow-2xs">
               <i class="fa-solid fa-search absolute left-2.5 top-3 text-slate-400 text-xs"></i>
@@ -888,163 +872,60 @@
             <!-- Populated dynamically via JS -->
           </div>
 
-          <!-- Acceso rápido para cambiar a llenado manual -->
-          <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500">
-            <span>¿No aparece en la web o es personalizado?</span>
-            <button type="button" onclick="app.setGameModalMode('manual')" class="font-extrabold text-brand-600 hover:text-brand-800 underline flex items-center gap-1">
-              <span>Escribir a mano</span>
-              <i class="fa-solid fa-arrow-right text-[9px]"></i>
-            </button>
-          </div>
+          <p class="text-[10px] text-slate-500">
+            Escribe una letra o nombre para ver opciones y jalar la <strong>portada oficial, jugadores, duración y reseña</strong>.
+          </p>
         </div>
 
-        <!-- Live Extracted Data Card (Feedback visual si se extrae con éxito) -->
-        <div id="game-extracted-card" class="hidden bg-emerald-50/80 p-3 rounded-2xl border border-emerald-200 shadow-2xs space-y-1.5">
-          <div class="flex items-center justify-between text-emerald-800 text-[11px] font-bold">
-            <span class="flex items-center gap-1.5">
+        <!-- Live Extracted Data Card (Shown when game is found) -->
+        <div id="game-extracted-card" class="hidden bg-white p-3.5 rounded-2xl border-2 border-emerald-500/40 shadow-sm space-y-2.5 transition-all">
+          <div class="flex items-center justify-between text-emerald-800 text-[11px] font-bold border-b border-slate-100 pb-1.5">
+            <span class="flex items-center gap-1">
               <i class="fa-solid fa-circle-check text-emerald-600"></i>
-              <span>¡Ficha oficial extraída! Puedes revisarla o editarla abajo:</span>
+              <span>¡Datos extraídos de internet con éxito!</span>
             </span>
-            <button type="button" onclick="document.getElementById('game-extracted-card').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-xs">
-              <i class="fa-solid fa-times"></i>
-            </button>
+            <span class="text-[10px] text-slate-400 font-normal">Listo para guardar</span>
+          </div>
+
+          <div class="flex gap-3">
+            <img id="game-extracted-img" src="" alt="Portada" referrerpolicy="no-referrer" onerror="this.onerror=null; app.handleExtractedImgError(this);" class="w-20 h-24 rounded-xl object-cover bg-slate-900 shrink-0 shadow-xs">
+            <div class="flex-1 min-w-0 space-y-1">
+              <h4 id="game-extracted-title" class="font-extrabold text-sm text-slate-900 truncate">Título</h4>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <span id="game-extracted-players" class="inline-flex items-center gap-1 bg-brand-50 text-brand-700 font-bold text-[10px] px-2 py-0.5 rounded-md border border-brand-100">
+                  <i class="fa-solid fa-users text-[9px]"></i> 2-4 jug.
+                </span>
+                <span id="game-extracted-duration" class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 font-bold text-[10px] px-2 py-0.5 rounded-md border border-amber-100">
+                  <i class="fa-solid fa-stopwatch text-[9px]"></i> 60m
+                </span>
+              </div>
+              <p id="game-extracted-desc" class="text-[11px] text-slate-600 line-clamp-2 leading-tight pt-0.5 italic">
+                Reseña...
+              </p>
+            </div>
           </div>
         </div>
 
-        <!-- CAMPOS DE DATOS (Visibles tanto en modo manual como tras la búsqueda) -->
-        <div id="game-manual-fields" class="space-y-3 pt-0.5">
-          
-          <!-- 1. Nombre Completo del Juego -->
-          <div>
-            <label class="block font-black text-slate-800 text-xs mb-1">
-              <i class="fa-solid fa-font text-brand-600 mr-1"></i> Nombre Completo del Juego:
-            </label>
-            <input type="text" id="game-title" required placeholder="Ej. Nemesis, Catan, Terraforming Mars, Virus, etc." class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-bold text-slate-900 focus:ring-2 focus:ring-brand-500 shadow-2xs">
-          </div>
-
-          <!-- 2. Portada / Foto de la Caja (Subir Archivo o Link URL) -->
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-2">
-            <label class="block font-black text-slate-800 text-xs flex items-center justify-between">
-              <span class="flex items-center gap-1.5">
-                <i class="fa-solid fa-image text-brand-600"></i> Portada / Foto de la Caja:
-              </span>
-              <span class="text-[10px] text-slate-400 font-normal">Subir archivo o Enlace</span>
-            </label>
-
-            <!-- Preview box if image is set -->
-            <div id="game-image-preview-box" class="hidden flex items-center gap-3 p-2 bg-white rounded-xl border border-slate-200 shadow-2xs">
-              <div class="w-14 h-16 rounded-lg overflow-hidden bg-slate-900 shrink-0 shadow-2xs relative">
-                <img id="game-image-preview" src="" alt="Vista previa" class="w-full h-full object-cover">
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="text-[11px] font-bold text-slate-800 truncate">Foto asignada con éxito</div>
-                <p class="text-[10px] text-slate-400">Esta imagen se mostrará en la ludoteca y en las partidas.</p>
-                <button type="button" onclick="app.clearGameImage()" class="mt-1 text-[10px] font-bold text-rose-600 hover:underline flex items-center gap-1">
-                  <i class="fa-solid fa-trash-can text-[9px]"></i> Quitar foto
-                </button>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <!-- Upload from device files / gallery button -->
-              <label class="py-2.5 px-3 bg-brand-600 active:bg-brand-700 text-white rounded-xl font-bold text-xs cursor-pointer flex items-center justify-center gap-1.5 shrink-0 shadow-xs transition-transform active:scale-95" title="Subir imagen desde tus archivos o galería">
-                <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
-                <span>Subir Foto</span>
-                <input type="file" id="game-file-upload" accept="image/*" onchange="app.handleFileUpload(event)" class="hidden">
-              </label>
-
-              <!-- Or paste URL -->
-              <input type="url" id="game-image" oninput="app.updateImagePreview(this.value)" placeholder="O pega el link URL de la imagen..." class="flex-1 min-w-0 border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-medium focus:ring-2 focus:ring-brand-500 placeholder:text-slate-400 shadow-2xs">
-            </div>
-            <p class="text-[10px] text-slate-400">Elige una imagen de tus archivos (JPG, PNG, WebP) o pega un enlace web de imagen.</p>
-          </div>
-
-          <!-- 3. Descripción Breve (Sinopsis / Subtítulo) -->
-          <div>
-            <label class="block font-black text-slate-800 text-xs mb-1">
-              <i class="fa-solid fa-quote-left text-brand-600 mr-1"></i> Descripción Breve (Sinopsis / Subtítulo):
-            </label>
-            <input type="text" id="game-summary" placeholder="Ej. Aventura espacial de supervivencia y sigilo con objetivos ocultos..." class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-medium text-slate-900 focus:ring-2 focus:ring-brand-500 shadow-2xs placeholder:text-slate-400">
-            <p class="text-[10px] text-slate-400 mt-0.5">Una frase corta o subtítulo que resume el juego en la ludoteca.</p>
-          </div>
-
-          <!-- 4. Jugadores & Duración -->
-          <div class="grid grid-cols-2 gap-2">
-            <!-- Jugadores -->
-            <div class="p-2.5 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-1">
-              <label class="block font-black text-slate-800 text-[11px] flex items-center gap-1">
-                <i class="fa-solid fa-users text-brand-600"></i> Cantidad de Jugadores:
-              </label>
-              <div class="grid grid-cols-2 gap-1.5">
-                <div>
-                  <span class="text-[9px] text-slate-500 font-bold">Mín:</span>
-                  <select id="game-min" class="w-full border border-slate-300 rounded-xl p-1.5 text-xs bg-white font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
-                    <option value="1">1 jug.</option>
-                    <option value="2" selected>2 jug.</option>
-                    <option value="3">3 jug.</option>
-                    <option value="4">4 jug.</option>
-                    <option value="5">5 jug.</option>
-                    <option value="6">6 jug.</option>
-                  </select>
-                </div>
-                <div>
-                  <span class="text-[9px] text-slate-500 font-bold">Máx:</span>
-                  <select id="game-max" class="w-full border border-slate-300 rounded-xl p-1.5 text-xs bg-white font-bold text-slate-800 focus:ring-2 focus:ring-brand-500">
-                    <option value="2">2 jug.</option>
-                    <option value="3">3 jug.</option>
-                    <option value="4" selected>4 jug.</option>
-                    <option value="5">5 jug.</option>
-                    <option value="6">6 jug.</option>
-                    <option value="7">7 jug.</option>
-                    <option value="8">8 jug.</option>
-                    <option value="10">10 jug.</option>
-                    <option value="12">12 jug.</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <!-- Duración -->
-            <div class="p-2.5 bg-slate-50 rounded-2xl border border-slate-200/90 space-y-1">
-              <label class="block font-black text-slate-800 text-[11px] flex items-center gap-1">
-                <i class="fa-solid fa-stopwatch text-amber-600"></i> Duración (min):
-              </label>
-              <input type="number" id="game-duration" value="60" min="5" max="360" step="5" class="w-full border border-slate-300 rounded-xl p-1.5 text-xs bg-white font-black text-slate-800 focus:ring-2 focus:ring-brand-500">
-              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-0.5">
-                <button type="button" onclick="app.setGameDuration(15)" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[9px] font-bold text-slate-600 hover:border-brand-300">15m</button>
-                <button type="button" onclick="app.setGameDuration(30)" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[9px] font-bold text-slate-600 hover:border-brand-300">30m</button>
-                <button type="button" onclick="app.setGameDuration(45)" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[9px] font-bold text-slate-600 hover:border-brand-300">45m</button>
-                <button type="button" onclick="app.setGameDuration(60)" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[9px] font-bold text-slate-600 hover:border-brand-300">60m</button>
-                <button type="button" onclick="app.setGameDuration(90)" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[9px] font-bold text-slate-600 hover:border-brand-300">90m</button>
-                <button type="button" onclick="app.setGameDuration(120)" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[9px] font-bold text-slate-600 hover:border-brand-300">120m</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5. Dueño del juego -->
-          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/90 space-y-1">
-            <label class="block font-black text-slate-800 text-xs">
-              <i class="fa-solid fa-user-tag text-brand-600 mr-1"></i> ¿Quién aporta este juego al club?
-            </label>
-            <select id="game-owner-id" required class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-semibold focus:ring-2 focus:ring-brand-500">
-              <!-- Populated via JS -->
-            </select>
-          </div>
-
-          <!-- 6. Reseña Temática Completa -->
-          <div class="space-y-1">
-            <label class="block font-black text-slate-800 text-xs flex items-center justify-between">
-              <span class="flex items-center gap-1">
-                <i class="fa-solid fa-feather-pointed text-brand-600"></i> Reseña Temática Completa:
-              </span>
-              <span class="text-[10px] text-slate-400 font-normal">Para la ficha del club</span>
-            </label>
-            <textarea id="game-desc" rows="3" placeholder="Escribe la reseña detallada: ambientación, mecánicas principales, de qué trata el juego y tu opinión o consejos para el grupo..." class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-medium text-slate-800 focus:ring-2 focus:ring-brand-500 leading-relaxed shadow-2xs"></textarea>
-          </div>
+        <!-- Owner Selector (The ONLY field user needs to choose) -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
+          <label class="block font-bold text-slate-800 text-xs">
+            <i class="fa-solid fa-user-tag text-brand-600 mr-1"></i> ¿Quién es el dueño del juego en el grupo?
+          </label>
+          <select id="game-owner-id" required class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-semibold focus:ring-2 focus:ring-brand-500">
+            <!-- Populated via JS -->
+          </select>
         </div>
+
+        <!-- Campos de datos automáticos (sin campos manuales que saturen la pantalla) -->
+        <input type="hidden" id="game-title" value="">
+        <input type="hidden" id="game-min" value="2">
+        <input type="hidden" id="game-max" value="4">
+        <input type="hidden" id="game-duration" value="60">
+        <input type="hidden" id="game-image" value="">
+        <input type="hidden" id="game-desc" value="">
 
         <div class="pt-2">
-          <button type="submit" class="w-full py-3.5 bg-brand-600 active:bg-brand-700 text-white font-black text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+          <button type="submit" class="w-full py-3.5 bg-brand-600 active:bg-brand-700 text-white font-black text-sm rounded-xl shadow-md flex items-center justify-center gap-2">
             <i class="fa-solid fa-floppy-disk"></i>
             <span id="btn-save-game-label">Guardar en Ludoteca</span>
           </button>
@@ -1080,7 +961,6 @@
           <i class="fa-brands fa-whatsapp text-lg"></i>
           <span>Compartir en el Grupo de WhatsApp</span>
         </button>
-        <p class="text-[10.5px] text-center text-slate-500 font-medium">📸 En tu celular se abrirá WhatsApp con la foto del juego y la ficha adjuntas.</p>
         <button type="button" onclick="app.closeModal('modal-new-game-success')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-colors">
           Cerrar (solo guardar en la app)
         </button>
@@ -1696,6 +1576,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=77"></script>
+  <script src="app.js?v=70"></script>
 </body>
 </html>
