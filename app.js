@@ -139,17 +139,378 @@ const DEFAULT_FRIENDS = [
 
 // Curated database with instant metadata, reviews & REAL official box art
 const POPULAR_GAMES_CATALOG = [
+  // --- RANKING MUNDIAL TOP BGG Y ESTRATEGIA PESADA / MEDIA ---
   {
-    names: ['seti', 'seti: search for extraterrestrial intelligence', 'seti juego', 'seti board game'],
-    title: 'SETI: Search for Extraterrestrial Intelligence',
-    minPlayers: 1,
+    names: ['brass birmingham', 'brass: birmingham', 'brass'],
+    title: 'Brass: Birmingham',
+    minPlayers: 2,
     maxPlayers: 4,
-    durationMin: 160,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/3q1jO_L3m9uY1f8K4RzM_g__itemrep/img/3m37P9vE5c9Z74F5ePq_WvKj_4s=/fit-in/500x500/filters:strip_icc()/pic7983637.png&w=600&output=jpg',
-    description: 'Juego de estrategia científica y exploración espacial diseñado por Tomáš Holek. Lidera una agencia espacial explorando el sistema solar, enviando sondas a planetas y lunas, analizando señales de radio y buscando rastros de vida extraterrestre.'
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/x3zxjr-Vw5woU6ZBoQ2A_g__itemrep/img/pic3490053.jpg&w=600&output=jpg',
+    description: '#1 Histórico en el ranking mundial de BGG. Estrategia económica e industrial profunda en la Inglaterra de la Revolución Industrial: construye canales, ferrocarriles, fábricas de algodón, cervecerías y minas de carbón.'
   },
   {
-    names: ['heat', 'heat pedal to the metal', 'heat: pedal to the metal', 'heat carreras'],
+    names: ['brass lancashire', 'brass: lancashire'],
+    title: 'Brass: Lancashire',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/gK9J2f52x6qj-3w__itemrep/img/pic3490052.jpg&w=600&output=jpg',
+    description: 'La obra maestra original de Martin Wallace en el condado de Lancashire: gestiona el nacimiento del algodón, carbón y redes de transporte en los albores de la era industrial.'
+  },
+  {
+    names: ['pandemic legacy', 'pandemic legacy season 1', 'pandemic legacy temporada 1'],
+    title: 'Pandemic Legacy: Season 1',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/A0L9UjWpM0Q2__itemrep/img/pic2452831.png&w=600&output=jpg',
+    description: 'Aclamada campaña cooperativa legacy que cambia para siempre tu tablero a lo largo de 12 meses de juego: toma decisiones irreversibles, abre cajas secretas y contiene una pandemia mutante.'
+  },
+  {
+    names: ['gloomhaven'],
+    title: 'Gloomhaven',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/sZYp_3BTjh9__itemrep/img/pic2437871.jpg&w=600&output=jpg',
+    description: 'Monumental juego cooperativo táctico de exploración de mazmorras y combate sin azar con cartas en un mundo de fantasía oscura persistente con ramificaciones narrativas épicas.'
+  },
+  {
+    names: ['gloomhaven jaws of the lion', 'jaws of the lion', 'fauces del leon', 'fauces del león'],
+    title: 'Gloomhaven: Fauces del León',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/_H2HMcj2eF__itemrep/img/pic5055631.jpg&w=600&output=jpg',
+    description: 'Versión ágil y accesible de Gloomhaven con libros de mapas integrados: aprende a jugar en 5 escenarios guiados y sumérgete en un combate táctico cooperativo magistral.'
+  },
+  {
+    names: ['frosthaven'],
+    title: 'Frosthaven',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/1O2y3W__itemrep/img/pic5207793.jpg&w=600&output=jpg',
+    description: 'La colosal secuela de Gloomhaven en el gélido norte: sobrevive a los inviernos, construye y defiende el asentamiento de Frosthaven y fabrica equipamiento frente a los peligros helados.'
+  },
+  {
+    names: ['ark nova', 'arca nova', 'arknova'],
+    title: 'Ark Nova',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/SoU8p28Sk1s8MSvoQvAP_g__itemrep/img/pic6293412.jpg&w=600&output=jpg',
+    description: 'Planifica y diseña un zoológico moderno y científicamente gestionado. Construye recintos habitables, aloja animales de todo el planeta y financia proyectos de conservación para aumentar tu atractivo zoológico.'
+  },
+  {
+    names: ['twilight imperium', 'twilight imperium 4', 'twilight imperium 4th edition', 'ti4'],
+    title: 'Twilight Imperium (4ª Edición)',
+    minPlayers: 3,
+    maxPlayers: 6,
+    durationMin: 360,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/_Ppn5lss__itemrep/img/pic3727516.jpg&w=600&output=jpg',
+    description: 'La máxima ópera espacial galáctica. 17 civilizaciones extraterrestres compiten mediante diplomacia, guerras intergalácticas, comercio y votaciones en el Senado para reclamar el trono de Mecatol Rex.'
+  },
+  {
+    names: ['terraforming mars', 'terraforming', 'terraformando marte'],
+    title: 'Terraforming Mars',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep/img/pic3536616.jpg&w=600&output=jpg',
+    description: 'Megacorporaciones compitiendo por hacer habitable el planeta rojo: eleva la temperatura, el nivel de oxígeno y los océanos mientras gestionas proyectos científicos colosales mediante construcción de motores de cartas.'
+  },
+  {
+    names: ['terraforming mars ares expedition', 'ares expedition', 'expedicion ares'],
+    title: 'Terraforming Mars: Expedición Ares',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/39wX__itemrep/img/pic5758257.jpg&w=600&output=jpg',
+    description: 'Versión ágil y rápida con selección de fases simultáneas inspirada en Race for the Galaxy: terraforma Marte con hermosas ilustraciones completas en cada carta.'
+  },
+  {
+    names: ['star wars rebellion', 'rebellion star wars', 'star wars rebelion'],
+    title: 'Star Wars: Rebelión',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 240,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/I2_aX__itemrep/img/pic2839494.jpg&w=600&output=jpg',
+    description: 'El épico conflicto entre el Imperio Galáctico y la Alianza Rebelde en una caja: el Imperio comanda Destructores Estelares y la Estrella de la Muerte buscando la base secreta rebelde.'
+  },
+  {
+    names: ['spirit island'],
+    title: 'Spirit Island',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/s6nU__itemrep/img/pic3621770.jpg&w=600&output=jpg',
+    description: 'Aclamado juego cooperativo anticolonialista donde encarnas a espíritus ancestrales de la naturaleza con poderes elementales únicos para expulsar a los colonizadores invasores y salvar tu isla.'
+  },
+  {
+    names: ['dune imperium', 'dune: imperium', 'dune'],
+    title: 'Dune: Imperium',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5666597.jpg&w=600&output=jpg',
+    description: 'Combina construcción de mazos (deck-building) y colocación de trabajadores en el árido planeta Arrakis. Lidera una de las Grandes Casas para controlar la especia, la intriga política y el imperio.'
+  },
+  {
+    names: ['dune imperium uprising', 'dune uprising', 'uprising'],
+    title: 'Dune: Imperium - Uprising',
+    minPlayers: 1,
+    maxPlayers: 6,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/4zY2__itemrep/img/pic7708579.png&w=600&output=jpg',
+    description: 'Evolución independiente de Dune Imperium con contratos espía, gusanos de arena de batalla y modo por equipos de 3 contra 3 para el control total de Arrakis.'
+  },
+  {
+    names: ['war of the ring', 'la guerra del anillo', 'guerra del anillo'],
+    title: 'La Guerra del Anillo (War of the Ring)',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 180,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1133727.jpg&w=600&output=jpg',
+    description: 'Monumental experiencia temática de El Señor de los Anillos: los Pueblos Libres deben escoltar a la Comunidad del Anillo al Monte del Destino antes de que los ejércitos de Sauron conquisten la Tierra Media.'
+  },
+  {
+    names: ['great western trail', 'gwt'],
+    title: 'Great Western Trail',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3154322.jpg&w=600&output=jpg',
+    description: 'Conduce ganado desde Texas hasta Kansas City en el siglo XIX. Gestiona tu mazo de vacas, construye edificios a lo largo del sendero y contrata vaqueros, artesanos e ingenieros ferroviarios.'
+  },
+  {
+    names: ['great western trail new zealand', 'gwt nueva zelanda'],
+    title: 'Great Western Trail: Nueva Zelanda',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/x__itemrep/img/pic7377543.png&w=600&output=jpg',
+    description: 'Dirige un rancho ovino en la hermosa Nueva Zelanda de finales del siglo XIX: esquila lana, cría ovejas y navega por rutas marítimas comerciales.'
+  },
+  {
+    names: ['scythe'],
+    title: 'Scythe',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 115,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3163924.jpg&w=600&output=jpg',
+    description: 'Ambientado en una Europa de los años 20 alternativa tras la gran guerra. Cada jugador lidera un héroe y mechas de combate buscando que su facción conquiste la misteriosa Fábrica y acumule popularidad y recursos.'
+  },
+  {
+    names: ['the castles of burgundy', 'castillos de borgona', 'los castillos de borgona', 'castles of burgundy', 'borgona'],
+    title: 'Los Castillos de Borgoña',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4827051.jpg&w=600&output=jpg',
+    description: 'Aclamada obra de Stefan Feld ambientada en el valle del Loira del siglo XV: desarrolla tu principado con losetas de castillos, granjas, barcos y minas mediante inteligentes tiradas de dados.'
+  },
+  {
+    names: ['gaia project', 'proyecto gaia'],
+    title: 'Gaia Project (Proyecto Gaia)',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3714499.jpg&w=600&output=jpg',
+    description: 'La evolución espacial de Terra Mystica: 14 facciones extraterrestres asimétricas colonizan planetas, investigan árboles tecnológicos y terraforman la galaxia sin azar.'
+  },
+  {
+    names: ['terra mystica'],
+    title: 'Terra Mystica',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1356616.jpg&w=600&output=jpg',
+    description: 'Estrategia pesada determinista donde 14 pueblos fantásticos terraforman el territorio a su terreno natal, fundan ciudades y avanzan en los cultos elementales.'
+  },
+  {
+    names: ['through the ages', 'a new story of civilization'],
+    title: 'Through the Ages: Una Nueva Historia de la Civilización',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 180,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2613010.jpg&w=600&output=jpg',
+    description: 'El juego definitivo de construcción de civilizaciones por cartas diseñado por Vlaada Chvátil: guía a tu pueblo desde la antigüedad hasta la era moderna desarrollando ciencia, cultura y fuerza militar.'
+  },
+  {
+    names: ['eclipse', 'eclipse second dawn for the galaxy', 'eclipse 2nd dawn'],
+    title: 'Eclipse: Second Dawn for the Galaxy',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 180,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4610125.jpg&w=600&output=jpg',
+    description: 'Monstruoso juego 4X espacial donde personalizas naves con reactores, escudos y cañones de plasma, exploras sistemas estelares y participas en batallas colosales.'
+  },
+  {
+    names: ['nemesis', 'nemesis juego'],
+    title: 'Nemesis',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/Q30o_Itemrep_pic3860051/pic3860051.jpg&w=600&output=jpg',
+    description: 'Juego de supervivencia y ciencia ficción donde los tripulantes despiertan de la hibernación en una nave infestada de intrusos alienígenas hostiles con objetivos secretos y desconfianza mutua.'
+  },
+  {
+    names: ['nemesis lockdown', 'lockdown'],
+    title: 'Nemesis: Lockdown',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5649299.jpg&w=600&output=jpg',
+    description: 'Sobrevive en una base marciana multinivel sin energía eléctrica enfrentando a la nueva raza alienígena de los Sombríos (Nightstalkers) gestionando la luz y los ascensores.'
+  },
+  {
+    names: ['mansions of madness', 'las mansiones de la locura', 'mansiones de la locura'],
+    title: 'Las Mansiones de la Locura (2ª Edición)',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3118649.jpg&w=600&output=jpg',
+    description: 'Aventura cooperativa de horror cósmico guiada por app: explora mansiones tenebrosas y las calles de Arkham, resuelve acertijos y enfrenta a monstruos de los Mitos de Cthulhu.'
+  },
+  {
+    names: ['eldritch horror'],
+    title: 'Eldritch Horror',
+    minPlayers: 1,
+    maxPlayers: 8,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1786523.jpg&w=600&output=jpg',
+    description: 'Expedición global cooperativa donde un grupo de investigadores recorre ciudades, mares y desiertos del mundo entero cerrando portales y resolviendo misterios para evitar el despertar de un Primigenio.'
+  },
+  {
+    names: ['arkham horror', 'arkham horror 3', 'arkham horror 3rd edition'],
+    title: 'Arkham Horror (Tercera Edición)',
+    minPlayers: 1,
+    maxPlayers: 6,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4343168.jpg&w=600&output=jpg',
+    description: 'Tablero modular de barrios de Arkham en los años 20: investiga pistas, purga anomalías dimensionales y enfrenta sectarios fanáticos antes de que la perdición consuma la ciudad.'
+  },
+  {
+    names: ['arkham horror lcg', 'arkham horror the card game', 'arkham lcg'],
+    title: 'Arkham Horror: El Juego de Cartas (LCG)',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3122349.jpg&w=600&output=jpg',
+    description: 'Aclamado juego de cartas vivo y narrativo: construye y evoluciona tu mazo de investigador a lo largo de campañas oscuras donde tus traumas físicos y mentales persisten entre partidas.'
+  },
+  {
+    names: ['marvel champions', 'marvel champions lcg'],
+    title: 'Marvel Champions: El Juego de Cartas',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4901530.jpg&w=600&output=jpg',
+    description: 'Ponte en la piel de Spider-Man, Iron Man, Capitana Marvel y los Vengadores alternando entre tu identidad de superhéroe y tu alter ego cotidiano para frustrar los planes de los villanos.'
+  },
+  {
+    names: ['concordia'],
+    title: 'Concordia',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 100,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1800049.jpg&w=600&output=jpg',
+    description: 'Elegante juego pacífico de estrategia económica en el Mediterráneo durante el Imperio Romano, basado en gestión de mano de cartas de acción y comercio de recursos sin azar de dados.'
+  },
+  {
+    names: ['viticulture', 'viticulture essential edition'],
+    title: 'Viticulture (Edición Esencial)',
+    minPlayers: 1,
+    maxPlayers: 6,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2678130.jpg&w=600&output=jpg',
+    description: 'Gestiona un viñedo rústico en la Toscana: planta vides, cosecha uvas, envejece vinos tintos y blancos en tu bodega y atiende a visitantes estacionales para convertirte en el bodeguero más prestigioso.'
+  },
+  {
+    names: ['root', 'root: el bosque encantado'],
+    title: 'Root',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/JUAUWaVUwwecDxvxPlryAg__itemrep/img/pic4254509.jpg&w=600&output=jpg',
+    description: 'Aclamado juego de estrategia asimétrica y control de áreas en el bosque: el Marquesado felino, el Nido de Águilas, la Alianza del Bosque y el Vagabundo compiten con reglas y mecánicas totalmente diferentes.'
+  },
+  {
+    names: ['agricola'],
+    title: 'Agrícola',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic30549.jpg&w=600&output=jpg',
+    description: 'Magnum opus de colocación de trabajadores de Uwe Rosenberg: agranda tu cabaña de madera, ara campos para sembrar trigo y hortalizas, cría ovejas y cerdos, y alimenta a tu familia campesina.'
+  },
+  {
+    names: ['caverna', 'caverna the cave farmers'],
+    title: 'Caverna: Los Granjeros de la Cueva',
+    minPlayers: 1,
+    maxPlayers: 7,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1755106.jpg&w=600&output=jpg',
+    description: 'Dirige a una familia de enanos que habitan una cueva: excava habitaciones, equipa expediciones de armas para tus aventureros y cría animales en los valles boscosos.'
+  },
+  {
+    names: ['a feast for odin', 'el banquete de odin', 'banquete de odin'],
+    title: 'El Banquete de Odín (A Feast for Odin)',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3146943.jpg&w=600&output=jpg',
+    description: 'Monumental saga vikinga que combina colocación de trabajadores con un puzle espacial tipo Tetris: caza ballenas, saquea islas lejanas, comercia y llena tu salón comunal de trofeos.'
+  },
+  {
+    names: ['everdell'],
+    title: 'Everdell',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3918905.jpg&w=600&output=jpg',
+    description: 'Encantador juego de colocación de trabajadores y construcción de ciudades donde lideras a un grupo de criaturas del bosque para edificar el valle antes de la llegada del invierno.'
+  },
+  {
+    names: ['wingspan'],
+    title: 'Wingspan',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 70,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/yLZQtO__itemrep/img/pic4458123.jpg&w=600&output=jpg',
+    description: 'Premio Kennerspiel des Jahres. Asume el rol de ornitólogo y coleccionista de aves para descubrir y atraer a las mejores especies a tus hábitats de bosque, pradera y humedal mediante motores de recursos y huevos.'
+  },
+  {
+    names: ['wyrmspan'],
+    title: 'Wyrmspan',
+    minPlayers: 1,
+    maxPlayers: 5,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7986065.jpg&w=600&output=jpg',
+    description: 'El sucesor de Wingspan en un mundo de fantasía: construye un santuario en cavernas laberínticas para albergar a más de 180 dragones de todas las formas y tamaños.'
+  },
+  {
+    names: ['blood rage'],
+    title: 'Blood Rage',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2439223.jpg&w=600&output=jpg',
+    description: 'Épico combate de vikingos durante el Ragnarök. Lidera a tu clan con miniaturas detalladas, draft de cartas de combate divino y gloriosas batallas donde incluso morir con honor otorga gloria en el Valhalla.'
+  },
+  {
+    names: ['lost ruins of arnak', 'las ruinas perdidas de arnak', 'arnak'],
+    title: 'Las Ruinas Perdidas de Arnak',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5674958.jpg&w=600&output=jpg',
+    description: 'Explora una isla misteriosa deshabitada en busca de templos olvidados combinando colocación de trabajadores, construcción de mazos, gestión de recursos e investigación de guardianes míticos.'
+  },
+  {
+    names: ['heat', 'heat pedal to the metal', 'heat: pedal to the metal'],
     title: 'Heat: Pedal to the Metal',
     minPlayers: 1,
     maxPlayers: 6,
@@ -167,40 +528,49 @@ const POPULAR_GAMES_CATALOG = [
     description: 'Premio Spiel des Jahres. Relajante juego de colocación de losetas y patrones de fauna salvaje en el Pacífico Noroeste creando hábitats para osos, alces, salmones, halcones y zorros.'
   },
   {
-    names: ['ark nova', 'arca nova', 'arknova'],
-    title: 'Ark Nova',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 150,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/SoU8p28Sk1s8MSvoQvAP_g__itemrep/img/pic6293412.jpg&w=600&output=jpg',
-    description: 'Diseña y gestiona un moderno parque zoológico de conservación científica. Construye recintos habitables, aloja animales de todo el planeta y financia proyectos de conservación para aumentar tu atractivo zoológico.'
-  },
-  {
-    names: ['brass', 'brass birmingham', 'brass: birmingham', 'brass lancashire'],
-    title: 'Brass: Birmingham',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 120,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/x3zxjr-Vw5woU6ZBoQ2A_g__itemrep/img/pic3490053.jpg&w=600&output=jpg',
-    description: '#1 Histórico en el ranking mundial. Estrategia económica e industrial en la Inglaterra de la Revolución Industrial: construye redes de canales y ferrocarriles, fábricas de algodón, cervecerías y minas de carbón.'
-  },
-  {
-    names: ['root', 'root: el bosque encantado', 'root juego'],
-    title: 'Root',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/JUAUWaVUwwecDxvxPlryAg__itemrep/img/pic4254509.jpg&w=600&output=jpg',
-    description: 'Aclamado juego de estrategia asimétrica y control de áreas en el bosque: el Marquesado felino, el Nido de Águilas, la Alianza del Bosque y el Vagabundo compiten con reglas y mecánicas totalmente diferentes.'
-  },
-  {
-    names: ['clank', 'clank!', 'clank catacombs', 'clank catacumbas'],
+    names: ['clank', 'clank!', 'clank a deck-building adventure'],
     title: 'Clank!: A Deck-Building Adventure',
     minPlayers: 2,
     maxPlayers: 4,
     durationMin: 60,
     image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/T14vVp_hG51V7-R3_62u5g__itemrep/img/pic3109346.jpg&w=600&output=jpg',
     description: 'Aventura de construcción de mazos donde te infiltras en la guarida de un dragón para robar artefactos valiosos: cada ruido que hagas aumenta las probabilidades de que el dragón te ataque.'
+  },
+  {
+    names: ['clank in space', 'clank! in! space!'],
+    title: 'Clank! In! Space!',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 75,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3657678.jpg&w=600&output=jpg',
+    description: 'Infiltración espacial en la nave del malvado Lord Eradikus: piratea módulos informáticos, roba artefactos y escapa en una cápsula de salvamento antes de ser vaporizado.'
+  },
+  {
+    names: ['clank catacombs', 'clank! catacombs', 'clank catacumbas'],
+    title: 'Clank! Catacombs',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 70,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7014605.jpg&w=600&output=jpg',
+    description: 'La versión con tablero modular de losetas donde las catacumbas cambian en cada partida: libera prisioneros, recolecta gemas y huye del dragón esquelético.'
+  },
+  {
+    names: ['arcs', 'arcs: collapse and conflict', 'arcs juego'],
+    title: 'Arcs',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/39lQ1j3vU_H24w6E9X6Wbg__itemrep/img/93cRzXG2cT3j9v4Jt04V-h547X4=/fit-in/500x500/filters:strip_icc()/pic6832367.png&w=600&output=jpg',
+    description: 'Aclamada ópera espacial de ciencia ficción diseñada por Cole Wehrle. En un imperio galáctico al borde del colapso, los jugadores maniobran flotas estelares, compiten por ambiciones cambiantes y gestionan recursos con un innovador sistema de iniciativa con cartas.'
+  },
+  {
+    names: ['seti', 'seti: search for extraterrestrial intelligence'],
+    title: 'SETI: Search for Extraterrestrial Intelligence',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 150,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/3q1jO_L3m9uY1f8K4RzM_g__itemrep/img/3m37P9vE5c9Z74F5ePq_WvKj_4s=/fit-in/500x500/filters:strip_icc()/pic7983637.png&w=600&output=jpg',
+    description: 'Juego de estrategia científica espacial de Tomáš Holek. Lidera una agencia espacial explorando el sistema solar, enviando sondas a planetas y lunas, analizando señales de radio y buscando rastros de vida extraterrestre.'
   },
   {
     names: ['the white castle', 'el castillo blanco', 'white castle'],
@@ -212,120 +582,176 @@ const POPULAR_GAMES_CATALOG = [
     description: 'Juego de dados y colocación en el Japón feudal del Castillo Himeji: gestiona recursos, jardines y la corte del clan para obtener la máxima influencia con solo 9 turnos.'
   },
   {
-    names: ['splendor', 'esplendor', 'splendor duel'],
-    title: 'Splendor',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 30,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/rwOMxx4qaoKSCmpkiZaPOg__itemrep/img/pic1904079.jpg&w=600&output=jpg',
-    description: 'Rápido y adictivo juego de recolección de fichas de gemas y compra de cartas de desarrollo para atraer a nobles patrocinadores del Renacimiento.'
-  },
-  {
-    names: ['azul', 'azul juego', 'azul board game'],
-    title: 'Azul',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 40,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/aPSHOC0Bi3ki2Av-RysaCQ__itemrep/img/pic3718275.jpg&w=600&output=jpg',
-    description: 'Premio Spiel des Jahres. Diseña los hermosos azulejos del Palacio Real de Évora en Portugal seleccionando piezas de las fábricas sin desperdiciar material.'
-  },
-  {
-    names: ['7 wonders', 'seven wonders', '7 wonders duel', '7 maravillas'],
-    title: '7 Wonders',
-    minPlayers: 2,
-    maxPlayers: 7,
-    durationMin: 30,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/35h9Za_VaJx6gBzA0PvP_g__itemrep/img/pic5545427.jpg&w=600&output=jpg',
-    description: 'Dirige una de las 7 grandes ciudades del mundo antiguo mediante draft simultáneo de cartas: desarrolla tu ejército, ciencia, comercio y construye tu maravilla arquitectónica.'
-  },
-  {
-    names: ['terraforming mars', 'terraforming', 'terraformando marte'],
-    title: 'Terraforming Mars',
-    minPlayers: 1,
-    maxPlayers: 5,
-    durationMin: 120,
-    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep/img/pic3536616.jpg&w=600&output=jpg',
-    description: 'Megacorporaciones compitiendo por hacer habitable el planeta rojo: eleva la temperatura, el nivel de oxígeno y los océanos mientras gestionas proyectos científicos colosales.'
-  },
-  {
-    names: ['arcs', 'arcs: collapse and conflict', 'arcs juego', 'arcs board game'],
-    title: 'Arcs',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://cf.geekdo-images.com/39lQ1j3vU_H24w6E9X6Wbg__itemrep/img/93cRzXG2cT3j9v4Jt04V-h547X4=/fit-in/500x500/filters:strip_icc()/pic6832367.png',
-    description: 'Aclamada ópera espacial de ciencia ficción y estrategia diseñada por Cole Wehrle. En un imperio galáctico al borde del colapso, los jugadores maniobran flotas estelares, compiten por ambiciones cambiantes y gestionan recursos con un innovador sistema de cartas y control de iniciativa.'
-  },
-  {
-    names: ['nemesis'],
-    title: 'Nemesis',
-    minPlayers: 1,
-    maxPlayers: 5,
-    durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/Q30o_Itemrep_pic3860051/pic3860051.jpg&w=500&output=jpg',
-    description: 'Juego de supervivencia y ciencia ficción donde los tripulantes despiertan de la hibernación en una nave infestada de alienígenas hostiles con objetivos secretos y desconfianza mutua.'
-  },
-  {
-    names: ['dune imperium', 'dune: imperium'],
-    title: 'Dune: Imperium',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/pic5666597.jpg&w=500&output=jpg',
-    description: 'Combina construcción de mazos (deck-building) y colocación de trabajadores en el árido planeta Arrakis. Lidera una de las Grandes Casas para controlar la especia y el imperio.'
-  },
-  {
-    names: ['gloomhaven'],
-    title: 'Gloomhaven',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/pic2437871.jpg&w=500&output=jpg',
-    description: 'Monumental juego cooperativo de combate táctico y exploración de mazmorras en un mundo de fantasía persistente y cambiante sin azar de dados.'
-  },
-  {
-    names: ['everdell'],
-    title: 'Everdell',
+    names: ['the red cathedral', 'la catedral roja', 'red cathedral'],
+    title: 'La Catedral Roja (The Red Cathedral)',
     minPlayers: 1,
     maxPlayers: 4,
     durationMin: 60,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/pic3918905.jpg&w=500&output=jpg',
-    description: 'Encantador juego de colocación de trabajadores y construcción de ciudades donde lideras a un grupo de criaturas del bosque para edificar el valle antes del invierno.'
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5478465.jpg&w=600&output=jpg',
+    description: 'Construye la emblemática Catedral de San Basilio en Moscú para el zar Iván el Terrible mediante un ingenioso rondel de dados en el mercado y entrega de materiales.'
   },
   {
-    names: ['cascadia'],
-    title: 'Cascadia',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/pic5100613.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Juego de colocación de losetas y patrones naturales donde creas hábitats diversos y colocas fauna salvaje del noroeste del Pacífico.'
-  },
-  {
-    names: ['ark nova'],
-    title: 'Ark Nova',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/pic6293412.jpg&w=500&output=jpg',
-    description: 'Planea y diseña un zoológico moderno y científicamente gestionado. Construye recintos, aloja animales y apoya proyectos de conservación en todo el mundo.'
-  },
-  {
-    names: ['brass', 'brass birmingham', 'brass lancashire'],
-    title: 'Brass: Birmingham',
+    names: ['tzolkin', 'tzolk\'in', 'tzolkin the mayan calendar'],
+    title: 'Tzolk\'in: El Calendario Maya',
     minPlayers: 2,
     maxPlayers: 4,
     durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/x3zxjrAET9EgndpBRbeikg__itemrep/img/1a2r1l_qYx-uGvBvd_7n0_qH73w=/fit-in/500x500/filters:strip_icc()/pic3490053.jpg&output=jpg',
-    description: 'Aclamada obra maestra de estrategia económica ambientada en la Revolución Industrial de Lancashire y Birmingham, Inglaterra. Los jugadores compiten como magnates construyendo redes de canales y ferrocarriles, fundando industrias de algodón, carbón y hierro, y vendiendo mercancías con una profunda gestión de préstamos y recursos.'
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1467439.jpg&w=600&output=jpg',
+    description: 'Famoso por su sistema mecánico de engranajes interconectados que giran turno a turno: coloca a tus trabajadores mayas y retíralos más tarde para activar acciones más poderosas.'
   },
   {
-    names: ['catan', 'los colonos de catan', 'colonos de catan'],
+    names: ['teotihuacan', 'teotihuacan city of gods'],
+    title: 'Teotihuacan: Ciudad de Dioses',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 110,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4149278.jpg&w=600&output=jpg',
+    description: 'Construye la monumental Pirámide del Sol en la Mesoamérica precolombina: gestiona trabajadores representados por dados que envejecen y ascienden a medida que actúan.'
+  },
+  {
+    names: ['orleans', 'orléans'],
+    title: 'Orléans',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2215324.jpg&w=600&output=jpg',
+    description: 'Pionero del género bag-building (construcción de bolsas): extrae artesanos, caballeros, monjes y eruditos de tu bolsa para activar acciones estratégicas en la Francia medieval.'
+  },
+  {
+    names: ['food chain magnate'],
+    title: 'Food Chain Magnate',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 180,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2583929.jpg&w=600&output=jpg',
+    description: 'Juego económico brutal y despiadado de Splotter Spellen: dirige una cadena de comida rápida en los años 50 contratando empleados, haciendo campañas de marketing agresivas y fijando precios.'
+  },
+  {
+    names: ['power grid', 'alta tension', 'alta tensión', 'funkenschlag'],
+    title: 'Alta Tensión (Power Grid)',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1800109.jpg&w=600&output=jpg',
+    description: 'Clásico de estrategia matemática y subastas: adquiere centrales eléctricas de carbón, gas, petróleo o nucleares, compra combustible en un mercado dinámico y conecta ciudades a la red eléctrica.'
+  },
+  {
+    names: ['puerto rico'],
+    title: 'Puerto Rico',
+    minPlayers: 3,
+    maxPlayers: 5,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic15749.jpg&w=600&output=jpg',
+    description: 'Uno de los grandes hitos de la historia de los juegos de mesa modernos. Los jugadores asumen roles exclusivos (alcalde, capataz, comerciante, capitán) para cultivar plantaciones y enviar mercancías a Europa.'
+  },
+  {
+    names: ['anachrony'],
+    title: 'Anachrony',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3111270.jpg&w=600&output=jpg',
+    description: 'Distopía de ciencia ficción con viajes en el tiempo y exoesqueletos mecha: pide recursos prestados a tu yo del futuro y salva a la humanidad antes de que un cometa destruya la capital.'
+  },
+  {
+    names: ['barrage', 'proyecto barrage'],
+    title: 'Barrage',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4253392.jpg&w=600&output=jpg',
+    description: 'Dura competencia hidroeléctrica en los Alpes en una distopía industrial de los años 30: construye presas para retener el agua que fluye por los ríos y desvíala hacia tus centrales eléctricas.'
+  },
+  {
+    names: ['darwins journey', 'el viaje de darwin'],
+    title: 'Darwin\'s Journey (El Viaje de Darwin)',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5758253.jpg&w=600&output=jpg',
+    description: 'Sigue los pasos de Charles Darwin en las Islas Galápagos: navega con el HMS Beagle, colecciona especímenes de fósiles, escribe cartas científicas y desarrolla la teoría de la evolución.'
+  },
+  {
+    names: ['voidfall'],
+    title: 'Voidfall',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 180,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6145607.jpg&w=600&output=jpg',
+    description: 'Juego espacial 4X sin azar de dados con modos competitivo, cooperativo y solitario: purga la corrupción de los Nacidos del Vacío y expande tu imperio estelar con minuciosa planificación.'
+  },
+  {
+    names: ['revive'],
+    title: 'Revive',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 120,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6860057.jpg&w=600&output=jpg',
+    description: '5000 años después del colapso del mundo, lidera a tu tribu nómada para repoblar la Tierra congelada explorando territorios, desbloqueando artefactos y construyendo máquinas fabulosas.'
+  },
+  {
+    names: ['turing machine'],
+    title: 'Turing Machine',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6924879.jpg&w=600&output=jpg',
+    description: 'Fascinante juego de deducción matemática y lógica computacional analógica: interroga a un proto-ordenador de tarjetas perforadas para adivinar el código secreto antes que tus rivales.'
+  },
+  {
+    names: ['res arcana'],
+    title: 'Res Arcana',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4433604.jpg&w=600&output=jpg',
+    description: 'Diseño magistral de Tom Lehmann: compite como un mago alquimista con solo 8 cartas en tu mazo transformando esencias elementales, dragones y artefactos para reclamar Lugares de Poder.'
+  },
+  {
+    names: ['grand austria hotel'],
+    title: 'Grand Austria Hotel',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2728442.jpg&w=600&output=jpg',
+    description: 'Gestiona un lujoso hotel en la Viena de principios del siglo XX: sirve café vienés, tarta Strudel y vino a ilustres clientes para alojarlos en las habitaciones de tu prestigioso establecimiento.'
+  },
+  {
+    names: ['twilight struggle'],
+    title: 'Twilight Struggle',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 180,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic163820.jpg&w=600&output=jpg',
+    description: '#1 Legendario de BGG para 2 jugadores: simula la Guerra Fría entre Estados Unidos y la Unión Soviética mediante tensión geopolítica, crisis de los misiles, espionaje y la carrera espacial.'
+  },
+  {
+    names: ['watergate'],
+    title: 'Watergate',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4671409.jpg&w=600&output=jpg',
+    description: 'Duelo político tenso y asimétrico: el periódico Washington Post intenta conectar evidencias con la Casa Blanca mientras la administración de Nixon intenta resistir hasta el final del mandato.'
+  },
+  {
+    names: ['unmatched'],
+    title: 'Unmatched: Battle of Legends',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4747209.jpg&w=600&output=jpg',
+    description: 'Duelos tácticos de miniaturas y cartas donde personajes legendarios y de la cultura popular (Sherlock Holmes, Drácula, Alicia, Medusa, Bigfoot) combaten en arenas asimétricas.'
+  },
+
+  // --- CLÁSICOS MUNDIALES, GATEWAY Y ESTRATEGIA FAMILIAR ---
+  {
+    names: ['catan', 'los colonos de catan', 'colonos de catan', 'settlers of catan'],
     title: 'Catan',
     minPlayers: 3,
     maxPlayers: 4,
     durationMin: 75,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a3/Catan-2015-boxart.jpg&w=500&output=jpg',
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a3/Catan-2015-boxart.jpg&w=600&output=jpg',
     description: 'Comercia, construye y coloniza la isla de Catán en este clásico mundial. Los jugadores compiten por obtener recursos (madera, trigo, ladrillo, lana y mineral) para erigir poblados, ciudades y caminos.'
   },
   {
@@ -334,53 +760,8 @@ const POPULAR_GAMES_CATALOG = [
     minPlayers: 2,
     maxPlayers: 5,
     durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/76/Carcassonne-game.jpg&w=500&output=jpg',
-    description: 'Un juego imprescindible de colocación de losetas donde creas ciudades medievales amuralladas, monasterios, caminos y campos puntuando inteligentemente con tus seguidores (meeples).'
-  },
-  {
-    names: ['wingspan'],
-    title: 'Wingspan',
-    minPlayers: 1,
-    maxPlayers: 5,
-    durationMin: 70,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/1/13/Wingspan_board_game_box_cover.jpg&w=500&output=jpg',
-    description: 'Aclamado juego de construcción de motores y gestión de recursos donde asumes el rol de entusiasta de las aves para descubrir y atraer a las mejores especies a tu red de hábitats naturales.'
-  },
-  {
-    names: ['azul'],
-    title: 'Azul',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 40,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/1/1a/Azul_board_game_box.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Los jugadores compiten como artesanos embelleciendo las paredes del Palacio Real de Évora colocando losetas de azulejos con alta dosis de táctica y elegancia visual.'
-  },
-  {
-    names: ['dixit'],
-    title: 'Dixit',
-    minPlayers: 3,
-    maxPlayers: 8,
-    durationMin: 35,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/1/1b/Dixit_board_game_box_cover.jpg&w=500&output=jpg',
-    description: 'Juego poético de creatividad y deducción donde el narrador da una pista enigmática sobre una carta ilustrada y los demás eligen cartas que coincidan para engañar y puntuar.'
-  },
-  {
-    names: ['codenames', 'codigo secreto', 'código secreto'],
-    title: 'Código Secreto (Codenames)',
-    minPlayers: 4,
-    maxPlayers: 8,
-    durationMin: 20,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/96/Codenames_Board_Game_Box_Cover.jpg&w=500&output=jpg',
-    description: 'Dos jefes de espías conocen la identidad secreta de 25 agentes en clave y deben dar pistas de una sola palabra para que sus compañeros contacten a todos sus espías antes de toparse con el asesino.'
-  },
-  {
-    names: ['pandemic', 'pandemia'],
-    title: 'Pandemic',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/ad/Pandemic_game.jpg&w=500&output=jpg',
-    description: 'Emocionante juego 100% cooperativo donde ustedes son miembros de un equipo de élite para la contención de enfermedades que viajan por el mundo erradicando cuatro plagas mortales.'
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/76/Carcassonne-game.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Juego imprescindible de colocación de losetas donde creas ciudades medievales amuralladas, monasterios, caminos y campos puntuando inteligentemente con tus seguidores (meeples).'
   },
   {
     names: ['ticket to ride', 'aventureros al tren'],
@@ -388,53 +769,172 @@ const POPULAR_GAMES_CATALOG = [
     minPlayers: 2,
     maxPlayers: 5,
     durationMin: 60,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/92/Ticket_to_Ride_Board_Game_Box_Cover.jpg&w=500&output=jpg',
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/92/Ticket_to_Ride_Board_Game_Box_Cover.jpg&w=600&output=jpg',
     description: 'Aventura ferroviaria en la que recolectas cartas de vagones de tren para reclamar rutas férreas conectando ciudades clave a lo largo del mapa y cumpliendo tus billetes de destino.'
   },
   {
-    names: ['splendor'],
+    names: ['ticket to ride europe', 'aventureros al tren europa'],
+    title: 'Aventureros al Tren: Europa',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic255152.jpg&w=600&output=jpg',
+    description: 'La entrega favorita de Aventureros al Tren: recorre Europa desde Edimburgo hasta Constantinopla con túneles de montaña, ferris marítimos y estaciones ferroviarias.'
+  },
+  {
+    names: ['azul'],
+    title: 'Azul',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 40,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/aPSHOC0Bi3ki2Av-RysaCQ__itemrep/img/pic3718275.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Diseña los hermosos azulejos del Palacio Real de Évora en Portugal seleccionando piezas de las fábricas sin desperdiciar material en un juego táctico brillante.'
+  },
+  {
+    names: ['azul pabellon de verano', 'azul summer pavilion'],
+    title: 'Azul: Pabellón de Verano',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4892461.jpg&w=600&output=jpg',
+    description: 'La tercera entrega de la saga Azul: coloca losetas en forma de rombo en patrones de estrellas de colores reservando piezas estratégicas para rondas posteriores.'
+  },
+  {
+    names: ['splendor', 'esplendor'],
     title: 'Splendor',
     minPlayers: 2,
     maxPlayers: 4,
     durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/2/29/Splendor_board_game_box_art.jpg&w=500&output=jpg',
-    description: 'Conviértete en un influyente mercader del Renacimiento adquiriendo minas de gemas, barcos de transporte y artesanos para acumular puntos de prestigio y atraer a la nobleza.'
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/rwOMxx4qaoKSCmpkiZaPOg__itemrep/img/pic1904079.jpg&w=600&output=jpg',
+    description: 'Rápido y adictivo juego de recolección de fichas pesadas de gemas y compra de cartas de desarrollo para atraer a nobles patrocinadores del Renacimiento.'
   },
   {
-    names: ['exploding kittens'],
-    title: 'Exploding Kittens',
+    names: ['splendor duel'],
+    title: 'Splendor Duel',
     minPlayers: 2,
-    maxPlayers: 5,
-    durationMin: 15,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Exploding_Kittens_box.jpg&w=500&output=jpg',
-    description: 'Divertida versión gatuna y caótica de la ruleta rusa. Los jugadores roban cartas hasta que alguien saca un Exploding Kitten y explota, a menos que tenga un puntero láser o sándwich de menta.'
+    maxPlayers: 2,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6924878.jpg&w=600&output=jpg',
+    description: 'Magistral adaptación exclusiva para 2 jugadores de Bruno Cathala: un tablero de gemas compartido, poderes especiales de cartas, perlas y 3 condiciones distintas de victoria.'
   },
   {
-    names: ['7 wonders', 'seven wonders'],
+    names: ['7 wonders', 'seven wonders', '7 maravillas'],
     title: '7 Wonders',
     minPlayers: 2,
     maxPlayers: 7,
-    durationMin: 35,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/1/11/7_Wonders_board_game_box.jpg&w=500&output=jpg',
-    description: 'Lidera una de las 7 grandes ciudades de la Antigüedad. Desarrolla tu poder militar, científico, comercial y civil a través de un inteligente sistema de draft de cartas en 3 eras.'
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/35h9Za_VaJx6gBzA0PvP_g__itemrep/img/pic5545427.jpg&w=600&output=jpg',
+    description: 'Dirige una de las 7 grandes ciudades del mundo antiguo mediante draft simultáneo de cartas: desarrolla tu ejército, ciencia, comercio y construye tu maravilla arquitectónica en 3 eras.'
   },
   {
-    names: ['terraforming mars'],
-    title: 'Terraforming Mars',
-    minPlayers: 1,
-    maxPlayers: 5,
-    durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/91/Terraforming_Mars_board_game_box.jpg&w=500&output=jpg',
-    description: 'Estrategia pesada donde grandes corporaciones invierten colosales recursos para subir el oxígeno, elevar la temperatura y formar océanos, transformando Marte en un planeta habitable.'
+    names: ['7 wonders duel'],
+    title: '7 Wonders Duel',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2576399.jpg&w=600&output=jpg',
+    description: 'Uno de los mejores juegos para 2 jugadores de todos los tiempos: selecciona cartas de una estructura piramidal para lograr supremacía militar, científica o civil.'
   },
   {
-    names: ['secret hitler'],
-    title: 'Secret Hitler',
-    minPlayers: 5,
-    maxPlayers: 10,
+    names: ['dominion'],
+    title: 'Dominion',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/91/Dominion_game.jpg&w=600&output=jpg',
+    description: 'El creador pionero del género de construcción de mazos (deck-building). Compra tesoros, aldeas y fortalezas en un mercado dinámico para forjar el reino más próspero.'
+  },
+  {
+    names: ['kingdomino'],
+    title: 'Kingdomino',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/07/Kingdomino_game_box.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Construye un reino feudal conectando fichas tipo dominó de bosques, campos de trigo, minas y lagos puntuando con castillos y coronas en una cuadrícula de 5x5.'
+  },
+  {
+    names: ['patchwork'],
+    title: 'Patchwork',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Patchwork_board_game_box.jpg&w=600&output=jpg',
+    description: 'Obra maestra de Uwe Rosenberg para 2 jugadores: compra retales de tela con forma de Tetris usando botones y tiempo para tejer la mejor colcha en tu tablero personal.'
+  },
+  {
+    names: ['jaipur'],
+    title: 'Jaipur',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/6/69/Jaipur_board_game_box.jpg&w=600&output=jpg',
+    description: 'El mejor duelo comercial para 2 jugadores: sé el comerciante personal del Marajá comprando e intercambiando telas, especias, oro, joyas y camellos en el mercado indio.'
+  },
+  {
+    names: ['pandemic', 'pandemia'],
+    title: 'Pandemic',
+    minPlayers: 2,
+    maxPlayers: 4,
     durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/rAQZwX4zff_ZkXyR1xV54A__itemrep/img/P1H__j8rNvx3gEw89s24N8cWbK0=/fit-in/500x500/filters:strip_icc()/pic3408544.jpg&output=jpg',
-    description: 'Juego de deducción social, identidades ocultas y traición política ambientado en los años 30. Los liberales deben promulgar leyes democráticas o desenmascarar a los fascistas.'
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/ad/Pandemic_game.jpg&w=600&output=jpg',
+    description: 'El clásico cooperativo de contención de plagas donde ustedes son miembros de un equipo de élite que viajan por el mundo erradicando cuatro enfermedades mortales.'
+  },
+  {
+    names: ['sagrada'],
+    title: 'Sagrada',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 40,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/7b/Sagrada_board_game_box.jpg&w=600&output=jpg',
+    description: 'Construye una hermosa vidriera en la Sagrada Familia de Barcelona eligiendo dados translúcidos de colores respetando restricciones de color y brillo en tu ventana.'
+  },
+  {
+    names: ['small world'],
+    title: 'Small World',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic417405.jpg&w=600&output=jpg',
+    description: 'Un mundo fantástico demasiado pequeño para todos: combina razas (enanos, zombis, esqueletos) con poderes mágicos especiales y pon tus pueblos en declive para conquistar territorios.'
+  },
+
+  // --- PARTY GAMES, SOCIAL DEDUCTION Y JUEGOS DE CARTAS RÁPIDOS ---
+  {
+    names: ['codenames', 'codigo secreto', 'código secreto'],
+    title: 'Código Secreto (Codenames)',
+    minPlayers: 4,
+    maxPlayers: 8,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/96/Codenames_Board_Game_Box_Cover.jpg&w=600&output=jpg',
+    description: 'Dos jefes de espías conocen la identidad secreta de 25 agentes en clave y deben dar pistas de una sola palabra para que sus compañeros contacten a todos sus espías antes del asesino.'
+  },
+  {
+    names: ['dixit'],
+    title: 'Dixit',
+    minPlayers: 3,
+    maxPlayers: 8,
+    durationMin: 35,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/1/1b/Dixit_board_game_box_cover.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Juego poético de creatividad y deducción donde el narrador da una pista enigmática sobre una carta ilustrada y los demás eligen cartas que coincidan para engañar y puntuar.'
+  },
+  {
+    names: ['just one'],
+    title: 'Just One',
+    minPlayers: 3,
+    maxPlayers: 7,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/e/e4/Just_One_game_box.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Cooperativo de palabras donde todos escriben en secreto una pista para ayudar al jugador activo, pero si dos pistas se repiten quedan anuladas.'
+  },
+  {
+    names: ['decrypto'],
+    title: 'Decrypto',
+    minPlayers: 3,
+    maxPlayers: 8,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Decrypto_board_game_box.jpg&w=600&output=jpg',
+    description: 'Genial juego de espionaje y códigos secretos por equipos: transmite códigos numéricos a tus compañeros con pistas ingeniosas sin que el equipo rival intercepte el mensaje.'
   },
   {
     names: ['the mind'],
@@ -442,26 +942,377 @@ const POPULAR_GAMES_CATALOG = [
     minPlayers: 2,
     maxPlayers: 4,
     durationMin: 20,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/q3Z8QZg93l9s0__itemrep/img/3j4_qH73w=/fit-in/500x500/filters:strip_icc()/pic4118290.png&output=jpg',
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4118290.png&w=600&output=jpg',
     description: 'Experimento telepático en forma de juego cooperativo. Los jugadores deben colocar sus cartas numeradas en orden ascendente sin decir una sola palabra ni comunicarse por señas.'
   },
   {
-    names: ['root'],
-    title: 'Root',
+    names: ['the crew', 'the crew quest for planet nine', 'la tripulacion'],
+    title: 'La Tripulación: En Busca del Noveno Planeta',
     minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/JUAUWaVUrmOB2uAeHgTcQN__itemrep/img/1awO4A2J734x9zQ4Qn62z_sA7gY=/fit-in/500x500/filters:strip_icc()/pic4254509.jpg&output=jpg',
-    description: 'Guerra y aventuras asimétricas en el bosque. Cada facción (marquesado de gatos, dinastía de las aves, alianza clandestina y el vagabundo) juega con sus propias reglas y condiciones de victoria.'
+    maxPlayers: 5,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4815491.jpg&w=600&output=jpg',
+    description: 'Premio Kennerspiel des Jahres. Revolucionario juego de bazas cooperativo con 50 misiones espaciales donde la comunicación está fuertemente restringida.'
   },
   {
-    names: ['scythe'],
-    title: 'Scythe',
+    names: ['the crew mission deep sea', 'la tripulacion mision submarina'],
+    title: 'La Tripulación: Misión Submarina',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5758252.jpg&w=600&output=jpg',
+    description: 'La secuela de La Tripulación en las profundidades del océano con cartas de tareas de dificultad variable para una rejugabilidad infinita.'
+  },
+  {
+    names: ['skull'],
+    title: 'Skull',
+    minPlayers: 3,
+    maxPlayers: 6,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/c/cb/Skull_game_box.jpg&w=600&output=jpg',
+    description: 'El juego supremo de faroleo y psicología: coloca rosas o calaveras boca abajo y reta a los demás a revelar cartas sin toparse con una calavera.'
+  },
+  {
+    names: ['secret hitler'],
+    title: 'Secret Hitler',
+    minPlayers: 5,
+    maxPlayers: 10,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3408544.jpg&w=600&output=jpg',
+    description: 'Juego de deducción social, identidades ocultas y traición política ambientado en los años 30. Los liberales deben promulgar leyes democráticas o desenmascarar a los fascistas.'
+  },
+  {
+    names: ['the resistance avalon', 'avalon'],
+    title: 'La Resistencia: Ávalon',
+    minPlayers: 5,
+    maxPlayers: 10,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1398895.jpg&w=600&output=jpg',
+    description: 'Batalla entre el bien y el mal en la corte del Rey Arturo: los leales sirvientes deben completar misiones santas mientras los esbirros de Mordred sabotean en secreto.'
+  },
+  {
+    names: ['coup'],
+    title: 'Coup',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/e/e9/Coup_card_game_box.jpg&w=600&output=jpg',
+    description: 'Juego rápido de identidades ocultas, faroleo y engaño. Manipula la influencia del Duque, Asesino, Capitán, Condesa y Embajador para ser el último superviviente.'
+  },
+  {
+    names: ['love letter'],
+    title: 'Love Letter',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/91/Love_Letter_card_game_box.jpg&w=600&output=jpg',
+    description: 'Juego maestro de deducción con solo 16 cartas donde usas los sirvientes, caballeros y la guardia del palacio para entregar tu carta de amor a la Princesa.'
+  },
+  {
+    names: ['bang', 'bang!'],
+    title: 'Bang!',
+    minPlayers: 4,
+    maxPlayers: 7,
+    durationMin: 40,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/e/e8/Bang_card_game.jpg&w=600&output=jpg',
+    description: 'Duelo en el Salvaje Oeste con roles secretos: el Sheriff y sus Alguaciles contra los Forajidos y el traicionero Renegado en un tiroteo con cartas.'
+  },
+  {
+    names: ['sushi go', 'sushi go!'],
+    title: 'Sushi Go!',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/0e/Sushi_Go_box.jpg&w=600&output=jpg',
+    description: 'Rápido juego de draft de cartas donde seleccionas las mejores combinaciones de sushi, sashimi, nigiri y wasabi mientras el menú circula por la mesa.'
+  },
+  {
+    names: ['sushi go party', 'sushi go party!'],
+    title: 'Sushi Go Party!',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3026362.jpg&w=600&output=jpg',
+    description: 'Edición ampliada en caja metálica para hasta 8 jugadores con menús personalizables con edamame, anguila, sake y postres especiales.'
+  },
+  {
+    names: ['exploding kittens'],
+    title: 'Exploding Kittens',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Exploding_Kittens_box.jpg&w=600&output=jpg',
+    description: 'Divertida versión gatuna y caótica de la ruleta rusa. Los jugadores roban cartas hasta que alguien saca un Exploding Kitten y explota, a menos que tenga un puntero láser o sándwich de menta.'
+  },
+  {
+    names: ['unstable unicorns'],
+    title: 'Unstable Unicorns',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic3715694.jpg&w=600&output=jpg',
+    description: 'Construye un ejército de 7 unicornios mágicos en tu establo mientras traicionas y destruyes los unicornios de tus amigos con cartas relámpago.'
+  },
+  {
+    names: ['taco gato cabra queso pizza', 'taco gato', 'taco cat goat cheese pizza'],
+    title: 'Taco Gato Cabra Queso Pizza',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 10,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4738539.jpg&w=600&output=jpg',
+    description: 'Adrenalina pura y reflejos fulgurantes: di la palabra en orden mientras bajas cartas. ¡Si coincide con la carta en la mesa, sé el primero en palmotear el mazo central!'
+  },
+  {
+    names: ['virus', 'virus!'],
+    title: 'Virus!',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/8/89/Virus_card_game_box.jpg&w=600&output=jpg',
+    description: 'Fenómeno de cartas en español: sé el primero en aislar un cuerpo con 4 órganos sanos mientras infectas y extirpas los órganos de tus rivales con virus.'
+  },
+  {
+    names: ['virus 2', 'virus! 2 evolution'],
+    title: 'Virus! 2 Evolution',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4253393.jpg&w=600&output=jpg',
+    description: 'La expansión del aclamado Virus!: virus mutados más resistentes, órganos de prueba y vacunas experimentales para llevar el sabotaje al siguiente nivel.'
+  },
+  {
+    names: ['dobble', 'spot it', 'spot it!'],
+    title: 'Dobble (Spot It!)',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic1049293.jpg&w=600&output=jpg',
+    description: '55 cartas con 8 símbolos cada una. Entre dos cartas cualesquiera siempre hay exactamente un símbolo idéntico: sé el más veloz en identificarlo y nombrarlo.'
+  },
+  {
+    names: ['fantasma blitz', 'ghost blitz'],
+    title: 'Fantasma Blitz',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic941865.jpg&w=600&output=jpg',
+    description: 'Juego de reflejos y agilidad mental: atrapa el objeto de madera que coincida en forma y color, o aquel que no tenga ni su color ni su forma en la carta revelada.'
+  },
+  {
+    names: ['jungle speed'],
+    title: 'Jungle Speed',
+    minPlayers: 2,
+    maxPlayers: 10,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic12345.jpg&w=600&output=jpg',
+    description: 'Observa las formas geométricas idénticas y sé el primero en abalanzarte para agarrar el tótem de madera del centro de la mesa.'
+  },
+  {
+    names: ['cortex', 'cortex challenge'],
+    title: 'Cortex Challenge',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/b/b2/Cortex_Challenge_box.jpg&w=600&output=jpg',
+    description: 'Juego rápido de agilidad mental que pone a prueba memoria, coordinación, laberintos, razonamiento y percepción táctil con cartas texturadas.'
+  },
+  {
+    names: ['camel up'],
+    title: 'Camel Up',
+    minPlayers: 3,
+    maxPlayers: 8,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/2/23/Camel_Up_box.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Disparatada y caótica carrera de camellos alrededor de una pirámide donde los camellos se apilan unos encima de otros mientras tú apuestas.'
+  },
+  {
+    names: ['colt express'],
+    title: 'Colt Express',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 40,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/07/Colt_Express_box.jpg&w=600&output=jpg',
+    description: 'Premio Spiel des Jahres. Juego de programación en un tren 3D del Lejano Oeste donde bandidos roban maletines, disparan y esquivan al sheriff.'
+  },
+  {
+    names: ['radlands'],
+    title: 'Radlands',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5896324.jpg&w=600&output=jpg',
+    description: 'Duelo postapocalíptico de cartas ultra-competitivo: gestiona tus recursos de agua para desplegar punks, mutantes y proteger tus tres campamentos de la destrucción.'
+  },
+  {
+    names: ['mindbug'],
+    title: 'Mindbug: First Contact',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6510349.jpg&w=600&output=jpg',
+    description: 'Diseñado por Richard Garfield: invoca criaturas híbridas colosales, pero ten cuidado, tu oponente tiene 2 Mindbugs para robarte tus mejores monstruos.'
+  },
+  {
+    names: ['sea salt and paper', 'sea salt & paper'],
+    title: 'Sea Salt & Paper',
+    minPlayers: 2,
+    maxPlayers: 4,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7053324.jpg&w=600&output=jpg',
+    description: 'Poético juego de cartas con ilustraciones de figuras reales de origami: crea combos de sirenas, pingüinos y barcos y arriésgate con la última oportunidad para puntuar.'
+  },
+  {
+    names: ['faraway'],
+    title: 'Faraway',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 25,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7708580.png&w=600&output=jpg',
+    description: 'Sensación mundial del 2024: juega 8 cartas en tu viaje de ida a través de un continente misterioso y puntúalas en orden inverso durante el viaje de vuelta.'
+  },
+  {
+    names: ['trio'],
+    title: 'Trio',
+    minPlayers: 3,
+    maxPlayers: 6,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6924880.jpg&w=600&output=jpg',
+    description: 'Juego de deducción y memoria de cartas: descubre las cartas más altas o más bajas de las manos de tus rivales para encontrar tríos idénticos.'
+  },
+  {
+    names: ['scout'],
+    title: 'Scout',
+    minPlayers: 3,
+    maxPlayers: 5,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5545428.jpg&w=600&output=jpg',
+    description: 'Premio nominado al Spiel des Jahres: no puedes reordenar las cartas de tu mano. Ficha artistas de circo para crear escaleras y combinaciones imbatibles.'
+  },
+  {
+    names: ['skull king'],
+    title: 'Skull King',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic255153.jpg&w=600&output=jpg',
+    description: 'El juego de bazas pirata más emocionante: apuesta cuántas bazas vas a ganar exactamente en cada ronda y usa sirenas, piratas y al temible Skull King.'
+  },
+  {
+    names: ['harmonies'],
+    title: 'Harmonies',
+    minPlayers: 1,
+    maxPlayers: 4,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7986066.jpg&w=600&output=jpg',
+    description: 'Construye paisajes 3D colocando fichas de ríos, montañas, árboles y edificios para crear los hábitats perfectos donde atraer a los animales salvajes.'
+  },
+  {
+    names: ['sky team'],
+    title: 'Sky Team',
+    minPlayers: 2,
+    maxPlayers: 2,
+    durationMin: 20,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7574769.jpg&w=600&output=jpg',
+    description: 'Ganador del Spiel des Jahres 2024. Cooperativo exclusivo para 2 jugadores: asuman el rol de Piloto y Copiloto asignando dados en silencio para aterrizar un avión de pasajeros.'
+  },
+  {
+    names: ['dorfromantik', 'dorfromantik the board game'],
+    title: 'Dorfromantik: El Juego de Mesa',
+    minPlayers: 1,
+    maxPlayers: 6,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6924881.jpg&w=600&output=jpg',
+    description: 'Ganador del Spiel des Jahres 2023. Relajante juego cooperativo de colocación de losetas hexagonales de bosques, aldeas, ríos y vías de tren desbloqueando contenido de cajas secretas.'
+  },
+  {
+    names: ['challengers', 'challengers!'],
+    title: 'Challengers!',
+    minPlayers: 1,
+    maxPlayers: 8,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic6860058.jpg&w=600&output=jpg',
+    description: 'Ganador del Kennerspiel des Jahres 2023. Torneo de capturar la bandera tipo auto-battler por rondas simultáneas donde mejoras tu mazo de personajes extravagantes.'
+  },
+  {
+    names: ['forest shuffle', 'bosque mixto'],
+    title: 'Bosque Mixto (Forest Shuffle)',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic7574770.jpg&w=600&output=jpg',
+    description: 'Planta árboles en tu bosque y alójales fauna y flora compartida (mariposas, ciervos, hongos y murciélagos) activando sinergias ecológicas para crear el bioma más armónico.'
+  },
+  {
+    names: ['mysterium'],
+    title: 'Mysterium',
+    minPlayers: 2,
+    maxPlayers: 7,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a1/Mysterium_game_box.jpg&w=600&output=jpg',
+    description: 'Cooperativo de misterio donde un jugador hace de fantasma amnésico enviando visiones ilustradas a los médiums para resolver su asesinato antes del amanecer.'
+  },
+  {
+    names: ['dead of winter'],
+    title: 'Dead of Winter: A Crossroads Game',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 100,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic2107481.jpg&w=600&output=jpg',
+    description: 'Apocalipsis zombi y supervivencia psicológica: los supervivientes deben superar un duro invierno en la colonia mientras enfrentan cartas de encrucijada y un posible traidor.'
+  },
+  {
+    names: ['zombicide'],
+    title: 'Zombicide (Segunda Edición)',
+    minPlayers: 1,
+    maxPlayers: 6,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic5100692.jpg&w=600&output=jpg',
+    description: 'Juego cooperativo frenético con miniaturas donde un grupo de supervivientes busca armas, sube de nivel matando hordas de zombis y completa misiones en la ciudad.'
+  },
+  {
+    names: ['cthulhu death may die', 'death may die'],
+    title: 'Cthulhu: Death May Die',
     minPlayers: 1,
     maxPlayers: 5,
-    durationMin: 115,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/7k_nOxEstablish__itemrep/img/2j7y4N0_qH73w=/fit-in/500x500/filters:strip_icc()/pic3163924.jpg&output=jpg',
-    description: 'Ambientado en una Europa de los años 20 alternativa tras la gran guerra. Cada jugador lidera un personaje caído en desgracia buscando que su facción conquiste la Fábrica y reclame territorios con mechas.'
+    durationMin: 90,
+    image: 'https://wsrv.nl/?url=https://cf.geekdo-images.com/pic4343169.jpg&w=600&output=jpg',
+    description: 'Diseñado por Rob Daviau y Eric Lang: no intentas evitar que el Primigenio despierte, ¡lo invocas a propósito para destruirlo en un combate cinematográfico desquiciado!'
+  },
+  {
+    names: ['king of tokyo'],
+    title: 'King of Tokyo',
+    minPlayers: 2,
+    maxPlayers: 6,
+    durationMin: 30,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a2/King_of_Tokyo_box.jpg&w=600&output=jpg',
+    description: 'Monstruos gigantes, robots alienígenas y mechas destruyendo la ciudad de Tokio tirando dados para atacar, curarse y comprar cartas de superpoderes.'
+  },
+  {
+    names: ['munchkin'],
+    title: 'Munchkin',
+    minPlayers: 3,
+    maxPlayers: 6,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/d/da/Munchkin_box_cover.jpg&w=600&output=jpg',
+    description: 'Divertida parodia de mazmorras y rol. Mata monstruos, roba tesoros ridículos, apuñala a tus amigos por la espalda y sé el primero en alcanzar el nivel 10.'
+  },
+  {
+    names: ['ciudadelas', 'citadels'],
+    title: 'Ciudadelas (Citadels)',
+    minPlayers: 2,
+    maxPlayers: 8,
+    durationMin: 60,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/8/87/Citadels_box.jpg&w=600&output=jpg',
+    description: 'Clásico de roles secretos y selección de personajes medievales (asesino, ladrón, rey, mago, mercader) donde compites construyendo los distritos más prestigiosos.'
+  },
+  {
+    names: ['century spice road', 'la ruta de las especias'],
+    title: 'Century: La Ruta de las Especias',
+    minPlayers: 2,
+    maxPlayers: 5,
+    durationMin: 45,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/4/4b/Century_Spice_Road_box.jpg&w=600&output=jpg',
+    description: 'Juego de construcción de rutas mercantiles donde recolectas, mejoras e intercambias cúrcuma, azafrán, cardamomo y canela para cumplir lucrativas órdenes.'
   },
   {
     names: ['clue', 'cluedo'],
@@ -469,7 +1320,7 @@ const POPULAR_GAMES_CATALOG = [
     minPlayers: 2,
     maxPlayers: 6,
     durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a4/Cluedo_box_art.jpg&w=500&output=jpg',
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a4/Cluedo_box_art.jpg&w=600&output=jpg',
     description: 'El legendario juego de misterio: deduce quién asesinó al anfitrión en la mansión, en qué habitación ocurrió y cuál fue el arma homicida descartando pistas metódicamente.'
   },
   {
@@ -478,377 +1329,53 @@ const POPULAR_GAMES_CATALOG = [
     minPlayers: 2,
     maxPlayers: 6,
     durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/d/dc/Monopoly_board_game_box_cover.jpg&w=500&output=jpg',
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/d/dc/Monopoly_board_game_box_cover.jpg&w=600&output=jpg',
     description: 'El clásico juego de bienes raíces. Compra calles, edifica casas y hoteles y cobra alquiler a tus rivales hasta llevarlos a la quiebra total.'
   },
   {
-    names: ['clank', 'clank!'],
-    title: 'Clank!',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 60,
-    image: 'https://images.weserv.nl/?url=https://cf.geekdo-images.com/DPjq5mww7txqjE79U0_jXg__itemrep/img/o2iW-QxV95wI7U_kO555355=/fit-in/500x500/filters:strip_icc()/pic3111059.jpg&output=jpg',
-    description: 'Aventura de construcción de mazos donde te adentras en la guarida de un dragón para robar artefactos valiosos evitando hacer ruido ("clank") para no ser devorado.'
-  },
-  {
-    names: ['castles of burgundy', 'los castillos de borgona', 'castillos de borgona', 'borgona'],
-    title: 'Los Castillos de Borgoña',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/8/86/The_Castles_of_Burgundy_box_cover.jpg&w=500&output=jpg',
-    description: 'Aclamada obra de Stefan Feld ambientada en el siglo XV donde los jugadores desarrollan sus principados construyendo castillos, granjas y redes comerciales mediante tiradas de dados tácticas.'
-  },
-  {
-    names: ['concordia'],
-    title: 'Concordia',
-    minPlayers: 2,
-    maxPlayers: 5,
-    durationMin: 100,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/3/36/Concordia_board_game_box.jpg&w=500&output=jpg',
-    description: 'Elegante juego pacífico de estrategia económica en el Mediterráneo durante el Imperio Romano, basado en gestión de cartas de acción y comercio sin dados.'
-  },
-  {
-    names: ['coup'],
-    title: 'Coup',
+    names: ['risk'],
+    title: 'Risk',
     minPlayers: 2,
     maxPlayers: 6,
-    durationMin: 15,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/e/e9/Coup_card_game_box.jpg&w=500&output=jpg',
-    description: 'Juego rápido de identidades ocultas, faroleo y engaño. Manipula la influencia del Duque, Asesino, Capitán, Condesa y Embajador para ser el último superviviente.'
-  },
-  {
-    names: ['camel up'],
-    title: 'Camel Up',
-    minPlayers: 3,
-    maxPlayers: 8,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/2/23/Camel_Up_box.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Disparatada y caótica carrera de camellos alrededor de una pirámide donde los camellos se apilan unos encima de otros mientras tú apuestas.'
-  },
-  {
-    names: ['century', 'century spice road', 'la ruta de las especias'],
-    title: 'Century: La Ruta de las Especias',
-    minPlayers: 2,
-    maxPlayers: 5,
-    durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/4/4b/Century_Spice_Road_box.jpg&w=500&output=jpg',
-    description: 'Juego de construcción de rutas mercantiles donde recolectas, mejoras e intercambias cúrcuma, azafrán, cardamomo y canela para cumplir lucrativas órdenes.'
-  },
-  {
-    names: ['ciudadelas', 'citadels'],
-    title: 'Ciudadelas (Citadels)',
-    minPlayers: 2,
-    maxPlayers: 8,
-    durationMin: 60,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/8/87/Citadels_box.jpg&w=500&output=jpg',
-    description: 'Clásico de roles secretos y selección de personajes medievales (asesino, ladrón, rey, mago, mercader) donde compites construyendo los distritos más prestigiosos.'
-  },
-  {
-    names: ['colt express'],
-    title: 'Colt Express',
-    minPlayers: 2,
-    maxPlayers: 6,
-    durationMin: 40,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/07/Colt_Express_box.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Juego de programación en un tren 3D del Lejano Oeste donde bandidos roban maletines, disparan y esquivan al sheriff.'
-  },
-  {
-    names: ['caverna'],
-    title: 'Caverna: The Cave Farmers',
-    minPlayers: 1,
-    maxPlayers: 7,
     durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a2/Caverna_The_Cave_Farmers_box.jpg&w=500&output=jpg',
-    description: 'Gran juego de colocación de trabajadores donde diriges a una familia de enanos cavando túneles, decorando cavernas, cultivando campos y criando ganado.'
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/3/36/Risk_board_game_cover.jpg&w=600&output=jpg',
+    description: 'El clásico de conquista militar mundial: despliega tus ejércitos, planea invasiones entre continentes y tira dados para dominar el planeta.'
   },
   {
-    names: ['cryptid'],
-    title: 'Cryptid',
-    minPlayers: 3,
-    maxPlayers: 5,
-    durationMin: 40,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/3/30/Cryptid_board_game_box.jpg&w=500&output=jpg',
-    description: 'Deducción pura y mapa modular. Cada jugador tiene una única pista sobre el hábitat de una criatura elusiva y deben triangular su posición exacta.'
-  },
-  {
-    names: ['cronicas del crimen', 'chronicles of crime'],
-    title: 'Crónicas del Crimen',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 75,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/d/da/Chronicles_of_Crime_box.jpg&w=500&output=jpg',
-    description: 'Innovador juego cooperativo de investigación policiaca que combina cartas físicas con una aplicación para interrogar sospechosos y analizar escenas del crimen en 360°.'
-  },
-  {
-    names: ['concept'],
-    title: 'Concept',
-    minPlayers: 4,
-    maxPlayers: 12,
-    durationMin: 40,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/ab/Concept_board_game_box.jpg&w=500&output=jpg',
-    description: 'Divertido party game donde haces adivinar películas, objetos o frases combinando iconos universales en un tablero sin hablar ni gesticular.'
-  },
-  {
-    names: ['cat lady'],
-    title: 'Cat Lady',
+    names: ['scrabble'],
+    title: 'Scrabble',
     minPlayers: 2,
     maxPlayers: 4,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/7b/Cat_Lady_card_game_box.jpg&w=500&output=jpg',
-    description: 'Adorable juego de cartas donde eres una amante de los gatos seleccionando felinos, comida, disfraces y hierba gatera para tener a tus mascotas felices.'
-  },
-  {
-    names: ['cosmic encounter'],
-    title: 'Cosmic Encounter',
-    minPlayers: 3,
-    maxPlayers: 5,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/d/dc/Cosmic_Encounter_box.jpg&w=500&output=jpg',
-    description: 'Guerra galáctica y diplomacia feroz donde decenas de especies extraterrestres poseen poderes únicos que rompen las reglas para colonizar la galaxia.'
-  },
-  {
-    names: ['captain sonar'],
-    title: 'Captain Sonar',
-    minPlayers: 2,
-    maxPlayers: 8,
-    durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/3/30/Captain_Sonar_box.jpg&w=500&output=jpg',
-    description: 'Intenso combate de submarinos en tiempo real por equipos de 4 contra 4: Capitán, Primer Oficial, Ingeniero y Operador de Radio cazándose en las profundidades.'
-  },
-  {
-    names: ['cortex', 'cortex challenge'],
-    title: 'Cortex Challenge',
-    minPlayers: 2,
-    maxPlayers: 6,
-    durationMin: 15,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/b/b2/Cortex_Challenge_box.jpg&w=500&output=jpg',
-    description: 'Juego rápido de agilidad mental que pone a prueba memoria, coordinación, laberintos, razonamiento y percepción táctil con cartas texturadas.'
-  },
-  {
-    names: ['agricola'],
-    title: 'Agrícola',
-    minPlayers: 1,
-    maxPlayers: 5,
-    durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/c/cb/Agricola_game_box.jpg&w=500&output=jpg',
-    description: 'Magnum opus de colocación de trabajadores. Construye tu cabaña, ara campos, cría ovejas y jabalíes, y alimenta a tu familia campesina del siglo XVII.'
-  },
-  {
-    names: ['blood rage'],
-    title: 'Blood Rage',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/4/4b/Blood_Rage_box.jpg&w=500&output=jpg',
-    description: 'Épico combate de vikingos durante el Ragnarök. Lidera a tu clan con miniaturas detalladas, draft de cartas de combate divino y gloriosas batallas territoriales.'
-  },
-  {
-    names: ['bang', 'bang!'],
-    title: 'Bang!',
-    minPlayers: 4,
-    maxPlayers: 7,
-    durationMin: 40,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/e/e8/Bang_card_game.jpg&w=500&output=jpg',
-    description: 'Duelo en el Salvaje Oeste con roles secretos: el Sheriff y sus Alguaciles contra los Forajidos y el traicionero Renegado en un tiroteo con cartas.'
-  },
-  {
-    names: ['dominion'],
-    title: 'Dominion',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/91/Dominion_game.jpg&w=500&output=jpg',
-    description: 'El pionero del género de construcción de mazos (deck-building). Compra tesoros, aldeas y fortalezas para forjar el reino más poderoso y acumular provincias.'
-  },
-  {
-    names: ['decrypto'],
-    title: 'Decrypto',
-    minPlayers: 3,
-    maxPlayers: 8,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Decrypto_board_game_box.jpg&w=500&output=jpg',
-    description: 'Genial juego de espionaje y códigos secretos por equipos: transmite códigos numéricos a tus compañeros con pistas ingeniosas sin que el equipo rival intercepte el mensaje.'
-  },
-  {
-    names: ['el dorado', 'the quest for el dorado'],
-    title: 'The Quest for El Dorado',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/1/1e/The_Quest_for_El_Dorado_box.jpg&w=500&output=jpg',
-    description: 'Diseñado por Reiner Knizia. Carrera de expediciones por la selva sudamericana combinando construcción de mazos para moverte por junglas, ríos y poblados.'
-  },
-  {
-    names: ['heat', 'heat pedal to the metal'],
-    title: 'Heat: Pedal to the Metal',
-    minPlayers: 1,
-    maxPlayers: 6,
     durationMin: 60,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a2/Heat_Pedal_to_the_Metal_box.jpg&w=500&output=jpg',
-    description: 'Aclamadísimo juego de carreras de bólidos de los años 60 donde gestionas la velocidad, cambios de marcha y el calor del motor para ganar la pole position.'
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/05/Scrabble_Box.jpg&w=600&output=jpg',
+    description: 'El juego de palabras cruzadas por excelencia: forma palabras sobre el tablero aprovechando casillas de doble y triple puntuación de letra y palabra.'
   },
   {
-    names: ['hanabi'],
-    title: 'Hanabi',
-    minPlayers: 2,
-    maxPlayers: 5,
-    durationMin: 25,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/3/30/Hanabi_Card_Game.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Cooperativo donde juegas con tus cartas al revés (todos ven tus cartas excepto tú) y deben dar pistas para armar un espectáculo pirotécnico perfecto.'
-  },
-  {
-    names: ['jaipur'],
-    title: 'Jaipur',
-    minPlayers: 2,
-    maxPlayers: 2,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/6/69/Jaipur_board_game_box.jpg&w=500&output=jpg',
-    description: 'El mejor duelo para 2 jugadores: sé el comerciante personal del Marajá comprando e intercambiando telas, especias, oro, joyas y camellos en el mercado indio.'
-  },
-  {
-    names: ['just one'],
-    title: 'Just One',
-    minPlayers: 3,
-    maxPlayers: 7,
-    durationMin: 20,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/e/e4/Just_One_game_box.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Cooperativo de palabras donde todos escriben en secreto una pista para ayudar al jugador activo, pero si dos pistas se repiten quedan anuladas.'
-  },
-  {
-    names: ['kingdomino'],
-    title: 'Kingdomino',
+    names: ['rummikub'],
+    title: 'Rummikub',
     minPlayers: 2,
     maxPlayers: 4,
-    durationMin: 20,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/07/Kingdomino_game_box.jpg&w=500&output=jpg',
-    description: 'Premio Spiel des Jahres. Construye un reino feudal conectando fichas tipo dominó de bosques, campos de trigo, minas y lagos puntuando con castillos y coronas.'
-  },
-  {
-    names: ['king of tokyo'],
-    title: 'King of Tokyo',
-    minPlayers: 2,
-    maxPlayers: 6,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a2/King_of_Tokyo_box.jpg&w=500&output=jpg',
-    description: 'Monstruos gigantes, robots alienígenas y mechas destruyendo la ciudad de Tokio tirando dados para atacar, curarse y comprar cartas de superpoderes.'
-  },
-  {
-    names: ['love letter'],
-    title: 'Love Letter',
-    minPlayers: 2,
-    maxPlayers: 6,
-    durationMin: 20,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/9/91/Love_Letter_card_game_box.jpg&w=500&output=jpg',
-    description: 'Juego maestro de deducción con solo 16 cartas donde usas los sirvientes, caballeros y la guardia del palacio para entregar tu carta de amor a la Princesa.'
-  },
-  {
-    names: ['las ruinas perdidas de arnak', 'lost ruins of arnak', 'arnak'],
-    title: 'Las Ruinas Perdidas de Arnak',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/7b/Lost_Ruins_of_Arnak_box.jpg&w=500&output=jpg',
-    description: 'Explora una isla deshabitada en busca de reliquias perdidas combinando colocación de trabajadores, construcción de mazos e investigación arqueológica.'
-  },
-  {
-    names: ['mysterium'],
-    title: 'Mysterium',
-    minPlayers: 2,
-    maxPlayers: 7,
     durationMin: 45,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/a/a1/Mysterium_game_box.jpg&w=500&output=jpg',
-    description: 'Cooperativo de misterio donde un jugador hace de fantasma amnésico enviando visiones ilustradas a los médiums para resolver su asesinato antes del amanecer.'
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/en/2/23/Rummikub_box.jpg&w=600&output=jpg',
+    description: 'Clásico de fichas numéricas: forma grupos de números iguales o escaleras del mismo color manipulando y reorganizando las combinaciones de la mesa.'
   },
   {
-    names: ['munchkin'],
-    title: 'Munchkin',
-    minPlayers: 3,
-    maxPlayers: 6,
-    durationMin: 60,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/d/da/Munchkin_box_cover.jpg&w=500&output=jpg',
-    description: 'Divertida parodia de mazmorras y rol. Mata monstruos, roba tesoros, apuñala a tus amigos por la espalda y sé el primero en alcanzar el nivel 10.'
-  },
-  {
-    names: ['patchwork'],
-    title: 'Patchwork',
+    names: ['uno'],
+    title: 'Uno',
     minPlayers: 2,
-    maxPlayers: 2,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/77/Patchwork_board_game_box.jpg&w=500&output=jpg',
-    description: 'Obra maestra de Uwe Rosenberg para 2 jugadores: compra retales de tela con forma de Tetris usando botones y tiempo para tejer la mejor colcha en tu tablero.'
-  },
-  {
-    names: ['puerto rico'],
-    title: 'Puerto Rico',
-    minPlayers: 3,
-    maxPlayers: 5,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/2/23/Puerto_Rico_board_game_box.jpg&w=500&output=jpg',
-    description: 'Uno de los grandes hitos de la estrategia. Los jugadores asumen roles (alcalde, capataz, comerciante, capitán) para cultivar café y tabaco y enviarlo a Europa.'
-  },
-  {
-    names: ['spirit island'],
-    title: 'Spirit Island',
-    minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 120,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/2/29/Spirit_Island_box.jpg&w=500&output=jpg',
-    description: 'Aclamado juego cooperativo anticolonialista donde encarnas a espíritus de la naturaleza con poderes elementales para expulsar a los colonizadores invasores.'
-  },
-  {
-    names: ['sushi go', 'sushi go!'],
-    title: 'Sushi Go!',
-    minPlayers: 2,
-    maxPlayers: 5,
+    maxPlayers: 10,
     durationMin: 15,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/0e/Sushi_Go_box.jpg&w=500&output=jpg',
-    description: 'Rápido juego de draft de cartas donde seleccionas las mejores combinaciones de sushi, sashimi, nigiri y wasabi mientras el menú circula por la mesa.'
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/commons/f/f9/UNO_Logo.svg&w=600&output=jpg',
+    description: 'El juego de cartas familiar más famoso del mundo: haz coincidir colores y números y castiga a tus rivales con cartas de Toma 4 y Cambio de Sentido.'
   },
   {
-    names: ['skull'],
-    title: 'Skull',
-    minPlayers: 3,
-    maxPlayers: 6,
-    durationMin: 30,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/c/cb/Skull_game_box.jpg&w=500&output=jpg',
-    description: 'El juego supremo de faroleo y psicología: coloca rosas o calaveras boca abajo y reta a los demás a revelar cartas sin voltear una calavera.'
-  },
-  {
-    names: ['sagrada'],
-    title: 'Sagrada',
+    names: ['jenga'],
+    title: 'Jenga',
     minPlayers: 1,
-    maxPlayers: 4,
-    durationMin: 40,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/7/7b/Sagrada_board_game_box.jpg&w=500&output=jpg',
-    description: 'Construye una hermosa vidriera en la Sagrada Familia de Barcelona eligiendo dados translúcidos de colores respetando restricciones de color y brillo.'
-  },
-  {
-    names: ['virus', 'virus!'],
-    title: 'Virus!',
-    minPlayers: 2,
-    maxPlayers: 6,
-    durationMin: 20,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/8/89/Virus_card_game_box.jpg&w=500&output=jpg',
-    description: 'Fenómeno de cartas en español: sé el primero en aislar un cuerpo con 4 órganos sanos mientras infectas y extirpas los órganos de tus rivales con virus.'
-  },
-  {
-    names: ['viticulture'],
-    title: 'Viticulture',
-    minPlayers: 1,
-    maxPlayers: 6,
-    durationMin: 90,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/8/86/Viticulture_board_game_box.jpg&w=500&output=jpg',
-    description: 'Diseño de Jamey Stegmaier. Gestiona un viñedo rústico en la Toscana: planta vides, cosecha uvas, envejece vinos y atiende a visitantes para ser el mejor bodeguero.'
-  },
-  {
-    names: ['war of the ring', 'la guerra del anillo'],
-    title: 'La Guerra del Anillo (War of the Ring)',
-    minPlayers: 2,
-    maxPlayers: 4,
-    durationMin: 180,
-    image: 'https://images.weserv.nl/?url=https://upload.wikimedia.org/wikipedia/en/0/0c/War_of_the_Ring_box.jpg&w=500&output=jpg',
-    description: 'Monumental experiencia temática de El Señor de los Anillos: los Pueblos Libres deben escoltar al Portador del Anillo al Monte del Destino antes de que la Sombra conquiste la Tierra Media.'
+    maxPlayers: 8,
+    durationMin: 15,
+    image: 'https://wsrv.nl/?url=https://upload.wikimedia.org/wikipedia/commons/e/ec/Jenga_game_in_progress.jpg&w=600&output=jpg',
+    description: 'Pon a prueba tu pulso y nervios de acero: retira bloques de madera de los pisos inferiores y colócalos en la cima sin derribar la torre.'
   }
 ];
 
@@ -2785,6 +3312,55 @@ const app = {
     this.populateFriendColorSelect();
   },
 
+  setGameModalMode(mode) {
+    const searchBox = document.getElementById('game-search-mode-box');
+    const btnAuto = document.getElementById('btn-mode-auto');
+    const btnManual = document.getElementById('btn-mode-manual');
+
+    if (mode === 'manual') {
+      if (searchBox) searchBox.classList.add('hidden');
+      if (btnAuto) {
+        btnAuto.className = 'py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all';
+      }
+      if (btnManual) {
+        btnManual.className = 'py-2 px-2 rounded-xl text-xs font-black text-brand-700 bg-white shadow-xs border border-brand-200 flex items-center justify-center gap-1.5 transition-all';
+      }
+      const titleInput = document.getElementById('game-title');
+      if (titleInput && !titleInput.value) {
+        const q = document.getElementById('game-magic-query')?.value?.trim();
+        if (q) titleInput.value = q;
+        setTimeout(() => titleInput.focus(), 80);
+      }
+    } else {
+      if (searchBox) searchBox.classList.remove('hidden');
+      if (btnAuto) {
+        btnAuto.className = 'py-2 px-2 rounded-xl text-xs font-black text-brand-700 bg-white shadow-xs border border-brand-200 flex items-center justify-center gap-1.5 transition-all';
+      }
+      if (btnManual) {
+        btnManual.className = 'py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all';
+      }
+      const qInput = document.getElementById('game-magic-query');
+      if (qInput) setTimeout(() => qInput.focus(), 80);
+    }
+  },
+
+  setGameDuration(mins) {
+    const input = document.getElementById('game-duration');
+    if (input) {
+      input.value = mins;
+      if (navigator.vibrate) navigator.vibrate(25);
+    }
+  },
+
+  clearGameImage() {
+    const input = document.getElementById('game-image');
+    if (input) input.value = '';
+    const prevBox = document.getElementById('game-image-preview-box');
+    if (prevBox) prevBox.classList.add('hidden');
+    const extImg = document.getElementById('game-extracted-img');
+    if (extImg) extImg.src = '';
+  },
+
   openNewGameModal() {
     const form = document.getElementById('form-new-game');
     if (form) form.reset();
@@ -2795,11 +3371,16 @@ const app = {
     if (label) label.textContent = 'Guardar en Ludoteca';
     const queryInput = document.getElementById('game-magic-query');
     if (queryInput) queryInput.value = '';
+    const summaryInput = document.getElementById('game-summary');
+    if (summaryInput) summaryInput.value = '';
     const extCard = document.getElementById('game-extracted-card');
     if (extCard) extCard.classList.add('hidden');
+    const prevBox = document.getElementById('game-image-preview-box');
+    if (prevBox) prevBox.classList.add('hidden');
     this.hideGameSuggestions();
     const clearBtn = document.getElementById('btn-clear-query');
     if (clearBtn) clearBtn.classList.add('hidden');
+    this.setGameModalMode('auto');
     this.openModal('modal-game');
   },
 
@@ -2822,6 +3403,24 @@ const app = {
     const descEl = document.getElementById('game-extracted-desc');
     if (descEl) descEl.textContent = data.description || '';
     card.classList.remove('hidden');
+
+    // Auto-rellenar y sincronizar de inmediato todos los campos manuales
+    const titleInput = document.getElementById('game-title');
+    if (titleInput) titleInput.value = data.title || '';
+    const summaryInput = document.getElementById('game-summary');
+    if (summaryInput) summaryInput.value = data.summary || (data.description ? data.description.split('.')[0] + '.' : '');
+    const minInput = document.getElementById('game-min');
+    if (minInput) minInput.value = data.minPlayers || 2;
+    const maxInput = document.getElementById('game-max');
+    if (maxInput) maxInput.value = data.maxPlayers || 4;
+    const durInput = document.getElementById('game-duration');
+    if (durInput) durInput.value = data.durationMin || 60;
+    const imgInput = document.getElementById('game-image');
+    if (imgInput) imgInput.value = safeImg || '';
+    const descInput = document.getElementById('game-desc');
+    if (descInput) descInput.value = data.description || '';
+
+    this.updateImagePreview(safeImg || '');
   },
 
   openModal(modalId) {
@@ -2924,26 +3523,29 @@ const app = {
     if (!query) return null;
     const cleanQ = query.trim();
 
-    // 1. Intentar primero a través de nuestro proxy seguro y veloz en Google Apps Script (libre de CORS)
+    // 1. Intentar primero a través de nuestro proxy seguro y veloz en Google Apps Script si está disponible
     try {
       const cloudGames = await this.fetchBggViaGSheet(cleanQ);
       if (cloudGames && cloudGames.length > 0) {
         const topMatch = cloudGames[0];
+        const desc = topMatch.description || '';
+        const summary = topMatch.summary || (desc ? (desc.split(/[.!?]\s+/)[0] + '.') : '');
         return {
           id: topMatch.bggId || topMatch.id,
           title: topMatch.title,
+          summary: summary,
           minPlayers: topMatch.minPlayers,
           maxPlayers: topMatch.maxPlayers,
           durationMin: topMatch.durationMin,
           image: getSafeImageUrl(topMatch.image || topMatch.thumbnail),
-          description: topMatch.description
+          description: desc
         };
       }
     } catch (e) {
       console.warn('fetchBggData via GSheet proxy warning:', e);
     }
 
-    const fetchWithTimeout = async (url, timeoutMs = 4500) => {
+    const fetchWithTimeout = async (url, timeoutMs = 6000) => {
       const controller = new AbortController();
       const id = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -2956,104 +3558,138 @@ const app = {
       }
     };
 
+    const fetchViaProxies = async (targetUrl) => {
+      // Intento 1: AllOrigins JSON get (retorna .contents libre de bloqueos de raw)
+      try {
+        const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, 6000);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.contents && (json.contents.includes('<item') || json.contents.includes('<items'))) return json.contents;
+        }
+      } catch (e) {}
+
+      // Intento 2: Corsproxy.io
+      try {
+        const res = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, 5500);
+        if (res.ok) {
+          const text = await res.text();
+          if (text && (text.includes('<item') || text.includes('<items'))) return text;
+        }
+      } catch (e) {}
+
+      // Intento 3: Codetabs
+      try {
+        const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, 5500);
+        if (res.ok) {
+          const text = await res.text();
+          if (text && (text.includes('<item') || text.includes('<items'))) return text;
+        }
+      } catch (e) {}
+
+      return null;
+    };
+
     try {
-      // 1. Search BGG for Game ID via AllOrigins CORS Proxy or corsproxy fallback
-      const bggSearchUrl = `https://boardgamegeek.com/xmlapi2/search?type=boardgame&query=${encodeURIComponent(cleanQ)}`;
-      let searchXmlText = '';
+      let bggId = null;
 
-      try {
-        const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(bggSearchUrl)}`, 4000);
-        if (res.ok) searchXmlText = await res.text();
-      } catch (e) {
-        try {
-          const res = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(bggSearchUrl)}`, 4000);
-          if (res.ok) searchXmlText = await res.text();
-        } catch (e2) {}
+      // Detección directa de ID o URL de BGG
+      if (/^\d+$/.test(cleanQ)) {
+        bggId = cleanQ;
+      } else if (/^bgg:(\d+)$/i.test(cleanQ)) {
+        bggId = cleanQ.match(/^bgg:(\d+)$/i)[1];
+      } else if (cleanQ.includes('boardgamegeek.com/boardgame/')) {
+        const m = cleanQ.match(/boardgame\/(\d+)/i);
+        if (m && m[1]) bggId = m[1];
       }
 
-      if (!searchXmlText) return null;
+      // Si no tenemos ID directo, buscamos por nombre en BGG XML API2
+      if (!bggId) {
+        const bggSearchUrl = `https://boardgamegeek.com/xmlapi2/search?type=boardgame&query=${encodeURIComponent(cleanQ)}`;
+        const searchXmlText = await fetchViaProxies(bggSearchUrl);
 
-      const parser = new DOMParser();
-      const searchDoc = parser.parseFromString(searchXmlText, 'application/xml');
-      const items = searchDoc.querySelectorAll('item');
-      if (!items || items.length === 0) return null;
-
-      // Match best item (exact name match or first item)
-      let matchedItem = items[0];
-      const qLower = cleanQ.toLowerCase();
-      for (const it of items) {
-        const nameNode = it.querySelector('name[type="primary"]') || it.querySelector('name');
-        const nameVal = (nameNode ? nameNode.getAttribute('value') : '').toLowerCase();
-        if (nameVal === qLower) {
-          matchedItem = it;
-          break;
+        if (searchXmlText) {
+          const parser = new DOMParser();
+          const searchDoc = parser.parseFromString(searchXmlText, 'application/xml');
+          const items = searchDoc.querySelectorAll('item');
+          if (items && items.length > 0) {
+            let matchedItem = items[0];
+            const qLower = cleanQ.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+            for (const it of items) {
+              const names = it.querySelectorAll('name');
+              let foundExact = false;
+              for (const n of names) {
+                const nameVal = (n.getAttribute('value') || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+                if (nameVal === qLower) {
+                  matchedItem = it;
+                  foundExact = true;
+                  break;
+                }
+              }
+              if (foundExact) break;
+            }
+            bggId = matchedItem.getAttribute('id');
+          }
         }
       }
 
-      const bggId = matchedItem.getAttribute('id');
-      if (!bggId) return null;
+      if (bggId) {
+        // Fetch full Game Thing details from BGG
+        const bggThingUrl = `https://boardgamegeek.com/xmlapi2/thing?id=${bggId}&stats=1`;
+        const thingXmlText = await fetchViaProxies(bggThingUrl);
 
-      // 2. Fetch full Game Thing details from BGG
-      const bggThingUrl = `https://boardgamegeek.com/xmlapi2/thing?id=${bggId}&stats=1`;
-      let thingXmlText = '';
+        if (thingXmlText) {
+          const parser = new DOMParser();
+          const thingDoc = parser.parseFromString(thingXmlText, 'application/xml');
+          const itemNode = thingDoc.querySelector('item');
+          if (itemNode) {
+            const primaryNameNode = itemNode.querySelector('name[type="primary"]') || itemNode.querySelector('name');
+            const title = primaryNameNode ? primaryNameNode.getAttribute('value') : cleanQ;
 
-      try {
-        const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(bggThingUrl)}`, 4500);
-        if (res.ok) thingXmlText = await res.text();
-      } catch (e) {
-        try {
-          const res = await fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(bggThingUrl)}`, 4500);
-          if (res.ok) thingXmlText = await res.text();
-        } catch (e2) {}
-      }
+            const imgNode = itemNode.querySelector('image') || itemNode.querySelector('thumbnail');
+            let imgUrl = imgNode ? imgNode.textContent.trim() : '';
+            if (imgUrl.startsWith('//')) imgUrl = 'https:' + imgUrl;
 
-      if (!thingXmlText) return null;
+            const minP = parseInt(itemNode.querySelector('minplayers')?.getAttribute('value')) || 2;
+            const maxP = parseInt(itemNode.querySelector('maxplayers')?.getAttribute('value')) || 4;
+            const duration = parseInt(itemNode.querySelector('playingtime')?.getAttribute('value')) ||
+                             parseInt(itemNode.querySelector('maxplaytime')?.getAttribute('value')) || 60;
 
-      const thingDoc = parser.parseFromString(thingXmlText, 'application/xml');
-      const itemNode = thingDoc.querySelector('item');
-      if (!itemNode) return null;
+            let desc = itemNode.querySelector('description')?.textContent || '';
+            if (desc) {
+              const d = document.createElement('div');
+              d.innerHTML = desc;
+              desc = (d.textContent || d.innerText || '')
+                .replace(/&#10;/g, '\n')
+                .replace(/&quot;/g, '"')
+                .replace(/&amp;/g, '&')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .trim();
+              if (desc.length > 600) {
+                desc = desc.substring(0, 600) + '...';
+              }
+            }
 
-      const primaryNameNode = itemNode.querySelector('name[type="primary"]') || itemNode.querySelector('name');
-      const title = primaryNameNode ? primaryNameNode.getAttribute('value') : cleanQ;
+            const summary = desc ? (desc.split(/[.!?]\s+/)[0] + '.') : '';
 
-      const imgNode = itemNode.querySelector('image') || itemNode.querySelector('thumbnail');
-      let imgUrl = imgNode ? imgNode.textContent.trim() : '';
-      if (imgUrl.startsWith('//')) imgUrl = 'https:' + imgUrl;
-
-      const minP = parseInt(itemNode.querySelector('minplayers')?.getAttribute('value')) || 2;
-      const maxP = parseInt(itemNode.querySelector('maxplayers')?.getAttribute('value')) || 4;
-      const duration = parseInt(itemNode.querySelector('playingtime')?.getAttribute('value')) ||
-                       parseInt(itemNode.querySelector('maxplaytime')?.getAttribute('value')) || 60;
-
-      let desc = itemNode.querySelector('description')?.textContent || '';
-      if (desc) {
-        const d = document.createElement('div');
-        d.innerHTML = desc;
-        desc = (d.textContent || d.innerText || '')
-          .replace(/&#10;/g, '\n')
-          .replace(/&quot;/g, '"')
-          .replace(/&amp;/g, '&')
-          .replace(/&lt;/g, '<')
-          .replace(/&gt;/g, '>')
-          .trim();
-        if (desc.length > 500) {
-          desc = desc.substring(0, 500) + '...';
+            return {
+              id: bggId,
+              title,
+              summary,
+              minPlayers: minP,
+              maxPlayers: maxP,
+              durationMin: duration,
+              image: getSafeImageUrl(imgUrl),
+              description: desc
+            };
+          }
         }
       }
-
-      return {
-        id: bggId,
-        title,
-        minPlayers: minP,
-        maxPlayers: maxP,
-        durationMin: duration,
-        image: getSafeImageUrl(imgUrl),
-        description: desc
-      };
     } catch (err) {
       console.warn('fetchBggData error:', err);
-      return null;
     }
+
+    return null;
   },
 
   async fetchWikiCover(title) {
@@ -3335,6 +3971,16 @@ const app = {
           </div>
         </div>
 
+        <!-- Descripción Breve (si está registrada) -->
+        ${game.summary ? `
+        <div class="bg-brand-50/70 border border-brand-200/80 rounded-xl p-3 flex items-start gap-2.5 shadow-2xs">
+          <i class="fa-solid fa-quote-left text-brand-600 text-xs mt-0.5 shrink-0"></i>
+          <p class="text-xs font-semibold text-brand-950 leading-snug italic">
+            "${game.summary}"
+          </p>
+        </div>
+        ` : ''}
+
         <!-- Full Review Section -->
         <div class="bg-gradient-to-br from-indigo-50/70 to-purple-50/70 border border-indigo-100 rounded-2xl p-4 space-y-2">
           <h4 class="text-xs font-black text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
@@ -3407,6 +4053,8 @@ const app = {
     if (label) label.textContent = 'Guardar Cambios';
 
     document.getElementById('game-title').value = game.title || '';
+    const summaryInput = document.getElementById('game-summary');
+    if (summaryInput) summaryInput.value = game.summary || '';
     document.getElementById('game-min').value = game.minPlayers || 2;
     document.getElementById('game-max').value = game.maxPlayers || 4;
     document.getElementById('game-duration').value = game.durationMin || 60;
@@ -3421,6 +4069,7 @@ const app = {
     if (fb) fb.classList.add('hidden');
 
     this.updateImagePreview(game.image || '');
+    this.setGameModalMode('manual');
     this.openModal('modal-game');
   },
 
@@ -3571,12 +4220,12 @@ const app = {
       return a.title.localeCompare(b.title);
     });
 
-    localMatches = localMatches.slice(0, 5);
+    localMatches = localMatches.slice(0, 8);
 
-    // Render local matches immediately
+    // Render local matches immediately (0ms)
     this.renderGameSuggestions(localMatches, query, []);
 
-    // 2. Debounced search to BoardGameGeek (BGG) via Google Apps Script (libre de CORS)
+    // 2. Debounced search to Web & BGG
     if (this.gameSearchDebounceTimer) clearTimeout(this.gameSearchDebounceTimer);
 
     if (qClean.length >= 2) {
@@ -3586,43 +4235,45 @@ const app = {
           const bggResults = await this.fetchBggViaGSheet(query);
           if (bggResults && bggResults.length > 0) {
             this._lastBggSearchResults = bggResults;
-            this.renderGameSuggestions(localMatches, query, bggResults.slice(0, 5));
+            this.renderGameSuggestions(localMatches, query, bggResults.slice(0, 6));
             return;
           }
 
-          // Búsqueda en Wikipedia con miniaturas oficiales de portadas (pageimages generator)
-          const res = await fetch(
-            `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query + ' board game')}&gsrlimit=6&prop=pageimages|description|pageterms&piprop=thumbnail&pithumbsize=160&format=json&origin=*`
-          );
+          // Búsqueda en Wikipedia REST API (CORS libre, ultrarrápida con portadas en JSON)
+          const wikiUrl = `https://en.wikipedia.org/w/rest.php/v1/search/title?q=${encodeURIComponent(query)}&limit=6`;
+          const res = await fetch(wikiUrl);
           const data = await res.json();
-          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+          const pages = data?.pages || [];
 
           const existingTitles = new Set(localMatches.map(m => cleanStr(m.title)));
           const webSuggestions = [];
 
           for (const p of pages) {
-            const cleanTitle = p.title.replace(/\s*\(board game\)/i, '').replace(/\s*\(game\)/i, '').trim();
-            if (!existingTitles.has(cleanStr(cleanTitle))) {
+            const cleanTitle = (p.title || '').replace(/\s*\(board game\)/i, '').replace(/\s*\(game\)/i, '').trim();
+            const desc = (p.description || '').toLowerCase();
+            const titleLower = (p.title || '').toLowerCase();
+            const isGame = titleLower.includes('game') || titleLower.includes('board') || desc.includes('board game') || desc.includes('game') || desc.includes('tabletop') || desc.includes('card game') || desc.includes('dice');
+
+            if ((isGame || pages.length <= 2) && !existingTitles.has(cleanStr(cleanTitle))) {
               existingTitles.add(cleanStr(cleanTitle));
-              const thumb = p.thumbnail?.source ? getSafeImageUrl(p.thumbnail.source) : '';
-              const desc = p.description || p.terms?.description?.[0] || 'Juego de mesa';
+              const thumb = p.thumbnail?.url ? getSafeImageUrl(p.thumbnail.url) : '';
               webSuggestions.push({
                 isWeb: true,
                 title: cleanTitle,
                 rawWikiTitle: p.title,
                 thumbnail: thumb,
-                snippet: desc
+                snippet: p.description || 'Juego de mesa'
               });
             }
           }
 
           if (webSuggestions.length > 0) {
-            this.renderGameSuggestions(localMatches, query, [], webSuggestions.slice(0, 5));
+            this.renderGameSuggestions(localMatches, query, [], webSuggestions.slice(0, 6));
           }
         } catch (err) {
           console.warn('Autocomplete fetch failed:', err);
         }
-      }, 350);
+      }, 300);
     }
   },
 
@@ -3872,11 +4523,12 @@ const app = {
     let rawQuery = (specificQuery || queryInput?.value || titleInput?.value || '').trim();
 
     // Auto-detect BoardGameGeek URLs (e.g. https://boardgamegeek.com/boardgame/174430/gloomhaven)
+    const isDirectBgg = rawQuery.includes('boardgamegeek.com/boardgame/') || /^\d+$/.test(rawQuery) || /^bgg:\d+$/i.test(rawQuery);
     if (rawQuery.includes('boardgamegeek.com/boardgame/')) {
-      const bggMatch = rawQuery.match(/boardgame\/\d+\/([a-z0-9\-]+)/i);
-      if (bggMatch && bggMatch[1]) {
-        rawQuery = bggMatch[1].replace(/-/g, ' ').trim();
-        if (queryInput) queryInput.value = rawQuery;
+      const bggIdMatch = rawQuery.match(/boardgame\/(\d+)/i);
+      const bggSlugMatch = rawQuery.match(/boardgame\/\d+\/([a-z0-9\-]+)/i);
+      if (bggSlugMatch && bggSlugMatch[1] && queryInput) {
+        queryInput.value = bggSlugMatch[1].replace(/-/g, ' ').trim();
       }
     }
 
@@ -3903,45 +4555,52 @@ const app = {
     const qClean = cleanStr(rawQuery);
 
     try {
-      // 1. Check in curated popular games catalog (instant & high accuracy)
-      const foundInCatalog = POPULAR_GAMES_CATALOG.find(g => 
-        g.names.some(n => cleanStr(n) === qClean || qClean.includes(cleanStr(n)) || cleanStr(n).includes(qClean))
-      );
+      // Si es un enlace o ID directo de BGG, consultar BGG prioritariamente
+      if (!isDirectBgg) {
+        // 1. Check in curated popular games catalog (instant & high accuracy)
+        const foundInCatalog = POPULAR_GAMES_CATALOG.find(g => 
+          g.names.some(n => cleanStr(n) === qClean || qClean.includes(cleanStr(n)) || cleanStr(n).includes(qClean))
+        );
 
-      if (foundInCatalog) {
-        const catImage = getSafeImageUrl(foundInCatalog.image);
-        document.getElementById('game-title').value = foundInCatalog.title;
-        document.getElementById('game-min').value = foundInCatalog.minPlayers;
-        document.getElementById('game-max').value = foundInCatalog.maxPlayers;
-        document.getElementById('game-duration').value = foundInCatalog.durationMin;
-        document.getElementById('game-image').value = catImage;
-        document.getElementById('game-desc').value = foundInCatalog.description;
-        
-        this.showExtractedCard({
-          title: foundInCatalog.title,
-          minPlayers: foundInCatalog.minPlayers,
-          maxPlayers: foundInCatalog.maxPlayers,
-          durationMin: foundInCatalog.durationMin,
-          image: catImage,
-          description: foundInCatalog.description
-        });
-
-        // Upgrade with verified official Wikipedia cover ONLY if image is missing or placeholder
-        if (!catImage || catImage.includes('unsplash')) {
-          this.fetchWikiCover(foundInCatalog.title).then(wikiCover => {
-            if (wikiCover) {
-              document.getElementById('game-image').value = wikiCover;
-              const imgEl = document.getElementById('game-extracted-img');
-              if (imgEl) {
-                imgEl.src = wikiCover;
-                imgEl.style.display = '';
-              }
-            }
+        if (foundInCatalog) {
+          const catImage = getSafeImageUrl(foundInCatalog.image);
+          const catSummary = foundInCatalog.description ? foundInCatalog.description.split('.')[0] + '.' : '';
+          document.getElementById('game-title').value = foundInCatalog.title;
+          const summaryEl = document.getElementById('game-summary');
+          if (summaryEl) summaryEl.value = catSummary;
+          document.getElementById('game-min').value = foundInCatalog.minPlayers;
+          document.getElementById('game-max').value = foundInCatalog.maxPlayers;
+          document.getElementById('game-duration').value = foundInCatalog.durationMin;
+          document.getElementById('game-image').value = catImage;
+          document.getElementById('game-desc').value = foundInCatalog.description;
+          
+          this.showExtractedCard({
+            title: foundInCatalog.title,
+            summary: catSummary,
+            minPlayers: foundInCatalog.minPlayers,
+            maxPlayers: foundInCatalog.maxPlayers,
+            durationMin: foundInCatalog.durationMin,
+            image: catImage,
+            description: foundInCatalog.description
           });
-        }
 
-        if (navigator.vibrate) navigator.vibrate(30);
-        return;
+          // Upgrade with verified official Wikipedia cover ONLY if image is missing or placeholder
+          if (!catImage || catImage.includes('unsplash')) {
+            this.fetchWikiCover(foundInCatalog.title).then(wikiCover => {
+              if (wikiCover) {
+                document.getElementById('game-image').value = wikiCover;
+                const imgEl = document.getElementById('game-extracted-img');
+                if (imgEl) {
+                  imgEl.src = wikiCover;
+                  imgEl.style.display = '';
+                }
+              }
+            });
+          }
+
+          if (navigator.vibrate) navigator.vibrate(30);
+          return;
+        }
       }
 
       // 2. Query Official BoardGameGeek (BGG) Database via Apps Script Proxy or Fallback
@@ -3959,12 +4618,15 @@ const app = {
         const finalDuration = bggData.durationMin || 60;
         let finalCover = bggData.image || '';
         let finalDesc = bggData.description || '';
+        const finalSummary = bggData.summary || (finalDesc ? finalDesc.split('.')[0] + '.' : '');
 
         if (!finalDesc || finalDesc.length < 40) {
           finalDesc = `${finalTitle} es un aclamado juego de mesa de estrategia para ${finalMin} a ${finalMax} jugadores con una duración aproximada de ${finalDuration} minutos.`;
         }
 
         document.getElementById('game-title').value = finalTitle;
+        const summaryEl = document.getElementById('game-summary');
+        if (summaryEl) summaryEl.value = finalSummary;
         document.getElementById('game-min').value = finalMin;
         document.getElementById('game-max').value = finalMax;
         document.getElementById('game-duration').value = finalDuration;
@@ -3973,6 +4635,7 @@ const app = {
 
         this.showExtractedCard({
           title: finalTitle,
+          summary: finalSummary,
           minPlayers: finalMin,
           maxPlayers: finalMax,
           durationMin: finalDuration,
@@ -4097,9 +4760,12 @@ const app = {
 
       const finalCover = boxArtUrl;
       const finalTitle = rawQuery;
+      const finalSummary = spanishReview ? spanishReview.split('.')[0] + '.' : '';
 
       // Populate ALL inputs automatically so user doesn't have to fill anything
       document.getElementById('game-title').value = finalTitle;
+      const summaryEl = document.getElementById('game-summary');
+      if (summaryEl) summaryEl.value = finalSummary;
       document.getElementById('game-min').value = extractedMin;
       document.getElementById('game-max').value = extractedMax;
       document.getElementById('game-duration').value = extractedDuration;
@@ -4109,6 +4775,7 @@ const app = {
       // Show the Live Extracted Card with all the info ready
       this.showExtractedCard({
         title: finalTitle,
+        summary: finalSummary,
         minPlayers: extractedMin,
         maxPlayers: extractedMax,
         durationMin: extractedDuration,
@@ -5879,12 +6546,13 @@ const app = {
       `👤 Aportado por: ${owner.name}`,
       `👥 Jugadores: ${game.minPlayers} - ${game.maxPlayers} jugadores`,
       `⏳ Duración: ~${game.durationMin} min`,
-      reviewSnippet ? `📖 Temática / Reseña:\n"${reviewSnippet}"` : '',
+      game.summary ? `💡 Sinopsis: *${game.summary}*` : '',
+      reviewSnippet ? `📖 Reseña Temática:\n"${reviewSnippet}"` : '',
       '',
       '🎯 ¿Quién se anima a estrenarlo o aprender a jugarlo?',
       '📲 ¡Revisa la ficha completa y propón la primera partida aquí!:',
       shareUrl
-    ].filter(l => l !== null && l !== undefined);
+    ].filter(l => l !== null && l !== undefined && l !== '');
 
     const fullMsg = lines.join('\n');
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fullMsg)}`, '_blank');
@@ -5938,7 +6606,7 @@ const app = {
     container.innerHTML = filtered.map(game => {
       const owner = friends.find(f => f.id === game.ownerId) || { name: 'Comunitario' };
       const coverHtml = this.getGameCoverHtml(game, 'card');
-      const descSnippet = game.description || 'Sin reseña registrada. Toca modificar para agregar una.';
+      const descSnippet = game.summary || game.description || 'Sin reseña registrada. Toca modificar para agregar una.';
       const timesPlayed = sessions.filter(s => s.gameId === game.id && Boolean(s.winnerId || (s.gameWeight === 'coop' && s.coopOutcome))).length;
       const canEdit = this.canEditGame(game);
       const isRecent = this.isGameRecent(game);
@@ -6029,12 +6697,13 @@ const app = {
       title = magicQuery;
     }
     if (!title) {
-      alert('Por favor escribe el nombre del juego.');
+      alert('Por favor escribe el nombre completo del juego.');
       const queryEl = document.getElementById('game-magic-query');
       if (queryEl) queryEl.focus();
       return;
     }
 
+    const summary = (document.getElementById('game-summary')?.value || '').trim();
     const minPlayers = parseInt(document.getElementById('game-min').value) || 2;
     const maxPlayers = parseInt(document.getElementById('game-max').value) || 4;
     const durationMin = parseInt(document.getElementById('game-duration').value) || 60;
@@ -6067,6 +6736,7 @@ const app = {
         games[idx] = {
           ...games[idx],
           title,
+          summary: summary || games[idx].summary || '',
           minPlayers,
           maxPlayers,
           durationMin,
@@ -6080,6 +6750,7 @@ const app = {
       const newGame = {
         id: 'g_' + Date.now(),
         title,
+        summary,
         minPlayers,
         maxPlayers,
         durationMin,
@@ -6115,6 +6786,8 @@ const app = {
 
     const queryInput = document.getElementById('game-magic-query');
     if (queryInput) queryInput.value = '';
+    const summaryInput = document.getElementById('game-summary');
+    if (summaryInput) summaryInput.value = '';
     const fb = document.getElementById('magic-feedback');
     if (fb) fb.classList.add('hidden');
     const prevBox = document.getElementById('game-image-preview-box');
