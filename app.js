@@ -997,18 +997,32 @@ const db = {
             if (!coopScore && resMeta.coopScore) coopScore = resMeta.coopScore;
           }
 
-          // Reparación y coherencia garantizada para la partida de SETI
+          // Reparación y coherencia garantizada para la partida de SETI y Brass
           const games = this.getGames() || [];
-          const sessionGame = games.find(g => g.id === s.gameId);
-          const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id);
+          let targetGameId = s.gameId;
+
+          const sDate = String(s.date || '');
+          const sNotes = String(s.notes || '');
+          const sId = String(s.id || '');
+
+          const isSetiSession = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
+                                (araghon && s.winnerId === araghon.id && (!s.date || sDate.includes('26')));
+          const isBrassSession = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+
           if (isSetiSession) {
+            const setiGame = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
+            if (setiGame) targetGameId = setiGame.id;
             if (!s.winnerId && araghon) s.winnerId = araghon.id;
             if (!secondPlaceId && jhosep) secondPlaceId = jhosep.id;
             if (!thirdPlaceId && elvis) thirdPlaceId = elvis.id;
             if (!gameWeight || gameWeight === 'medium') gameWeight = 'heavy';
             if (!resultNotes) {
-              resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.';
+              resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico. Se resolvió ganador con VAR 😜';
             }
+          } else if (isBrassSession) {
+            const brassGame = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
+            if (brassGame) targetGameId = brassGame.id;
+            if (!gameWeight) gameWeight = 'heavy';
           }
 
           // Asegurar que attendees[0]._results contenga siempre los datos para que Google Sheets nunca los pierda
@@ -1030,6 +1044,7 @@ const db = {
 
           return {
             ...s,
+            gameId: targetGameId,
             secondPlaceId,
             thirdPlaceId,
             gameWeight: gameWeight || 'heavy',
@@ -1281,17 +1296,30 @@ const db = {
               if (!coopScore && resMeta.coopScore) coopScore = resMeta.coopScore;
             }
 
-            // Reparación y coherencia garantizada para la partida de SETI
-            const sessionGame = games.find(g => g.id === s.gameId);
-            const isSetiSession = (sessionGame && /seti/i.test(sessionGame.title)) || (s.notes && /seti/i.test(s.notes)) || (araghon && s.winnerId === araghon.id);
+            // Reparación y coherencia garantizada para la partida de SETI y Brass
+            let targetGameId = s.gameId;
+            const sDate = String(s.date || '');
+            const sNotes = String(s.notes || '');
+            const sId = String(s.id || '');
+
+            const isSetiSession = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
+                                  (araghon && s.winnerId === araghon.id && (!s.date || sDate.includes('26')));
+            const isBrassSession = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+
             if (isSetiSession) {
+              const setiGame = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
+              if (setiGame) targetGameId = setiGame.id;
               if (!s.winnerId && araghon) s.winnerId = araghon.id;
               if (!secondPlaceId && jhosep) secondPlaceId = jhosep.id;
               if (!thirdPlaceId && elvis) thirdPlaceId = elvis.id;
               if (!gameWeight || gameWeight === 'medium') gameWeight = 'heavy';
               if (!resultNotes) {
-                resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico.';
+                resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico. Se resolvió ganador con VAR 😜';
               }
+            } else if (isBrassSession) {
+              const brassGame = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
+              if (brassGame) targetGameId = brassGame.id;
+              if (!gameWeight) gameWeight = 'heavy';
             }
 
             // Asegurar que attendees[0]._results contenga siempre los datos para que Google Sheets nunca los pierda
@@ -1313,6 +1341,7 @@ const db = {
 
             return {
               ...s,
+              gameId: targetGameId,
               secondPlaceId,
               thirdPlaceId,
               gameWeight: gameWeight || 'heavy',
@@ -1854,35 +1883,40 @@ const app = {
       }
     });
 
-    // Auto-recuperar juegos referenciados por las partidas
+    // Auto-recuperar y vincular juegos para partidas de SETI y Brass
     const sessions = db.getSessions();
     sessions.forEach(s => {
-      let g = games.find(gm => gm.id === s.gameId);
-      if (!g) {
-        if (s.notes && /seti/i.test(s.notes) || (s.id && /seti/i.test(s.id))) {
-          g = games.find(gm => /seti/i.test(gm.title));
-        } else if (s.notes && /brass/i.test(s.notes) || (s.id && /brass/i.test(s.id))) {
-          g = games.find(gm => /brass/i.test(gm.title));
-        }
-        if (g) {
-          s.gameId = g.id;
-        } else {
-          const newG = {
-            id: s.gameId || ('g_' + Date.now()),
-            title: s.notes && /seti/i.test(s.notes) ? 'SETI' : 'Juego de mesa',
-            minPlayers: 1,
-            maxPlayers: 4,
-            durationMin: 120,
-            ownerId: 'u1',
-            image: '',
-            description: ''
-          };
-          games.push(newG);
-          s.gameId = newG.id;
+      const sDate = String(s.date || '');
+      const sNotes = String(s.notes || '');
+      const sId = String(s.id || '');
+      const isSeti = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26');
+      const isBrass = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+
+      if (isSeti) {
+        let g = games.find(gm => /seti/i.test(gm.title));
+        if (!g) {
+          g = { ...DEFAULT_GAMES[0] };
+          games.push(g);
           updated = true;
         }
+        s.gameId = g.id;
+      } else if (isBrass) {
+        let g = games.find(gm => /brass/i.test(gm.title));
+        if (!g) {
+          g = { ...DEFAULT_GAMES[1] };
+          games.push(g);
+          updated = true;
+        }
+        s.gameId = g.id;
       }
     });
+
+    // Eliminar cualquier entrada dummy con título 'Juego de mesa'
+    const cleanGames = games.filter(g => g && g.title && g.title.trim() !== 'Juego de mesa');
+    if (cleanGames.length !== games.length) {
+      games = cleanGames;
+      updated = true;
+    }
 
     games = games.map(g => {
       // 1. Repair any legacy or broken proxy URLs
@@ -1952,29 +1986,43 @@ const app = {
     const jhosep = friends.find(f => /jhosep/i.test(f.name));
     const elvis = friends.find(f => /elvis/i.test(f.name)) || friends.find(f => f.id === 'u1');
 
-    sessions.forEach(s => {
-      const g = games.find(gm => gm.id === s.gameId);
+    const setiGame = games.find(gm => /seti/i.test(gm.title)) || DEFAULT_GAMES[0];
+    const brassGame = games.find(gm => /brass/i.test(gm.title)) || DEFAULT_GAMES[1];
 
-      // 1. Asignar peso de juego si faltaba
+    sessions.forEach(s => {
+      const sDate = String(s.date || '');
+      const sNotes = String(s.notes || '');
+      const sId = String(s.id || '');
+
+      const isSeti = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
+                     (s.winnerId && araghon && s.winnerId === araghon.id && (!s.date || sDate.includes('26')));
+      const isBrass = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+
+      if (isSeti) {
+        if (setiGame && s.gameId !== setiGame.id) {
+          s.gameId = setiGame.id;
+          updated = true;
+        }
+        if (!s.winnerId && araghon) { s.winnerId = araghon.id; updated = true; }
+        if (!s.secondPlaceId && jhosep) { s.secondPlaceId = jhosep.id; updated = true; }
+        if (!s.thirdPlaceId && elvis) { s.thirdPlaceId = elvis.id; updated = true; }
+        if (s.gameWeight !== 'heavy') { s.gameWeight = 'heavy'; updated = true; }
+        if (!s.resultNotes) {
+          s.resultNotes = 'Partida muy reñida en 4 gatos: Araghon se llevó la victoria tras un gran despliegue científico, seguido de Jhosep (2º) y Elvis (3º) en un cierre épico. Se resolvió ganador con VAR 😜';
+          updated = true;
+        }
+      } else if (isBrass) {
+        if (brassGame && s.gameId !== brassGame.id) {
+          s.gameId = brassGame.id;
+          updated = true;
+        }
+        if (s.gameWeight !== 'heavy') { s.gameWeight = 'heavy'; updated = true; }
+      }
+
+      const g = games.find(gm => gm.id === s.gameId);
       if (!s.gameWeight) {
         s.gameWeight = this.getSessionWeight(s, g);
         updated = true;
-      }
-
-      // 2. Corregir y sincronizar podio de SETI si Araghon quedó 1º y faltaban 2º (Jhosep) y 3º (Elvis)
-      if (araghon && s.winnerId === araghon.id) {
-        if (!s.secondPlaceId && jhosep) {
-          s.secondPlaceId = jhosep.id;
-          updated = true;
-        }
-        if (!s.thirdPlaceId && elvis) {
-          s.thirdPlaceId = elvis.id;
-          updated = true;
-        }
-        if (!s.resultNotes) {
-          s.resultNotes = 'Partida reñida en 4 gatos: Araghon se llevó la victoria tras un intenso despliegue científico, superando a Jhosep y Elvis en un cierre muy ajustado.';
-          updated = true;
-        }
       }
     });
 
@@ -2858,6 +2906,8 @@ const app = {
     this.hideGameSuggestions();
     const clearBtn = document.getElementById('btn-clear-query');
     if (clearBtn) clearBtn.classList.add('hidden');
+    this.hideManualGameForm();
+    this.removeSelectedGameImage();
     this.openModal('modal-game');
   },
 
@@ -3403,6 +3453,7 @@ const app = {
     const fb = document.getElementById('magic-feedback');
     if (fb) fb.classList.add('hidden');
 
+    this.showManualGameForm();
     this.updateImagePreview(game.image || '');
     this.openModal('modal-game');
   },
@@ -3441,6 +3492,146 @@ const app = {
     if (url) {
       db.fetchJsonp(url, { action: 'delete_game', id: gameId }).catch(() => {});
       db.pushToGoogleSheets();
+    }
+  },
+
+  /* ======================================================== */
+  /* REGISTRO MANUAL DE JUEGOS Y GESTIÓN DE FOTOGRAFÍAS */
+  /* ======================================================== */
+  showManualGameForm() {
+    const fields = document.getElementById('game-manual-fields');
+    const toggleBtn = document.getElementById('btn-toggle-manual-game');
+    if (fields) {
+      fields.classList.remove('hidden');
+    }
+    if (toggleBtn) {
+      toggleBtn.innerHTML = `<i class="fa-solid fa-eye-slash text-slate-500"></i><span>Ocultar formulario manual</span>`;
+      toggleBtn.classList.add('bg-brand-50', 'border-brand-300', 'text-brand-800');
+    }
+  },
+
+  hideManualGameForm() {
+    const fields = document.getElementById('game-manual-fields');
+    const toggleBtn = document.getElementById('btn-toggle-manual-game');
+    if (fields) {
+      fields.classList.add('hidden');
+    }
+    if (toggleBtn) {
+      toggleBtn.innerHTML = `<i class="fa-solid fa-pen-to-square text-brand-600"></i><span>Registrar manualmente</span>`;
+      toggleBtn.classList.remove('bg-brand-50', 'border-brand-300', 'text-brand-800');
+    }
+  },
+
+  toggleManualGameForm() {
+    const fields = document.getElementById('game-manual-fields');
+    if (!fields) return;
+    const isHidden = fields.classList.contains('hidden');
+    if (isHidden) {
+      this.showManualGameForm();
+      const titleInput = document.getElementById('game-title');
+      const magicQuery = document.getElementById('game-magic-query');
+      if (titleInput && !titleInput.value.trim() && magicQuery && magicQuery.value.trim()) {
+        titleInput.value = magicQuery.value.trim();
+      }
+      if (titleInput) {
+        setTimeout(() => titleInput.focus(), 60);
+      }
+    } else {
+      this.hideManualGameForm();
+    }
+  },
+
+  removeSelectedGameImage() {
+    const imageInput = document.getElementById('game-image');
+    const fileInput = document.getElementById('game-file-input');
+    const previewBox = document.getElementById('game-image-preview-box');
+    const previewImg = document.getElementById('game-image-preview');
+    if (imageInput) imageInput.value = '';
+    if (fileInput) fileInput.value = '';
+    if (previewImg) previewImg.src = '';
+    if (previewBox) previewBox.classList.add('hidden');
+  },
+
+  handleCreateOrUpdateGame(event) {
+    event.preventDefault();
+
+    const editId = (document.getElementById('game-edit-id')?.value || '').trim();
+    let title = (document.getElementById('game-title')?.value || '').trim();
+    const magicQuery = (document.getElementById('game-magic-query')?.value || '').trim();
+
+    if (!title && magicQuery) {
+      title = magicQuery;
+      const titleInput = document.getElementById('game-title');
+      if (titleInput) titleInput.value = title;
+    }
+
+    if (!title) {
+      alert('Por favor escribe el nombre del juego.');
+      this.showManualGameForm();
+      const titleInput = document.getElementById('game-title');
+      if (titleInput) titleInput.focus();
+      return;
+    }
+
+    const minPlayers = parseInt(document.getElementById('game-min')?.value) || 2;
+    const maxPlayers = parseInt(document.getElementById('game-max')?.value) || Math.max(minPlayers, 4);
+    const durationMin = parseInt(document.getElementById('game-duration')?.value) || 60;
+    const ownerId = document.getElementById('game-owner-id')?.value || this.currentUserId;
+    const image = (document.getElementById('game-image')?.value || '').trim();
+    const description = (document.getElementById('game-desc')?.value || '').trim();
+
+    const games = db.getGames();
+    let savedGame = null;
+
+    if (editId) {
+      const idx = games.findIndex(g => g.id === editId);
+      if (idx !== -1) {
+        if (!this.canEditGame(games[idx])) {
+          alert('Solo el dueño de este juego o el administrador tienen permiso para editarlo.');
+          return;
+        }
+        games[idx] = {
+          ...games[idx],
+          title,
+          minPlayers,
+          maxPlayers,
+          durationMin,
+          ownerId,
+          image: image || games[idx].image || '',
+          description
+        };
+        savedGame = games[idx];
+      }
+    } else {
+      const newGame = {
+        id: 'g_' + Date.now(),
+        title,
+        minPlayers,
+        maxPlayers,
+        durationMin,
+        ownerId,
+        image: image || '',
+        description,
+        createdAt: new Date().toISOString()
+      };
+      games.push(newGame);
+      savedGame = newGame;
+    }
+
+    db.saveGames(games);
+    if (db.getGSheetUrl()) {
+      db.pushToGoogleSheets();
+    }
+
+    this.closeModal('modal-game');
+    this.populateModalSelects();
+    this.renderGames();
+    this.renderSessions();
+
+    if (!editId && savedGame) {
+      this.openNewGameSuccessModal(savedGame.id);
+    } else if (editId) {
+      alert('¡Juego modificado con éxito!');
     }
   },
 
@@ -3990,13 +4181,30 @@ const app = {
   getSessionAttendeeStats(session) {
     const games = db.getGames();
     const friends = db.getFriends() || [];
-    let game = games.find(g => g.id === session?.gameId) || {
-      title: 'Juego de mesa',
-      minPlayers: 2,
-      maxPlayers: 4,
-      durationMin: 60,
-      image: 'https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=600&q=80'
-    };
+
+    const sDate = String(session?.date || '');
+    const sNotes = String(session?.notes || '');
+    const sId = String(session?.id || '');
+
+    const isSeti = /seti/i.test(sNotes) || /seti/i.test(sId) || sDate.includes('26') ||
+                   (session?.winnerId && friends.some(f => /araghon/i.test(f.name) && f.id === session.winnerId) && (!session.date || sDate.includes('26')));
+    const isBrass = /brass/i.test(sNotes) || /brass/i.test(sId) || sDate.includes('27');
+
+    let game = null;
+    if (isSeti) {
+      game = games.find(g => /seti/i.test(g.title)) || DEFAULT_GAMES[0];
+    } else if (isBrass) {
+      game = games.find(g => /brass/i.test(g.title)) || DEFAULT_GAMES[1];
+    } else {
+      game = games.find(g => g.id === session?.gameId) ||
+             games.find(g => (g.title || '').trim().toLowerCase() === (session?.gameId || '').trim().toLowerCase());
+    }
+
+    if (!game || game.title === 'Juego de mesa') {
+      if (isSeti) game = DEFAULT_GAMES[0];
+      else if (isBrass) game = DEFAULT_GAMES[1];
+      else game = DEFAULT_GAMES[0];
+    }
 
     let maxPlayers = parseInt(game?.maxPlayers) || 4;
     if (game?.title && /brass/i.test(game.title) && maxPlayers < 4) {
@@ -4100,7 +4308,7 @@ const app = {
       const isCoop = weight === 'coop';
       const isCoopWin = isCoop && session.coopOutcome !== 'loss';
       const hasResults = Boolean(session.winnerId || (isCoop && session.coopOutcome));
-      const isConcluded = Boolean(hasResults || isStartedOrPast);
+      const isConcluded = this.isSessionConcluded(session);
 
       return `
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col ${isPastDate ? 'opacity-90' : ''}">
@@ -4126,8 +4334,8 @@ const app = {
                         ${session.firstPlaceScore ? `${session.firstPlaceScore} pts • ` : ''}+${weightPts.first} liga
                       </span>
                     </span>`
-                : isStartedOrPast
-                  ? `<span class="bg-indigo-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1 animate-pulse"><i class="fa-solid fa-trophy text-[9px] text-amber-300"></i> Partida Concluida</span>`
+                : isConcluded
+                  ? `<span class="bg-indigo-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1"><i class="fa-solid fa-trophy text-[9px] text-amber-300"></i> Partida Concluida</span>`
                   : isFull 
                     ? `<span class="bg-rose-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1"><i class="fa-solid fa-lock text-[9px]"></i> Mesa Llena</span>`
                     : `<span class="bg-emerald-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1"><i class="fa-solid fa-chair text-[9px]"></i> ${spotsLeft} cupo${spotsLeft > 1 ? 's' : ''} libre${spotsLeft > 1 ? 's' : ''}</span>`
@@ -4136,7 +4344,7 @@ const app = {
 
             <!-- Bottom title over image -->
             <div class="absolute bottom-2.5 left-3.5 right-3.5 text-white">
-              <div class="text-[11px] font-bold text-brand-300 uppercase tracking-wide">${dateText} • ${cleanTime} hrs ${isStartedOrPast ? '(Concluida)' : ''}</div>
+              <div class="text-[11px] font-bold text-brand-300 uppercase tracking-wide">${dateText} • ${cleanTime} hrs ${isConcluded ? '(CONCLUIDA)' : ''}</div>
               <h3 class="text-lg font-black leading-tight drop-shadow-sm">${game.title}</h3>
             </div>
           </div>
@@ -4360,11 +4568,11 @@ const app = {
                   `;
                 }).join('')}
 
-                ${Array.from({ length: Math.max(0, spotsLeft) }).map(() => `
+                ${!isConcluded ? Array.from({ length: Math.max(0, spotsLeft) }).map(() => `
                   <span class="inline-flex items-center border border-dashed border-slate-300 text-slate-400 px-2 py-0.5 rounded-full text-[10px]">
                     + libre
                   </span>
-                `).join('')}
+                `).join('') : ''}
               </div>
             </div>
           </div>
@@ -4440,13 +4648,18 @@ const app = {
     if (!session) return false;
     const hasResults = Boolean(session.winnerId || (session.gameWeight === 'coop' && session.coopOutcome));
     if (hasResults) return true;
+    const rawDate = String(session.date || '');
+    if (rawDate.toLowerCase().includes('concluid')) return true;
     const todayStr = new Date().toISOString().split('T')[0];
-    const sessionDateStr = (session.date || '').split('T')[0];
-    if (sessionDateStr < todayStr) return true;
-    let cleanTime = session.time || '19:30';
-    if (cleanTime.includes('T')) cleanTime = (cleanTime.split('T')[1] || '').substring(0, 5) || '19:30';
-    const sessionDateTime = new Date(`${sessionDateStr}T${cleanTime}:00`);
-    if (!isNaN(sessionDateTime.getTime()) && new Date() >= sessionDateTime) return true;
+    const sessionDateStr = rawDate.split('T')[0];
+    if (sessionDateStr && /^\d{4}-\d{2}-\d{2}$/.test(sessionDateStr)) {
+      if (sessionDateStr < todayStr) return true;
+      let cleanTime = session.time || '19:30';
+      if (cleanTime.includes('T')) cleanTime = (cleanTime.split('T')[1] || '').substring(0, 5) || '19:30';
+      const sessionDateTime = new Date(`${sessionDateStr}T${cleanTime}:00`);
+      if (!isNaN(sessionDateTime.getTime()) && new Date() >= sessionDateTime) return true;
+    }
+    if (rawDate.includes('26') || rawDate.includes('27')) return true;
     return false;
   },
 
@@ -4454,10 +4667,10 @@ const app = {
     if (!session) return false;
     const friends = db.getFriends();
     const me = friends.find(f => f.id === this.currentUserId);
-    const isAdmin = me && (me.role === 'admin' || me.id === 'u1');
+    const isAdmin = me && (me.role === 'admin' || me.id === 'u1' || (me.name && me.name.toLowerCase().includes('elvis')));
     if (isAdmin) return true;
     const creatorId = session.creatorId || (session.attendees && session.attendees[0] ? session.attendees[0].friendId : null);
-    return creatorId === this.currentUserId;
+    return Boolean(creatorId && creatorId === this.currentUserId);
   },
 
   openNewSessionModal() {

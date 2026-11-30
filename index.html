@@ -906,23 +906,99 @@
           </div>
         </div>
 
-        <!-- Owner Selector (The ONLY field user needs to choose) -->
+        <!-- Owner Selector -->
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
           <label class="block font-bold text-slate-800 text-xs">
-            <i class="fa-solid fa-user-tag text-brand-600 mr-1"></i> ¿Quién es el dueño del juego en el grupo?
+            <i class="fa-solid fa-user-tag text-brand-600 mr-1"></i> ¿Quién aporta o es dueño de este juego?
           </label>
           <select id="game-owner-id" required class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-semibold focus:ring-2 focus:ring-brand-500">
             <!-- Populated via JS -->
           </select>
         </div>
 
-        <!-- Campos de datos automáticos (sin campos manuales que saturen la pantalla) -->
-        <input type="hidden" id="game-title" value="">
-        <input type="hidden" id="game-min" value="2">
-        <input type="hidden" id="game-max" value="4">
-        <input type="hidden" id="game-duration" value="60">
-        <input type="hidden" id="game-image" value="">
-        <input type="hidden" id="game-desc" value="">
+        <!-- Botón para alternar Registro Manual -->
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[11px] text-slate-500 font-medium">¿No aparece en la búsqueda o prefieres ingresarlo tú?</span>
+          <button type="button" id="btn-toggle-manual-game" onclick="app.toggleManualGameForm()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl border border-slate-200 flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-pen-to-square text-brand-600"></i>
+            <span>Registrar manualmente</span>
+          </button>
+        </div>
+
+        <!-- Campos de Registro Manual y Subida de Imagen -->
+        <div id="game-manual-fields" class="hidden space-y-3 p-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl transition-all">
+          <div class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-1.5 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders text-brand-600"></i>
+              <span>Ficha Técnica Manual</span>
+            </span>
+            <span class="text-[10px] text-brand-700 font-bold bg-brand-100 px-2 py-0.5 rounded-full">Personalizado</span>
+          </div>
+
+          <!-- Nombre del juego -->
+          <div>
+            <label class="block font-bold text-slate-700 text-[11px] mb-1">Nombre del juego <span class="text-rose-500">*</span></label>
+            <input type="text" id="game-title" placeholder="Ej. SETI, Brass: Birmingham, Wingspan..." class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-bold focus:ring-2 focus:ring-brand-500">
+          </div>
+
+          <!-- Jugadores: Mínimo y Máximo -->
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">Mín. Jugadores</label>
+              <input type="number" id="game-min" min="1" max="20" value="2" class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-semibold focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 text-[11px] mb-1">Máx. Jugadores</label>
+              <input type="number" id="game-max" min="1" max="30" value="4" class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-semibold focus:ring-2 focus:ring-brand-500">
+            </div>
+          </div>
+
+          <!-- Tiempo de duración -->
+          <div>
+            <label class="block font-bold text-slate-700 text-[11px] mb-1">Tiempo de duración (minutos)</label>
+            <div class="relative">
+              <input type="number" id="game-duration" min="5" max="600" value="60" placeholder="Ej. 90" class="w-full pl-8 pr-3 py-2.5 border border-slate-300 rounded-xl text-xs bg-white font-semibold focus:ring-2 focus:ring-brand-500">
+              <i class="fa-solid fa-clock absolute left-2.5 top-3 text-slate-400 text-xs"></i>
+            </div>
+          </div>
+
+          <!-- Reseña del juego -->
+          <div>
+            <label class="block font-bold text-slate-700 text-[11px] mb-1">Reseña o Temática de la partida</label>
+            <textarea id="game-desc" rows="3" placeholder="Describe brevemente de qué trata el juego, mecánicas principales o reglas básicas..." class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white font-normal focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+
+          <!-- Subir Imagen / Portada -->
+          <div class="space-y-1.5 pt-1">
+            <label class="block font-bold text-slate-700 text-[11px]">Imagen / Portada del juego</label>
+            <input type="file" id="game-file-input" accept="image/*" onchange="app.handleFileUpload(event)" class="hidden">
+            
+            <div class="flex gap-2">
+              <button type="button" onclick="document.getElementById('game-file-input').click()" class="flex-1 py-2.5 px-3 bg-gradient-to-r from-indigo-50 to-brand-50 hover:from-indigo-100 hover:to-brand-100 active:from-indigo-200 active:to-brand-200 text-indigo-900 font-black rounded-xl border border-indigo-200 flex items-center justify-center gap-2 shadow-2xs transition-all active:scale-98">
+                <i class="fa-solid fa-camera text-indigo-600 text-sm"></i>
+                <span>Subir Imagen desde el Celular</span>
+              </button>
+            </div>
+
+            <!-- Previsualización de la foto / URL -->
+            <div id="game-image-preview-box" class="hidden flex items-center gap-2.5 p-2 bg-white rounded-xl border border-slate-200">
+              <img id="game-image-preview" src="" alt="Vista previa" class="w-12 h-14 rounded-lg object-cover bg-slate-900 shrink-0 shadow-2xs">
+              <div class="flex-1 min-w-0">
+                <div class="text-[10px] font-bold text-emerald-700 flex items-center gap-1">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Foto seleccionada</span>
+                </div>
+                <div class="text-[9px] text-slate-400 truncate mt-0.5">Optimizada para la base de datos</div>
+              </div>
+              <button type="button" onclick="app.removeSelectedGameImage()" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Input de URL de respaldo -->
+            <input type="url" id="game-image" placeholder="O pega enlace de internet https://..." oninput="app.updateImagePreview(this.value)" class="w-full border border-slate-200 rounded-xl p-2 text-[11px] bg-white font-mono text-slate-600">
+          </div>
+        </div>
 
         <div class="pt-2">
           <button type="submit" class="w-full py-3.5 bg-brand-600 active:bg-brand-700 text-white font-black text-sm rounded-xl shadow-md flex items-center justify-center gap-2">
@@ -1576,6 +1652,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=71"></script>
+  <script src="app.js?v=73"></script>
 </body>
 </html>
