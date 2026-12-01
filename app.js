@@ -3318,7 +3318,7 @@ const app = {
     const colorGrad = colors[Math.abs(hash) % colors.length];
 
     const safeUrl = getSafeImageUrl(game.image);
-    const rawUrlEscaped = (game.image || '').replace(/"/g, '&quot;').replace(/'/g, "\\'");
+    const rawUrlEscaped = safeUrl.startsWith('data:') ? '' : (game.image || '').replace(/"/g, '&quot;').replace(/'/g, "\\'");
 
     if (type === 'session') {
       return `
@@ -3596,14 +3596,18 @@ const app = {
     }
   },
 
+  _isCompressingGameImage: false,
+
   removeSelectedGameImage() {
     const imageInput = document.getElementById('game-image');
     const fileInput = document.getElementById('game-file-input');
     const previewBox = document.getElementById('game-image-preview-box');
     const previewImg = document.getElementById('game-image-preview');
+    const statusEl = document.getElementById('game-image-preview-status');
     if (imageInput) imageInput.value = '';
     if (fileInput) fileInput.value = '';
     if (previewImg) previewImg.src = '';
+    if (statusEl) statusEl.textContent = 'Optimizada para la base de datos';
     if (previewBox) previewBox.classList.add('hidden');
   },
 
@@ -3690,42 +3694,80 @@ const app = {
     }
   },
 
+  compressImageForSheets(img, maxChars = 35000) {
+    const dimSteps = [360, 300, 240, 180];
+    const qualitySteps = [0.78, 0.65, 0.52, 0.40, 0.30];
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    let bestDataUrl = '';
+
+    for (const maxDim of dimSteps) {
+      let width = img.width;
+      let height = img.height;
+      if (width > height) {
+        if (width > maxDim) {
+          height = Math.max(1, Math.round((height * maxDim) / width));
+          width = maxDim;
+        }
+      } else if (height > maxDim) {
+        width = Math.max(1, Math.round((width * maxDim) / height));
+        height = maxDim;
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+
+      for (const quality of qualitySteps) {
+        const candidate = canvas.toDataURL('image/jpeg', quality);
+        bestDataUrl = candidate;
+        if (candidate.length <= maxChars) {
+          return candidate;
+        }
+      }
+    }
+
+    return bestDataUrl;
+  },
+
   handleFileUpload(event) {
-    const file = event.target.files?.[0];
+    const inputEl = event.target;
+    const file = inputEl?.files?.[0];
     if (!file) return;
 
+    this._isCompressingGameImage = true;
+    const statusEl = document.getElementById('game-image-preview-status');
+    const previewBox = document.getElementById('game-image-preview-box');
+    if (previewBox) previewBox.classList.remove('hidden');
+    if (statusEl) statusEl.textContent = 'Optimizando imagen para la nube...';
+
+    const finish = () => {
+      this._isCompressingGameImage = false;
+      if (inputEl) inputEl.value = '';
+    };
+
     const reader = new FileReader();
+    reader.onerror = () => {
+      finish();
+      if (previewBox) previewBox.classList.add('hidden');
+      alert('No se pudo leer el archivo seleccionado. Intenta con otra imagen.');
+    };
     reader.onload = (e) => {
       const img = new Image();
+      img.onerror = () => {
+        finish();
+        if (previewBox) previewBox.classList.add('hidden');
+        alert('El archivo elegido no es una imagen válida (usa JPG, PNG o WebP).');
+      };
       img.onload = () => {
-        // Compress & resize image to max 500x500 to keep it ultra lightweight
-        const canvas = document.createElement('canvas');
-        const maxDim = 500;
-        let width = img.width;
-        let height = img.height;
+        const optimizedDataUrl = this.compressImageForSheets(img, 35000);
+        const imageInput = document.getElementById('game-image');
+        if (imageInput) imageInput.value = optimizedDataUrl;
 
-        if (width > height) {
-          if (width > maxDim) {
-            height = Math.round((height * maxDim) / width);
-            width = maxDim;
-          }
-        } else {
-          if (height > maxDim) {
-            width = Math.round((width * maxDim) / height);
-            height = maxDim;
-          }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-
-        // Convert to optimized JPEG data URL
-        const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-
-        document.getElementById('game-image').value = optimizedDataUrl;
         this.updateImagePreview(optimizedDataUrl);
+        finish();
 
         const fb = document.getElementById('magic-feedback');
         if (fb) {
@@ -3742,17 +3784,27 @@ const app = {
   updateImagePreview(url) {
     const box = document.getElementById('game-image-preview-box');
     const img = document.getElementById('game-image-preview');
+    const statusEl = document.getElementById('game-image-preview-status');
+    const cleanUrl = (url || '').trim();
     if (box && img) {
-      if (url && url.trim().length > 10) {
-        img.src = url;
+      if (cleanUrl.length > 10) {
+        img.src = cleanUrl;
+        if (statusEl) {
+          if (cleanUrl.startsWith('data:')) {
+            const approxKb = Math.max(1, Math.round((cleanUrl.length * 0.75) / 1024));
+            statusEl.textContent = `~${approxKb} KB • Lista para Google Sheets`;
+          } else {
+            statusEl.textContent = 'Enlace de imagen listo';
+          }
+        }
         box.classList.remove('hidden');
       } else {
         box.classList.add('hidden');
       }
     }
     const extImg = document.getElementById('game-extracted-img');
-    if (extImg && url) {
-      extImg.src = url;
+    if (extImg && cleanUrl) {
+      extImg.src = cleanUrl;
     }
   },
 
@@ -6146,6 +6198,10 @@ const app = {
 
   handleCreateOrUpdateGame(event) {
     event.preventDefault();
+    if (this._isCompressingGameImage) {
+      alert('Espera un momento mientras se termina de optimizar la imagen.');
+      return;
+    }
     const editId = document.getElementById('game-edit-id').value;
     const magicQuery = document.getElementById('game-magic-query')?.value?.trim() || '';
     let title = document.getElementById('game-title').value.trim();

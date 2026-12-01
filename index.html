@@ -988,7 +988,7 @@
                   <i class="fa-solid fa-circle-check"></i>
                   <span>Foto seleccionada</span>
                 </div>
-                <div class="text-[9px] text-slate-400 truncate mt-0.5">Optimizada para la base de datos</div>
+                <div id="game-image-preview-status" class="text-[9px] text-slate-400 truncate mt-0.5">Optimizada para la base de datos</div>
               </div>
               <button type="button" onclick="app.removeSelectedGameImage()" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-xmark"></i>
@@ -996,7 +996,7 @@
             </div>
 
             <!-- Input de URL de respaldo -->
-            <input type="url" id="game-image" placeholder="O pega enlace de internet https://..." oninput="app.updateImagePreview(this.value)" class="w-full border border-slate-200 rounded-xl p-2 text-[11px] bg-white font-mono text-slate-600">
+            <input type="text" id="game-image" placeholder="O pega enlace de internet https://..." oninput="app.updateImagePreview(this.value)" class="w-full border border-slate-200 rounded-xl p-2 text-[11px] bg-white font-mono text-slate-600">
           </div>
         </div>
 
@@ -1652,6 +1652,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=77"></script>
+  <script src="app.js?v=78"></script>
 </body>
 </html>
