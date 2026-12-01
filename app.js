@@ -935,7 +935,9 @@ const db = {
       return DEFAULT_GAMES;
     }
   },
+  _lastLocalGamesSaveAt: 0,
   saveGames(g) {
+    this._lastLocalGamesSaveAt = Date.now();
     localStorage.setItem('bg_games', JSON.stringify(g));
     this.pushToGoogleSheets();
   },
@@ -1181,6 +1183,7 @@ const db = {
   async syncWithGoogleSheets() {
     const url = this.getGSheetUrl();
     if (!url) return false;
+    if (this._isPushing || this._pushTimeout) return false;
 
     try {
       let data = null;
@@ -1258,7 +1261,21 @@ const db = {
           });
         }
 
-        cloudSanitized.forEach(cg => { if (cg && cg.id && !deletedSet.has(cg.id)) mergedMap.set(cg.id, cg); });
+        const recentlySavedLocally = (Date.now() - (this._lastLocalGamesSaveAt || 0)) < 15000;
+        cloudSanitized.forEach(cg => {
+          if (!cg || !cg.id || deletedSet.has(cg.id)) return;
+          const existing = mergedMap.get(cg.id);
+          if (existing) {
+            if (recentlySavedLocally) return;
+            const localUpd = existing.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
+            const cloudUpd = cg.updatedAt ? new Date(cg.updatedAt).getTime() : 0;
+            if (localUpd > cloudUpd) return;
+            if (existing.image && existing.image.startsWith('data:') && (!cg.image || cg.image.length < 100)) {
+              cg.image = existing.image;
+            }
+          }
+          mergedMap.set(cg.id, cg);
+        });
 
         const mergedGames = Array.from(mergedMap.values());
         const currentGames = localStorage.getItem('bg_games') || '';
@@ -1655,7 +1672,7 @@ const app = {
     if (this.autoSyncInterval) clearInterval(this.autoSyncInterval);
     
     const triggerSync = async () => {
-      if (db.getGSheetUrl()) {
+      if (db.getGSheetUrl() && !db._isPushing && !db._pushTimeout) {
         const changed = await db.syncWithGoogleSheets();
         if (changed) {
           if (this.currentTab === 'sessions') this.renderSessions();
@@ -3608,7 +3625,10 @@ const app = {
     if (fileInput) fileInput.value = '';
     if (previewImg) previewImg.src = '';
     if (statusEl) statusEl.textContent = 'Optimizada para la base de datos';
-    if (previewBox) previewBox.classList.add('hidden');
+    if (previewBox) {
+      previewBox.classList.add('hidden');
+      previewBox.classList.remove('flex');
+    }
   },
 
   handleCreateOrUpdateGame(event) {
@@ -3694,16 +3714,16 @@ const app = {
     }
   },
 
-  compressImageForSheets(img, maxChars = 35000) {
-    const dimSteps = [360, 300, 240, 180];
-    const qualitySteps = [0.78, 0.65, 0.52, 0.40, 0.30];
+  compressImageForSheets(img, maxChars = 26000) {
+    const dimSteps = [340, 280, 220, 170];
+    const qualitySteps = [0.75, 0.62, 0.48, 0.36, 0.28];
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     let bestDataUrl = '';
 
     for (const maxDim of dimSteps) {
-      let width = img.width;
-      let height = img.height;
+      let width = img.naturalWidth || img.width;
+      let height = img.naturalHeight || img.height;
       if (width > height) {
         if (width > maxDim) {
           height = Math.max(1, Math.round((height * maxDim) / width));
@@ -3740,45 +3760,76 @@ const app = {
     this._isCompressingGameImage = true;
     const statusEl = document.getElementById('game-image-preview-status');
     const previewBox = document.getElementById('game-image-preview-box');
-    if (previewBox) previewBox.classList.remove('hidden');
+    if (previewBox) {
+      previewBox.classList.remove('hidden');
+      previewBox.classList.add('flex');
+    }
     if (statusEl) statusEl.textContent = 'Optimizando imagen para la nube...';
 
+    let objectUrl = '';
     const finish = () => {
       this._isCompressingGameImage = false;
+      if (objectUrl) {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) {}
+      }
       if (inputEl) inputEl.value = '';
     };
 
-    const reader = new FileReader();
-    reader.onerror = () => {
+    const processImage = (img) => {
+      const optimizedDataUrl = this.compressImageForSheets(img, 26000);
+      const imageInput = document.getElementById('game-image');
+      if (imageInput) imageInput.value = optimizedDataUrl;
+
+      this.updateImagePreview(optimizedDataUrl);
       finish();
-      if (previewBox) previewBox.classList.add('hidden');
-      alert('No se pudo leer el archivo seleccionado. Intenta con otra imagen.');
+
+      const fb = document.getElementById('magic-feedback');
+      if (fb) {
+        fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>¡Foto cargada y optimizada con éxito!</span>`;
+        fb.classList.remove('hidden');
+      }
+      if (navigator.vibrate) navigator.vibrate(30);
     };
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onerror = () => {
-        finish();
-        if (previewBox) previewBox.classList.add('hidden');
-        alert('El archivo elegido no es una imagen válida (usa JPG, PNG o WebP).');
-      };
-      img.onload = () => {
-        const optimizedDataUrl = this.compressImageForSheets(img, 35000);
-        const imageInput = document.getElementById('game-image');
-        if (imageInput) imageInput.value = optimizedDataUrl;
 
-        this.updateImagePreview(optimizedDataUrl);
+    const loadViaFileReader = () => {
+      const reader = new FileReader();
+      reader.onerror = () => {
         finish();
-
-        const fb = document.getElementById('magic-feedback');
-        if (fb) {
-          fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>¡Foto cargada y optimizada con éxito!</span>`;
-          fb.classList.remove('hidden');
+        if (previewBox) {
+          previewBox.classList.add('hidden');
+          previewBox.classList.remove('flex');
         }
-        if (navigator.vibrate) navigator.vibrate(30);
+        alert('No se pudo leer el archivo seleccionado. Intenta con otra imagen.');
       };
-      img.src = e.target.result;
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => {
+          finish();
+          if (previewBox) {
+            previewBox.classList.add('hidden');
+            previewBox.classList.remove('flex');
+          }
+          alert('El archivo elegido no es una imagen válida (usa JPG, PNG o WebP).');
+        };
+        img.onload = () => processImage(img);
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     };
-    reader.readAsDataURL(file);
+
+    if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => processImage(img);
+      img.onerror = () => {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) {}
+        objectUrl = '';
+        loadViaFileReader();
+      };
+      img.src = objectUrl;
+    } else {
+      loadViaFileReader();
+    }
   },
 
   updateImagePreview(url) {
@@ -3798,8 +3849,10 @@ const app = {
           }
         }
         box.classList.remove('hidden');
+        box.classList.add('flex');
       } else {
         box.classList.add('hidden');
+        box.classList.remove('flex');
       }
     }
     const extImg = document.getElementById('game-extracted-img');
@@ -3993,7 +4046,8 @@ const app = {
 
     // Auto-verify and upgrade image with official Wikipedia cover in background
     this.fetchWikiCover(game.title).then(wikiCover => {
-      if (wikiCover) {
+      const currentVal = (document.getElementById('game-image')?.value || '').trim();
+      if (wikiCover && !currentVal.startsWith('data:')) {
         document.getElementById('game-image').value = wikiCover;
         const imgEl = document.getElementById('game-extracted-img');
         if (imgEl) {
@@ -4096,7 +4150,8 @@ const app = {
 
         // Upgrade with verified official Wikipedia cover in background
         this.fetchWikiCover(foundInCatalog.title).then(wikiCover => {
-          if (wikiCover) {
+          const currentVal = (document.getElementById('game-image')?.value || '').trim();
+          if (wikiCover && !currentVal.startsWith('data:')) {
             document.getElementById('game-image').value = wikiCover;
             const imgEl = document.getElementById('game-extracted-img');
             if (imgEl) {
@@ -6252,11 +6307,13 @@ const app = {
           durationMin,
           ownerId,
           image: image || games[idx].image,
-          description: description || games[idx].description
+          description: description || games[idx].description,
+          updatedAt: new Date().toISOString()
         };
       }
     } else {
       // Crear nuevo
+      const nowIso = new Date().toISOString();
       const newGame = {
         id: 'g_' + Date.now(),
         title,
@@ -6266,7 +6323,8 @@ const app = {
         ownerId,
         image,
         description,
-        createdAt: new Date().toISOString()
+        createdAt: nowIso,
+        updatedAt: nowIso
       };
       games.unshift(newGame);
       createdGameId = newGame.id;
@@ -6281,9 +6339,6 @@ const app = {
     } catch(e) {}
 
     db.saveGames(games);
-    if (db.getGSheetUrl()) {
-      db.pushToGoogleSheets();
-    }
 
     this.closeModal('modal-game');
     document.getElementById('form-new-game').reset();
