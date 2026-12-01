@@ -4902,11 +4902,10 @@ const app = {
       }
     }
 
-    // Filtrar solo amigos registrados válidos
-    session.attendees = attendees.filter(a => a.friendId !== this.currentUserId && friends.some(fr => fr.id === a.friendId));
-    if (status !== 'no') {
-      session.attendees.push({ friendId: this.currentUserId, status });
-    }
+    // Filtrar solo amigos registrados válidos usando stats.attendees
+    const currentAttendees = Array.isArray(stats.attendees) ? stats.attendees : (Array.isArray(session.attendees) ? session.attendees : []);
+    session.attendees = currentAttendees.filter(a => a && a.friendId !== this.currentUserId && friends.some(fr => fr.id === a.friendId));
+    session.attendees.push({ friendId: this.currentUserId, status });
 
     db.saveSessions(sessions);
     if (db.getGSheetUrl()) {
